@@ -208,7 +208,7 @@ fn main () {
 For the mean time here is an example.
 
 ```rust
-;
+use feather_tui as tui;
 
 // Define trigger functions for handling keyboard input
 // This macro creates a function that checks if 'w' key was pressed (for moving up)
