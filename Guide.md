@@ -1,6 +1,6 @@
 ---
 
-**This guide is only compatible with version v0.2.5 of Feather-Tui!**
+**This guide is only compatible with version v0.2.7 of Feather-Tui!**
 
 ---
 
@@ -13,7 +13,7 @@ cargo add feather-tui
 
 Alternatively, you can manually add this line to your `Cargo.toml`:
 ```toml
-feather-tui = "0.2.5"
+feather-tui = "0.2.7"
 ```
 
 Once installed, import the library. To make it easier to work with, we’ll use tui as an alias:
