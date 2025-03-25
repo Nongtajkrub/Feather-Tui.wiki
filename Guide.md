@@ -208,7 +208,7 @@ fn main () {
 For the mean time here is an example.
 
 ```rust
-use feather_tui as tui;
+;
 
 // Define trigger functions for handling keyboard input
 // This macro creates a function that checks if 'w' key was pressed (for moving up)
@@ -277,7 +277,11 @@ fn main() {
         .with_header("Main Menu")
         .with_option("Option1",tui::cbk::Callback::new(callback_func, 1u32)) 
         .with_option("Option2", tui::cbk::Callback::new(callback_func, 2u32))
-        .with_text("q to quit", tui::cpn::txt::TextFlags::COLOR_YELLOW_BACK | tui::cpn::txt::TextFlags::ALIGN_RIGHT)
+        .with_text(
+            "w, s, e to navigate / q to quit",
+            tui::cpn::txt::TextFlags::COLOR_YELLOW_BACK |
+            tui::cpn::txt::TextFlags::ALIGN_BOTTOM |
+            tui::cpn::txt::TextFlags::ALIGN_RIGHT)
         .with_selector(
             tui::sel::Selector::new(
                 tui::trg::Trigger::new(up_trig_func, key_char),      // Up trigger ('w' key)
