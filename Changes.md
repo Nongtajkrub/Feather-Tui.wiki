@@ -34,7 +34,7 @@ let mut container = tui::con::Container::new()
 
 ---
 
-# v0.2.8 (unreleased)
+# v0.2.8
 
 ## Breaking Changes
 
