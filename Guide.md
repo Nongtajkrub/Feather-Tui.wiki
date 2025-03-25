@@ -24,7 +24,7 @@ use feather_tui as tui;
 
 ---
 
-# 0️⃣ Simple UI
+# 1️⃣ Simple UI
 
 ## 🫙 Create A Container
 
