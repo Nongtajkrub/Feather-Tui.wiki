@@ -239,12 +239,10 @@ tui::cbk_new_callback_func!(callback_func, argument, {
     tui::ren::Renderer::new(40, 20)
         .simple_draw(
             &mut tui::con::Container::new()
-                .with_header(
-                    tui::cpn::hed::Header::new("Callback Trigger"))  // Add header to container
+                .with_header("Callback Trigger")  // Add header to container
                 .with_text(
-                    tui::cpn::txt::Text::new(
-                        &format!("Option {} selected", number_as_str),  // Display which option was selected
-                        tui::cpn::txt::TextFlags::COLOR_RED_BACK)));    // Red background for the text
+                    &format!("Option {} selected", number_as_str),  // Display which option was selected
+                    tui::cpn::txt::TextFlags::COLOR_RED_BACK));    // Red background for the text
     
     // Pause for 1 second to show the selection message
     std::thread::sleep(std::time::Duration::from_secs(1));
@@ -262,20 +260,10 @@ fn main() {
     
     // Create main container with various UI components
     let mut container = tui::con::Container::new()
-        .with_header(tui::cpn::hed::Header::new("Main Menu"))  // Add header "Main Menu"
-        .with_option(
-            tui::cpn::opt::Option::new(
-                "Option1",  // First menu option text
-                tui::cbk::Callback::new(callback_func, 1u32)))  // Link to callback with argument 1
-        .with_option(
-            tui::cpn::opt::Option::new(
-                "Option2",  // Second menu option text
-                tui::cbk::Callback::new(callback_func, 2u32)))  // Link to callback with argument 2
-        .with_text(
-            tui::cpn::txt::Text::new(
-                "Text",  // Additional text element
-                tui::cpn::txt::TextFlags::COLOR_YELLOW_BACK |  // Yellow background
-                tui::cpn::txt::TextFlags::ALIGN_RIGHT))       // Right-aligned
+        .with_header("Main Menu")
+        .with_option("Option1",tui::cbk::Callback::new(callback_func, 1u32)) 
+        .with_option("Option2", tui::cbk::Callback::new(callback_func, 2u32))
+        .with_text("q to quit", tui::cpn::txt::TextFlags::COLOR_YELLOW_BACK | tui::cpn::txt::TextFlags::ALIGN_RIGHT)
         .with_selector(
             tui::sel::Selector::new(
                 tui::trg::Trigger::new(up_trig_func, key_char),      // Up trigger ('w' key)
