@@ -61,6 +61,6 @@ let selector = slc::Selector::new(up_trig, down_trig, selc_trig);
 ### Documentation
 
 * Added more documentation to the `header`, `option`, and `text` modules.
-* Updated documentation for the `selector` module.
+* Updated documentation for the `selector` and `lib` module.
 
 ---
