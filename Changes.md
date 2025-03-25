@@ -1,10 +1,10 @@
 ---
 
-This page contains information about changes in different versions, starting from version 0.2.5.
+This page contains information about changes in different versions, starting from version 0.2.7.
 
 ---
 
-# v0.2.5
+# v0.2.7
 
 ## Breaking Changes
 
