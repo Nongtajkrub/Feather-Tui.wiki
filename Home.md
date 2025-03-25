@@ -1,1 +1,1 @@
-# 👋 Welcome
+Welcome to Feather-Tui Wiki!
