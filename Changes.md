@@ -1,8 +1,14 @@
+---
+
 This page contains information about changes in different versions, starting from version 0.2.5.
+
+---
 
 # v0.2.5
 
-## (🚨 Breaking Change 🚨) Container Creating
+## 🚨 Breaking Changes
+
+### Container Creating
 
 The methods `with_header`, `with_option`, and `with_text` in `Container` now take the required data as arguments to create the components, instead of accepting the components directly.
 
@@ -21,3 +27,5 @@ let container = con::Container::new()
     .with_option("Option", callback)
     .with_text("Text", cpn::txt::TextFlags::NONE);
 ```
+
+---
