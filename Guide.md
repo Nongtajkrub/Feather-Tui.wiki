@@ -1,5 +1,9 @@
 ---
 
+**This guide is only compatible with version v0.2.5 of Feather-Tui!**
+
+---
+
 # Setup
 
 To install Feather-Tui run the following command in your project directory:
