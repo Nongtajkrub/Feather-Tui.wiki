@@ -1,6 +1,6 @@
 ---
 
-# 0️⃣ Setup
+# Setup
 
 To install Feather-Tui run the following command in your project directory:
 ```sh
@@ -9,7 +9,7 @@ cargo add feather-tui
 
 Alternatively, you can manually add this line to your `Cargo.toml`:
 ```toml
-feather-tui = "0.2.4"
+feather-tui = "0.2.5"
 ```
 
 Once installed, import the library. To make it easier to work with, we’ll use tui as an alias:
@@ -20,7 +20,7 @@ use feather_tui as tui;
 
 ---
 
-# 1️⃣ Simple UI
+# Simple UI
 
 ## Create A Container
 
@@ -64,8 +64,8 @@ Alternatively we can also using method chaining to add components to `Container`
 
 ```rust
 let mut container = tui::con::Container::new()
-    .with_header(tui::cpn::hed::Header::new("Hello, World"))
-    .with_text(tui::cpn::txt::Text::new("This Is A Text", tui::cpn::txt::TextFlags::NONE));
+    .with_header("Hello, World")
+    .with_text("This Is A Text", tui::cpn::txt::TextFlags::NONE);
 ```
 
 ## Create A Renderer
@@ -133,7 +133,7 @@ tui::ren::unready();
 
 ## Full Code!
 
-Normal version:
+### Normal version
 
 ```rust
 use feather_tui as tui;
@@ -160,15 +160,15 @@ fn main () {
 }
 ```
 
-Alternative version:
+### Alternative version
 
 ```rust
 use feather_tui as tui;
 
 fn main () {
     let mut container = tui::con::Container::new()
-        .with_header(tui::cpn::hed::Header::new("Hello, World"))
-        .with_text(tui::cpn::txt::Text::new("This Is A Text", tui::cpn::txt::TextFlags::NONE));
+        .with_header("Hello, World")
+        .with_text("This Is A Text", tui::cpn::txt::TextFlags::NONE);
 
     let mut renderer = tui::ren::Renderer::new(40, 20);
 
