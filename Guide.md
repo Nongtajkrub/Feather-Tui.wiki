@@ -9,7 +9,7 @@ cargo add feather-tui
 
 Alternatively, you can manually add this line to your `Cargo.toml`:
 ```toml
-feather-tui = "0.2.3"
+feather-tui = "0.2.4"
 ```
 
 Once installed, import the library. To make it easier to work with, we’ll use tui as an alias:
