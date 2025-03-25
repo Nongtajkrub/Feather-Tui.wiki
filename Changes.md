@@ -6,7 +6,7 @@ This page contains information about changes in different versions, starting fro
 
 # v0.2.5
 
-## 🚨 Breaking Changes
+## Breaking Changes
 
 ### Container Creating
 
