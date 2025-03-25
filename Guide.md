@@ -172,7 +172,7 @@ let mut container = tui::con::Container::new()
 
 ### 🔹 Drawing The UI
 
-We can simplify the rendering process using Renderer::simple_draw, which handles the full rendering cycle in a single method call:
+We can simplify the rendering process using `Renderer::simple_draw()`, which handles the full rendering cycle (clear, render, draw) in a single method call:
 
 ```rust
 renderer.simple_draw(&mut container);
