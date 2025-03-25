@@ -1,6 +1,6 @@
 ---
 
-**This guide is only compatible with version v0.2.7 of Feather-Tui!**
+**This guide is only compatible with version v0.2.8 of Feather-Tui!**
 
 ---
 
