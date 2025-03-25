@@ -4,7 +4,7 @@
 
 ---
 
-# Setup
+# 0️⃣ Setup
 
 To install Feather-Tui run the following command in your project directory:
 ```sh
@@ -24,9 +24,9 @@ use feather_tui as tui;
 
 ---
 
-# Simple UI
+# 0️⃣ Simple UI
 
-## Create A Container
+## 🫙 Create A Container
 
 Let's start by creating a simple terminal UI to understand the basics. First, we will create something called a `Container`, which is used to store and organize UI elements.
 
@@ -41,7 +41,7 @@ Here is how to create a container:
 let mut container = tui::con::Container::new();
 ```
 
-## Create Components
+## 🧩 Create Components
 
 Now, let's add some components to the container. For now, we'll include only a `Header` and a `Text` component. Before adding them, we first need to create them.
 
@@ -55,7 +55,7 @@ let header = tui::cpn::hed::Header::new("Hello, World");
 let text = tui::cpn::txt::Text::new("This Is A Text", tui::cpn::txt::TextFlags::NONE);
 ```
 
-## Adding Components To The Container
+## ➕ Adding Components To The Container
 
 Finally, add both components to the container:
 
@@ -64,7 +64,7 @@ container.set_header(header);
 container.add_text(text);
 ```
 
-## Create A Renderer
+## 📺 Create A Renderer
 
 To render and display our UI to the terminal, we'll need a `Renderer`. 
 
@@ -75,11 +75,11 @@ Here is how to create a `Renderer`:
 let mut renderer = tui::ren::Renderer::new(40, 20);
 ```
 
-## Draw The UI
+## 🖌️ Draw The UI
 
 There are six steps to drawing the UI. Since we've already created a `Renderer`, we only have five steps left.
 
-### Readying The Terminal
+### 🔹 Readying The Terminal
 
 The first step is preparing the terminal for rendering:
 
@@ -87,7 +87,7 @@ The first step is preparing the terminal for rendering:
 tui::ren::ready();
 ```
 
-### Clearing The Renderer Buffer
+### 🔹 Clearing The Renderer Buffer
 
 Before rendering, we need to clear the `Renderer` buffer. This buffer holds the data that will be drawn to the screen:
 
@@ -95,7 +95,7 @@ Before rendering, we need to clear the `Renderer` buffer. This buffer holds the 
 renderer.clear();
 ```
 
-### Rendering The Container
+### 🔹 Rendering The Container
 
 Next, we render the container, which populates the `Renderer` buffer with UI elements:
 
@@ -103,7 +103,7 @@ Next, we render the container, which populates the `Renderer` buffer with UI ele
 renderer.render(&mut container);
 ``` 
 
-### Drawing The UI
+### 🔹 Drawing The UI
 
 Finally, we draw the UI to the terminal:
 
@@ -111,7 +111,7 @@ Finally, we draw the UI to the terminal:
 renderer.draw();
 ```
 
-### Extra Step
+### 🔹 Extra Step
 
 So you can admire you terminal UI. Let's add a delay of 5 seconds before deinitializing:
 
@@ -119,7 +119,7 @@ So you can admire you terminal UI. Let's add a delay of 5 seconds before deiniti
 std::thread::sleep(std::time::Duration::from_secs(5));
 ```
 
-### Deinitializing
+### 🔹 Deinitializing
 
 Finally, restores the terminal state after rendering is done:
 
@@ -127,7 +127,7 @@ Finally, restores the terminal state after rendering is done:
 tui::ren::unready();
 ```
 
-## Full Code
+## 📜 Full Code
 
 Congratulations, we’re done! Or are we? Before we optimize our code, here’s the unoptimized version:
 
@@ -156,11 +156,11 @@ fn main () {
 }
 ```
 
-## Optimization
+## 🚀 Optimization
 
 While the code above works fine, it’s a bit too long for my taste. Let's make it more concise.
 
-### Adding Components To The Container
+### 🔹 Adding Components To The Container
 
 Instead of manually setting each component, we can use method chaining:
 
@@ -170,7 +170,7 @@ let mut container = tui::con::Container::new()
     .with_text("This Is A Text", tui::cpn::txt::TextFlags::NONE);
 ```
 
-### Drawing The UI
+### 🔹 Drawing The UI
 
 We can simplify the rendering process using Renderer::simple_draw, which handles the full rendering cycle in a single method call:
 
@@ -178,7 +178,7 @@ We can simplify the rendering process using Renderer::simple_draw, which handles
 renderer.simple_draw(&mut container);
 ```
 
-## Optimized Code
+## 🎯 Optimized Code
 
 Here's the optimized version of our program. This version is shorter, cleaner, and easier to read while achieving the same result:
 
@@ -201,7 +201,7 @@ fn main () {
 
 ---
 
-# COMING SOON
+# 3️⃣ COMING SOON
 
 For the mean time here is an example.
 
