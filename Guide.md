@@ -189,7 +189,7 @@ fn main () {
 
 ---
 
-# 3️⃣ COMING SOON
+# COMING SOON
 
 For the mean time here is an example.
 
