@@ -56,4 +56,11 @@ use feather_tui as tui;
 let selector = slc::Selector::new(up_trig, down_trig, selc_trig);
 ```
 
+## Enhancements
+
+### Documentation
+
+* Added more documentation to the `header`, `option`, and `text` modules.
+* Updated documentation for the `selector` module.
+
 ---
