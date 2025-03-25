@@ -64,14 +64,6 @@ container.set_header(header);
 container.add_text(text);
 ```
 
-Alternatively we can also using method chaining to add components to `Container`:
-
-```rust
-let mut container = tui::con::Container::new()
-    .with_header("Hello, World")
-    .with_text("This Is A Text", tui::cpn::txt::TextFlags::NONE);
-```
-
 ## Create A Renderer
 
 To render and display our UI to the terminal, we'll need a `Renderer`. 
@@ -135,9 +127,9 @@ Finally, restores the terminal state after rendering is done:
 tui::ren::unready();
 ```
 
-## Full Code!
+## Full Code
 
-### Normal version
+Congratulations, we’re done! Or are we? Before we optimize our code, here’s the unoptimized version:
 
 ```rust
 use feather_tui as tui;
@@ -164,23 +156,43 @@ fn main () {
 }
 ```
 
-### Alternative version
+## Optimization
+
+While the code above works fine, it’s a bit too long for my taste. Let's make it more concise.
+
+### Adding Components To The Container
+
+Instead of manually setting each component, we can use method chaining:
+
+```rust
+let mut container = tui::con::Container::new()
+    .with_header("Hello, World")
+    .with_text("This Is A Text", tui::cpn::txt::TextFlags::NONE);
+```
+
+### Drawing The UI
+
+We can simplify the rendering process using Renderer::simple_draw, which handles the full rendering cycle in a single method call:
+
+```rust
+renderer.simple_draw(&mut container);
+```
+
+## Optimized Code
+
+Here's the optimized version of our program. This version is shorter, cleaner, and easier to read while achieving the same result:
 
 ```rust
 use feather_tui as tui;
 
 fn main () {
-    let mut container = tui::con::Container::new()
-        .with_header("Hello, World")
-        .with_text("This Is A Text", tui::cpn::txt::TextFlags::NONE);
-
-    let mut renderer = tui::ren::Renderer::new(40, 20);
-
     tui::ren::ready();
 
-    renderer.clear();
-    renderer.render(&mut container);
-    renderer.draw();
+    tui::ren::Renderer::new(40, 20)
+        .simple_draw(
+            &mut tui::con::Container::new()
+                .with_header("Hello, World")
+                .with_text("This Is A Text", tui::cpn::txt::TextFlags::NONE));
 
     std::thread::sleep(std::time::Duration::from_secs(5));
     tui::ren::unready();
