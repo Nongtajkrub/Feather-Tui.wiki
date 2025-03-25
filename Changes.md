@@ -14,6 +14,8 @@ The methods `with_header`, `with_option`, and `with_text` in `Container` now tak
 
 Before:
 ```rust
+use feather_tui as tui;
+
 let mut container = tui::con::Container::new()
     .with_header(tui::cpn::hed::Header::new("Header"))
     .with_option(tui::cpn::opt::Option::new("Option", callback))
@@ -22,10 +24,36 @@ let mut container = tui::con::Container::new()
 
 v0.2.7:
 ```rust
-let container = con::Container::new()
+use feather_tui as tui;
+
+let mut container = tui::con::Container::new()
     .with_header("Header")
     .with_option("Option", callback)
     .with_text("Text", cpn::txt::TextFlags::NONE);
+```
+
+---
+
+# v0.2.8 (unreleased)
+
+## Breaking Changes
+
+### Module Alias Rename
+
+The `selector` module default alias have been rename to `slc` instead of `sel`.
+
+Before
+```rust
+use feather_tui as tui;
+
+let selector = sel::Selector::new(up_trig, down_trig, selc_trig);
+```
+
+v0.2.8
+```rust
+use feather_tui as tui;
+
+let selector = slc::Selector::new(up_trig, down_trig, selc_trig);
 ```
 
 ---
