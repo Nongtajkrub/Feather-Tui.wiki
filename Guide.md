@@ -283,7 +283,7 @@ fn main() {
             tui::cpn::txt::TextFlags::ALIGN_BOTTOM |
             tui::cpn::txt::TextFlags::ALIGN_RIGHT)
         .with_selector(
-            tui::sel::Selector::new(
+            tui::slc::Selector::new(
                 tui::trg::Trigger::new(up_trig_func, key_char),      // Up trigger ('w' key)
                 tui::trg::Trigger::new(down_trig_func, key_char),    // Down trigger ('s' key)
                 tui::trg::Trigger::new(selc_trig_func, key_char)));  // Select trigger ('e' key)
