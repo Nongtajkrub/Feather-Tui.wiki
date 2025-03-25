@@ -1,8 +1,8 @@
-This page contains information about breaking changes in different versions, starting from version 0.2.5.
+This page contains information about changes in different versions, starting from version 0.2.5.
 
 # v0.2.5
 
-## Container Creating
+## (🚨 Breaking Change 🚨) Container Creating
 
 The methods `with_header`, `with_option`, and `with_text` in `Container` now take the required data as arguments to create the components, instead of accepting the components directly.
 
@@ -14,7 +14,7 @@ let mut container = tui::con::Container::new()
     .with_text(tui::cpn::txt::Text::new("Text", tui::cpn::txt::TextFlags::NONE));
 ```
 
-Now:
+v0.2.5:
 ```rust
 let container = con::Container::new()
     .with_header("Header")
