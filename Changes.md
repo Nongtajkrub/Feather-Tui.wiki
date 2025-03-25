@@ -20,7 +20,7 @@ let mut container = tui::con::Container::new()
     .with_text(tui::cpn::txt::Text::new("Text", tui::cpn::txt::TextFlags::NONE));
 ```
 
-v0.2.5:
+v0.2.7:
 ```rust
 let container = con::Container::new()
     .with_header("Header")
