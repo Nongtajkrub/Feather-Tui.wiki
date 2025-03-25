@@ -26,9 +26,11 @@ use feather_tui as tui;
 
 # 1️⃣ Simple UI
 
+Let's start by creating a simple terminal UI to understand the basics.
+
 ## 🫙 Create A Container
 
-Let's start by creating a simple terminal UI to understand the basics. First, we will create something called a `Container`, which is used to store and organize UI elements.
+First, we will create something called a `Container`, which is used to store and organize UI elements.
 
 There are two types of elements: **components** and **helpers**.
 
