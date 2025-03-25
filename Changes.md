@@ -64,3 +64,9 @@ let selector = slc::Selector::new(up_trig, down_trig, selc_trig);
 * Updated documentation for the `selector` module.
 
 ---
+
+# v0.2.9 (Hotfix)
+
+This version is a hotfix; refer to v0.2.8 for the changelog.
+
+---
