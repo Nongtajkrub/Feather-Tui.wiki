@@ -82,4 +82,8 @@ This version is a hotfix; refer to v0.2.8 for the changelog.
 * `TextFlags` now derives `Clone`, `Copy`, `Debug`, `PartialEq`, `Eq`, `Hash`, and `Default`
 * `Text` now derives `Debug`, `Clone` and `PartialEq`.
 
+### Documentation
+
+* Updated documentation for new derives.
+
 ---
