@@ -70,3 +70,16 @@ let selector = slc::Selector::new(up_trig, down_trig, selc_trig);
 This version is a hotfix; refer to v0.2.8 for the changelog.
 
 ---
+
+# v0.3.0
+
+## Enhancements
+
+### Derives
+
+* `Renderer` now derives `Clone`, `Debug`, `PartialEq`, and `Eq`.
+* `Header` now derives `Clone`, `Debug`, `PartialEq`, and `Eq`.
+* `TextFlags` now derives `Clone`, `Copy`, `Debug`, `PartialEq`, `Eq`, `Hash`, and `Default`
+* `Text` now derives `Debug`, `Clone` and `PartialEq`.
+
+---
