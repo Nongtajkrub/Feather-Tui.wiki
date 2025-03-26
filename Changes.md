@@ -99,8 +99,25 @@ Removed unnecessary flags from TextFlags that had no effect when unset. For exam
 | Flag          | Reason                    |
 |---------------|---------------------------|
 | ALIGN_LEFT    | Default behavior.         |
-| ALIGN_CENTER  | Never an intended feature.|
 | COLOR_FORE    | Default behavior.         |
+
+### TextFlags Flag Rename
+
+`TextFlags::ALIGN_CENTER` has been renamed to `TextFlags::ALIGN_MIDDLE`.
+
+Before:
+```rust
+use feather_tui as tui;
+
+tui::cpn::txt::Text::new("Text", tui::cpn::txt::TextFlags::ALIGN_CENTER);
+```
+
+v1.3.0:
+```rust
+use feather_tui as tui;
+
+tui::cpn::txt::Text::new("Text", tui::cpn::txt::TextFlags::ALIGN_MIDDLE);
+```
 
 ## Enhancements
 
@@ -115,7 +132,7 @@ use feather_tui as tui;
 tui::cpn::txt::Text::new("Text", tui::cpn::txt::TextFlags::NONE);
 ```
 
-v 1.3.0
+v1.3.0
 ```rust
 use feather_tui as tui;
 
