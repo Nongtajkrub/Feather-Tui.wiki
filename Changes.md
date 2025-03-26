@@ -87,3 +87,40 @@ This version is a hotfix; refer to v0.2.8 for the changelog.
 * Updated documentation for new derives.
 
 ---
+
+# v1.3.0 (unreleased)
+
+## Breaking Changes
+
+### TextFlags Flag Removal
+
+Removed unnecessary flags from TextFlags that had no effect when unset. For example, text is always left-aligned even without the `ALIGN_LEFT` flag set. Here is a list of removed flags and the reasons for their removal:
+
+| Flag          | Reason                    |
+|---------------|---------------------------|
+| ALIGN_LEFT    | Default behavior.         |
+| ALIGN_CENTER  | Never an intended feature.|
+| COLOR_FORE    | Default behavior.         |
+
+## Enhancements
+
+### TextFlags Now Optional
+
+When creating a text component, you can now use `None` instead of `TextFlags::NONE` to indicate that no additional flags are needed. This is because `Text::new` now accept an `Impl Into<Option<TextFlags>>` for the flags, rather than just a plain `TextFlags`.
+
+Before:
+``` rust
+use feather_tui as tui;
+
+tui::cpn::txt::Text::new("Text", tui::cpn::txt::TextFlags::NONE);
+```
+
+v 1.3.0
+```rust
+use feather_tui as tui;
+
+tui::cpn::txt::Text::new("Text", None);
+
+// This still work as well
+tui::cpn::txt::Text::new("Text", tui::cpn::txt::TextFlags::NONE);
+```
