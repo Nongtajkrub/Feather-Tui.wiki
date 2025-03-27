@@ -134,6 +134,40 @@ Several methods and functions have been updated to use `FtuiResult<T>` for more 
 * `input::key`
 * `input::key_char`
 
+Before:
+```rust
+use feather_tui as tui;
+
+// This could result in unexpected behavior since both COLOR_RED and COLOR_BLUE are set.
+tui::cpn::txt::Text::new(
+    "Text",
+    tui::cpn::txt::TextFlags::COLOR_RED | tui::cpn::txt::TextFlags::COLOR_BLUE);
+```
+
+v1.0.0
+```rust
+use feather_tui as tui;
+
+fn main() -> tui::err::FtuiResult<()> {
+    // This ensures that errors are properly handled, making Feather-Tui more reliable.
+    tui::cpn::txt::Text::new(
+        "Text",
+        tui::cpn::txt::TextFlags::COLOR_RED | tui::cpn::txt::TextFlags::COLOR_BLUE)?;
+
+    // Alternatively you can also print the error.
+    match cpn::txt::Text::new(
+            "Text",
+            cpn::txt::TextFlags::COLOR_RED | cpn::txt::TextFlags::COLOR_BLUE)
+    {
+        Ok(_text) => (),
+        Err(e) => {
+            eprintln!("Error: {}", e);
+            return;
+        }
+    };
+}
+```
+
 ## Enhancements
 
 ### TextFlags Now Optional
