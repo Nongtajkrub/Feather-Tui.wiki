@@ -132,7 +132,7 @@ use feather_tui as tui;
 tui::cpn::txt::Text::new("Text", tui::cpn::txt::TextFlags::NONE);
 ```
 
-v1.3.0
+v1.0.0
 ```rust
 use feather_tui as tui;
 
