@@ -119,6 +119,21 @@ use feather_tui as tui;
 tui::cpn::txt::Text::new("Text", tui::cpn::txt::TextFlags::ALIGN_MIDDLE);
 ```
 
+### Error Handling
+
+Several methods and functions have been updated to use `FtuiResult<T>` for more robust error handling. This allows for better error reporting and graceful error management in your applications. Here is a lists of methods, constructors, and functions that return `FtuiResult<T>`.
+
+* `container::Container::looper`
+* `container::Container::with_header`
+* `container::Container::with_option`
+* `container::Container::with_text`
+* `components::Header::new`
+* `components::Option::new`
+* `components::Text::new`
+* `input::line`
+* `input::key`
+* `input::key_char`
+
 ## Enhancements
 
 ### TextFlags Now Optional
