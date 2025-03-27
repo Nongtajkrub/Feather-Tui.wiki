@@ -162,7 +162,7 @@ fn main() -> tui::err::FtuiResult<()> {
         Ok(_text) => (),
         Err(e) => {
             eprintln!("Error: {}", e);
-            return Ok(());
+            return Err(e);
         }
     };
 
