@@ -121,7 +121,7 @@ tui::cpn::txt::Text::new("Text", tui::cpn::txt::TextFlags::ALIGN_MIDDLE);
 
 ### Error Handling
 
-Several methods and functions have been updated to use `FtuiResult<T>` for more robust error handling. This allows for better error reporting and graceful error management in your applications. Here is a lists of methods, constructors, and functions that return `FtuiResult<T>`.
+Several methods and functions have been updated to use `FtuiResult<T>` for more robust error handling. This allows for better error reporting and graceful error management in your applications. Here is a lists of methods, constructors, and functions that can return an error:
 
 * `container::Container::looper`
 * `container::Container::with_header`
@@ -155,9 +155,9 @@ fn main() -> tui::err::FtuiResult<()> {
         tui::cpn::txt::TextFlags::COLOR_RED | tui::cpn::txt::TextFlags::COLOR_BLUE)?;
 
     // Alternatively you can also print the error.
-    match cpn::txt::Text::new(
-            "Text",
-            cpn::txt::TextFlags::COLOR_RED | cpn::txt::TextFlags::COLOR_BLUE)
+    match tui::cpn::txt::Text::new(
+        "Text",
+        tui::cpn::txt::TextFlags::COLOR_RED | tui::cpn::txt::TextFlags::COLOR_BLUE)
     {
         Ok(_text) => (),
         Err(e) => {
@@ -165,6 +165,8 @@ fn main() -> tui::err::FtuiResult<()> {
             return;
         }
     };
+
+    Ok(())
 }
 ```
 
