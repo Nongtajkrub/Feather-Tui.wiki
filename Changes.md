@@ -84,7 +84,7 @@ This version is a hotfix; refer to v0.2.8 for the changelog.
 
 ### Documentation
 
-* Updated documentation for new derives.
+Updated documentation for new derives.
 
 ---
 
@@ -192,3 +192,7 @@ tui::cpn::txt::Text::new("Text", None);
 // This still work as well
 tui::cpn::txt::Text::new("Text", tui::cpn::txt::TextFlags::NONE);
 ```
+
+### Documentation
+
+Updated documentation for new error handling.
