@@ -88,7 +88,7 @@ This version is a hotfix; refer to v0.2.8 for the changelog.
 
 ---
 
-# v1.3.0 (unreleased)
+# v1.0.0 (unreleased)
 
 ## Breaking Changes
 
@@ -112,7 +112,7 @@ use feather_tui as tui;
 tui::cpn::txt::Text::new("Text", tui::cpn::txt::TextFlags::ALIGN_CENTER);
 ```
 
-v1.3.0:
+v1.0.0:
 ```rust
 use feather_tui as tui;
 
