@@ -127,6 +127,7 @@ Several methods and functions have been updated to use `FtuiResult<T>` for more 
 * `container::Container::with_header`
 * `container::Container::with_option`
 * `container::Container::with_text`
+* `container::Container::selector_mut`
 * `components::Header::new`
 * `components::Option::new`
 * `components::Text::new`
