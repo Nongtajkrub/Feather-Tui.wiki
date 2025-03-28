@@ -302,6 +302,32 @@ tui::trg::Trigger::no_arg(trigger_func);
 tui::cbk::Callback::no_arg(callback_func);
 ```
 
+#### Trigger And Callback Removing Argument Is Possible
+
+You can now remove the argument from a `Trigger` or `Callback` using the `remove_arg` method.
+
+Before:
+```rust
+// Not possible or not support.
+```
+
+v1.0.0
+```rust
+use feather_tui as tui;
+
+// Create a Trigger with the argument of 5.
+let mut trigger = tui::trg::Trigger::new(trigger_func, 5u32);
+
+// Remove argument from the trigger.
+trigger.remove_arg();
+
+// Create a Callback with the argument of 5.
+let mut callback = tui::cbk::Callback::new(callback_func, 5u32);
+
+// Remove argument from the trigger.
+callback.remove_arg();
+```
+
 ### Documentation
 
 Updated documentation for new error handling.
