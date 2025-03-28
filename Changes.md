@@ -228,6 +228,46 @@ tui::cpn::txt::Text::new("Text", None);
 tui::cpn::txt::Text::new("Text", tui::cpn::txt::TextFlags::NONE);
 ```
 
+### Trigger And Callback Argument Casting
+
+A new function call cast_arg was added to assit casting arguemnt to a speicific type in a trigger or a callback function.
+
+Without cast_arg:
+```rust
+// A trigger function that return its argument.
+// If no argument was pass or the argument is not a bool, Rust will panic.
+// The code is long and hard to read.
+tui::trg_new_trigger_func!(trigger_func, arg, {
+    Ok(*arg.as_ref().unwrap().downcast_ref::<bool>().unwrap())
+});
+
+// A callback function that print its argument.
+// If no argument was pass or the argument is not a u32, Rust will panic.
+// The code is long and hard to read.
+tui::cbk_new_callback_func!(callback_func, arg, {
+    println!("{}", arg.as_ref().unwrap().downcast_ref::<u32>().unwrap());
+    Ok(())
+});
+```
+
+With cast_arg:
+```rust
+// A trigger function that return its argument.
+// If no argument was pass or the argument is not a bool, the trigger will return an error.
+// The code is shorth and easy to read.
+trg_new_trigger_func!(trigger_func, arg, {
+    Ok(*trg::cast_arg::<bool>(arg)?)
+});
+
+// A callback function that print its argument.
+// If no argument was pass or the argument is not a u32, the callback will return an error.
+// The code is shorth and easy to read.
+cbk_new_callback_func!(callback_func, arg, {
+    println!("{}", cbk::cast_arg::<u32>(arg)?);
+    Ok(())
+});
+```
+
 ### Documentation
 
 Updated documentation for new error handling.
