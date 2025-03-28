@@ -225,58 +225,59 @@ fn main() -> err::FtuiResult<()> {
 For the mean time here is an example.
 
 ```rust
-use feather_tui as tui;
+use feather_tui::{self as tui, cbk};
 
 // Define trigger functions for handling keyboard input
 // This macro creates a function that checks if 'w' key was pressed (for moving up)
 tui::trg_new_trigger_func!(up_trig_func, key_char, {
-    match key_char.downcast_ref::<std::option::Option<char>>().unwrap() {
-        Some(c) => *c == 'w',  // Return true if 'w' is pressed
-        None => false,          // Return false if no key was pressed
+    match tui::trg::cast_arg::<Option<char>>(key_char)? {
+        Some(c) => Ok(*c == 'w'),  // Return true if 'w' is pressed
+        None => Ok(false),          // Return false if no key was pressed
     }
 });
 
 // Create trigger function for moving down with 's' key
 tui::trg_new_trigger_func!(down_trig_func, key_char, {
-    match key_char.downcast_ref::<std::option::Option<char>>().unwrap() {
-        Some(c) => *c == 's',  // Return true if 's' is pressed
-        None => false,
+    match tui::trg::cast_arg::<Option<char>>(key_char)? {
+        Some(c) => Ok(*c == 's'),  // Return true if 's' is pressed
+        None => Ok(false),
     }
 });
 
 // Create trigger function for selection with 'e' key
 tui::trg_new_trigger_func!(selc_trig_func, key_char, {
-    match key_char.downcast_ref::<std::option::Option<char>>().unwrap() {
-        Some(c) => *c == 'e',  // Return true if 'e' is pressed
-        None => false,
+    match tui::trg::cast_arg::<Option<char>>(key_char)? {
+        Some(c) => Ok(*c == 'e'),  // Return true if 'e' is pressed
+        None => Ok(false),
     }
 });
 
 // Create trigger function for quitting with 'q' key
 tui::trg_new_trigger_func!(quit_trig_func, key_char, {
-    match key_char.downcast_ref::<std::option::Option<char>>().unwrap() {
-        Some(c) => *c == 'q',  // Return true if 'q' is pressed
-        None => false,
+    match tui::trg::cast_arg::<Option<char>>(key_char)? {
+        Some(c) => Ok(*c == 'q'),  // Return true if 'q' is pressed
+        None => Ok(false),
     }
 });
 
 // Define callback function that executes when a menu option is selected
 tui::cbk_new_callback_func!(callback_func, argument, {
     // Convert the u32 argument to a string to display which option was selected
-    let number_as_str =
-        argument.downcast_ref::<u32>().expect("Expect callback argument to be a u32").to_string();
+    let number_as_str = cbk::cast_arg::<u32>(argument)?.to_string();
     
     // Create a new renderer with dimensions 40x20
     tui::ren::Renderer::new(40, 20)
         .simple_draw(
             &mut tui::con::Container::new()
-                .with_header("Callback Trigger")  // Add header to container
+                .with_header("Callback Trigger")?  // Add header to container
                 .with_text(
                     &format!("Option {} selected", number_as_str),  // Display which option was selected
-                    tui::cpn::txt::TextFlags::COLOR_RED_BACK));    // Red background for the text
+                    tui::cpn::txt::TextFlags::COLOR_RED_BACK)?)?;    // Red background for the text
     
     // Pause for 1 second to show the selection message
     std::thread::sleep(std::time::Duration::from_secs(1));
+
+    Ok(())
 });
 
 // Helper function to read keyboard input
@@ -285,20 +286,20 @@ fn read_key() -> std::option::Option<char> {
     tui::inp::key_char().expect(tui::inp::READ_KEY_FAIL_ERRMSG)
 }
 
-fn main() {
+fn main() -> tui::err::FtuiResult<()> {
     // Initialize key_char with the first keypress
     let mut key_char: std::option::Option<char> = read_key();
     
     // Create main container with various UI components
     let mut container = tui::con::Container::new()
-        .with_header("Main Menu")
-        .with_option("Option1",tui::cbk::Callback::new(callback_func, 1u32)) 
-        .with_option("Option2", tui::cbk::Callback::new(callback_func, 2u32))
+        .with_header("Main Menu")?
+        .with_option("Option1",tui::cbk::Callback::new(callback_func, 1u32))?
+        .with_option("Option2", tui::cbk::Callback::new(callback_func, 2u32))?
         .with_text(
             "w, s, e to navigate / q to quit",
             tui::cpn::txt::TextFlags::COLOR_YELLOW_BACK |
             tui::cpn::txt::TextFlags::ALIGN_BOTTOM |
-            tui::cpn::txt::TextFlags::ALIGN_RIGHT)
+            tui::cpn::txt::TextFlags::ALIGN_RIGHT)?
         .with_selector(
             tui::slc::Selector::new(
                 tui::trg::Trigger::new(up_trig_func, key_char),      // Up trigger ('w' key)
@@ -323,27 +324,29 @@ fn main() {
         key_char = read_key();
         
         // Update all triggers with the latest keypress
-        container.selector_mut().update_trig_arg(key_char, key_char, key_char);
+        container.selector_mut()?.update_trig_arg(key_char, key_char, key_char);
         quit_trig.update_arg(key_char);
         
         // Check if quit was triggered
-        if quit_trig.check() {
+        if quit_trig.check()? {
             break;  // Exit the loop if 'q' was pressed
         }
         
         // Redraw the UI if necessary
         if should_update {
-            renderer.clear();        // Clear the screen
-            renderer.render(&mut container);  // Render the container
-            renderer.draw();         // Draw to screen
+            renderer.clear();                  // Clear the screen
+            renderer.render(&mut container)?;  // Render the container
+            renderer.draw();                   // Draw to screen
         }
         
         // Process any container events and determine if update is needed next iteration
-        should_update = container.looper();
+        should_update = container.looper()?;
     }
     
     // Clean up renderer when application ends
     tui::ren::unready();
+
+    Ok(())
 }
 ```
 
