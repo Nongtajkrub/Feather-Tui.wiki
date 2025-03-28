@@ -272,7 +272,7 @@ tui::trg::cast_arg::<T>(arg)?;
 tui::cbk::cast_arg::<T>(arg)?;
 ```
 
-#### Trigger And Callback No Argument Is Possible
+### Trigger And Callback No Argument Is Possible
 
 Previously, creating a `Trigger` or `Callback` that took no arguments was not possible. With the introduction of the `no_arg` constructor, this limitation has been removed, allowing for triggers and callbacks that require no arguments.
 
@@ -302,7 +302,7 @@ tui::trg::Trigger::no_arg(trigger_func);
 tui::cbk::Callback::no_arg(callback_func);
 ```
 
-#### Trigger And Callback Removing Argument Is Possible
+### Trigger And Callback Removing Argument Is Possible
 
 You can now remove the argument from a `Trigger` or `Callback` using the `remove_arg` method.
 
