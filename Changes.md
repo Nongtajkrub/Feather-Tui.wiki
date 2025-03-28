@@ -205,6 +205,10 @@ tui::cbk_new_callback_func!(callback_func, _arg, {
 });
 ```
 
+### Trigger And Callback Argument Casting
+
+
+
 ## Enhancements
 
 ### TextFlags Now Optional
@@ -230,22 +234,22 @@ tui::cpn::txt::Text::new("Text", tui::cpn::txt::TextFlags::NONE);
 
 ### Trigger And Callback Argument Casting
 
-A new function call cast_arg was added to assit casting arguemnt to a speicific type in a trigger or a callback function.
+A new function, cast_arg, has been added to simplify casting an argument to a specific type in a trigger or callback function.
 
 Without cast_arg:
 ```rust
 use feather_tui as tui;
 
-// A trigger function that return its argument.
-// If no argument was pass or the argument is not a bool, Rust will panic.
-// The code is long and hard to read.
+// A trigger function that returns its argument.
+// If no argument is passed or the argument is not a `bool`, Rust will panic.
+// The code is lengthy and difficult to read.
 tui::trg_new_trigger_func!(trigger_func, arg, {
     Ok(*arg.as_ref().unwrap().downcast_ref::<bool>().unwrap())
 });
 
-// A callback function that print its argument.
-// If no argument was pass or the argument is not a u32, Rust will panic.
-// The code is long and hard to read.
+// A callback function that prints its argument.
+// If no argument is passed or the argument is not a `u32`, Rust will panic.
+// The code is lengthy and difficult to read.
 tui::cbk_new_callback_func!(callback_func, arg, {
     println!("{}", arg.as_ref().unwrap().downcast_ref::<u32>().unwrap());
     Ok(())
@@ -256,16 +260,16 @@ With cast_arg:
 ```rust
 use feather_tui as tui;
 
-// A trigger function that return its argument.
-// If no argument was pass or the argument is not a bool, the trigger will return an error.
-// The code is shorth and easy to read.
+// A trigger function that returns its argument.
+// If no argument is passed or the argument is not a `bool`, an error is returned.
+// The code is shorter and easier to read.
 tui::trg_new_trigger_func!(trigger_func, arg, {
     Ok(*tui::trg::cast_arg::<bool>(arg)?)
 });
 
-// A callback function that print its argument.
-// If no argument was pass or the argument is not a u32, the callback will return an error.
-// The code is shorth and easy to read.
+// A callback function that prints its argument.
+// If no argument is passed or the argument is not a `u32`, an error is returned.
+// The code is shorter and easier to read.
 tui::cbk_new_callback_func!(callback_func, arg, {
     println!("{}", tui::cbk::cast_arg::<u32>(arg)?);
     Ok(())
