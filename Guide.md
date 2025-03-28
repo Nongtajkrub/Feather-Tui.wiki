@@ -20,7 +20,7 @@ feather-tui = "0.2.8"
 
 ## 🔄 Import
 
-Once installed, import the library. To make it easier to work with, we’ll use tui as an alias:
+Once installed, import the library. To make it easier to work with, we’ll use `tui` as an alias:
 
 ```rust
 use feather_tui as tui;
