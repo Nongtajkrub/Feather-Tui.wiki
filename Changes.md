@@ -134,6 +134,40 @@ Several methods and functions have been updated to use `FtuiResult<T>` for more 
 * `input::line`
 * `input::key`
 * `input::key_char`
+* `callback::cast_arg`
+* `trigger::cast_arg`
+
+A trigger function and a callback function now also can return an error.
+
+Before:
+```rust
+use feather_tui as tui;
+
+// A trigger function returning true
+tui::trg_new_trigger_func!(trigger_func, _arg, {
+    true
+});
+
+// A callback function that do nothing
+tui::cbk_new_callback_func!(callback_func, _arg, {
+
+});
+```
+
+v1.0.0
+```rust
+use feather_tui as tui;
+
+// A trigger function returning true
+tui::trg_new_trigger_func!(trigger_func, _arg, {
+    Ok(true)
+});
+
+// A callback function that do nothing
+cbk_new_callback_func!(callback_func, _arg, {
+    Ok(())
+});
+```
 
 Before:
 ```rust
