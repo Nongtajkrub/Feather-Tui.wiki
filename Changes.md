@@ -253,7 +253,7 @@ Without `cast_arg`:
 // Assuming the argument name is "arg".
 // If no argument is passed or the argument is not a T type, Rust will panic.
 // The code is lengthy and difficult to read.
-arg.as_ref().unwrap().downcast_ref::<T>().unwrap()
+arg.as_ref().unwrap().downcast_ref::<T>().unwrap();
 ```
 
 With `cast_arg`:
