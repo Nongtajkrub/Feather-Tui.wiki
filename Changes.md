@@ -88,7 +88,7 @@ Updated documentation for new derives.
 
 ---
 
-# v1.0.0 (unreleased)
+# v1.0.0
 
 ## Breaking Changes
 
