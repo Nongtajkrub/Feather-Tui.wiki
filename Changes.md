@@ -246,7 +246,7 @@ tui::cpn::txt::Text::new("Text", None);
 tui::cpn::txt::Text::new("Text", tui::cpn::txt::TextFlags::NONE);
 ```
 
-### Trigger And Callback Argument Casting
+### Trigger And Callback Function Argument Casting
 
 A new function, `cast_arg`, has been added to simplify casting an argument to a specific type in a trigger or callback function.
 
@@ -270,6 +270,36 @@ tui::trg::cast_arg::<T>(arg)?;
 
 // For casting a callback argument.
 tui::cbk::cast_arg::<T>(arg)?;
+```
+
+#### Trigger And Callback No Argument Is Possible
+
+Previously, creating a `Trigger` or `Callback` that took no arguments was not possible. With the introduction of the `no_arg` constructor, this limitation has been removed, allowing for triggers and callbacks that require no arguments.
+
+Before:
+```rust
+use feather_tui as tui;
+
+// Creating a Callback or Trigger with no arguments was not possible.
+
+// Assuming trigger_func is created elsewhere.
+tui::trg::Trigger::new(trigger_func, 0);
+
+// Assuming callback_func is created elsewhere.
+tui::cbk::Callback::new(callback_func, 0);
+```
+
+v1.0.0:
+```rust
+use feather_tui as tui;
+
+// You can now create a Callback or Trigger that takes no argument using the no_arg constructor.
+
+// Assuming trigger_func is created elsewhere.
+tui::trg::Trigger::no_arg(trigger_func);
+
+// Assuming callback_func is created elsewhere.
+tui::cbk::Callback::no_arg(callback_func);
 ```
 
 ### Documentation
