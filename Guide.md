@@ -6,7 +6,7 @@
 
 # 0️⃣ Setup
 
-## Installing
+## 📥 Installing
 
 To install Feather-Tui run the following command in your project directory:
 ```sh
@@ -18,7 +18,7 @@ Alternatively, you can manually add this line to your `Cargo.toml`:
 feather-tui = "0.2.8"
 ```
 
-## Import
+## 🔄 Import
 
 Once installed, import the library. To make it easier to work with, we’ll use tui as an alias:
 
@@ -26,7 +26,7 @@ Once installed, import the library. To make it easier to work with, we’ll use 
 use feather_tui as tui;
 ```
 
-## Main Function
+## 🏗️ Main Function
 
 The main function, or the function that is the entry point for your terminal UI code, should return a `tui::err::FtuiResult<T>`. For this guide, I'll assume you're using the `main` function as the entry point for your terminal UI code. Here is how the `main` function should looks:
 
