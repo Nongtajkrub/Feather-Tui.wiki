@@ -316,12 +316,14 @@ v1.0.0
 use feather_tui as tui;
 
 // Create a Trigger with the argument of 5.
+// Assuming trigger_func is created elsewhere.
 let mut trigger = tui::trg::Trigger::new(trigger_func, 5u32);
 
 // Remove argument from the trigger.
 trigger.remove_arg();
 
 // Create a Callback with the argument of 5.
+// Assuming callback_func is created elsewhere.
 let mut callback = tui::cbk::Callback::new(callback_func, 5u32);
 
 // Remove argument from the trigger.
