@@ -65,10 +65,11 @@ Here is how to create a `Header` and a `Text` component:
 
 ```rust
 // Create a header with a label "Hello, World".
-let header = tui::cpn::hed::Header::new("Hello, World");
+let header = tui::cpn::hed::Header::new("Hello, World")?;
 
-// Create a text with a label "This Is A Text". We will talk about TextFlags later.
-let text = tui::cpn::txt::Text::new("This Is A Text", tui::cpn::txt::TextFlags::NONE);
+// Create a text with a label "This Is A Text".
+// The second argument (None) is TextFlags, I'll talk about that later.
+let text = tui::cpn::txt::Text::new("This Is A Text", None)?;
 ```
 
 ## ➕ Adding Components To The Container
@@ -82,9 +83,7 @@ container.add_text(text);
 
 ## 📺 Create A Renderer
 
-To render and display our UI to the terminal, we'll need a `Renderer`. 
-
-Here is how to create a `Renderer`:
+To render and display our UI to the terminal, we'll need a `Renderer`. Here is how to create a `Renderer`:
 
 ```rust
 // Create a Renderer with a dimension of 40x20 characters.
@@ -116,7 +115,7 @@ renderer.clear();
 Next, we render the container, which populates the `Renderer` buffer with UI elements:
 
 ```rust
-renderer.render(&mut container);
+renderer.render(&mut container)?;
 ``` 
 
 ### 🔹 Drawing The UI
@@ -184,8 +183,8 @@ Instead of manually setting each component, we can use method chaining:
 
 ```rust
 let mut container = tui::con::Container::new()
-    .with_header("Hello, World")
-    .with_text("This Is A Text", tui::cpn::txt::TextFlags::NONE);
+    .with_header("Hello, World")?
+    .with_text("This Is A Text", None)?;
 ```
 
 ### 🔹 Drawing The UI
@@ -193,7 +192,7 @@ let mut container = tui::con::Container::new()
 We can simplify the rendering process using `Renderer::simple_draw()`, which handles the full rendering cycle (clear, render, draw) in a single method call:
 
 ```rust
-renderer.simple_draw(&mut container);
+renderer.simple_draw(&mut container)?;
 ```
 
 ## 🎯 Optimized Code
