@@ -333,3 +333,11 @@ callback.remove_arg();
 ### Documentation
 
 Updated documentation for new error handling.
+
+---
+
+# v1.0.1 (Hotfix)
+
+This version is a hotfix; refer to v1.0.0 for the changelog.
+
+---
