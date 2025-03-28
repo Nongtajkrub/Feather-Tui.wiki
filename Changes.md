@@ -207,7 +207,19 @@ tui::cbk_new_callback_func!(callback_func, _arg, {
 
 ### Trigger And Callback Argument Casting
 
+`Trigger` and `Callback` now store the argument as an `Option<Box<dyn Any>>`. Which mean the way to cast argument to a specific type is now different.
 
+Before:
+```rust
+// Assuming the argument name is "arg"
+arg.downcast_ref::<T>().unwrap()
+```
+
+v1.0.0
+```rust
+// Assuming the argument name is "arg"
+arg.as_ref().unwrap().downcast_ref::<T>().unwrap()
+```
 
 ## Enhancements
 
@@ -238,42 +250,24 @@ A new function, `cast_arg`, has been added to simplify casting an argument to a 
 
 Without `cast_arg`:
 ```rust
-use feather_tui as tui;
-
-// A trigger function that returns its argument.
-// If no argument is passed or the argument is not a `bool`, Rust will panic.
+// Assuming the argument name is "arg".
+// If no argument is passed or the argument is not a T type, Rust will panic.
 // The code is lengthy and difficult to read.
-tui::trg_new_trigger_func!(trigger_func, arg, {
-    Ok(*arg.as_ref().unwrap().downcast_ref::<bool>().unwrap())
-});
-
-// A callback function that prints its argument.
-// If no argument is passed or the argument is not a `u32`, Rust will panic.
-// The code is lengthy and difficult to read.
-tui::cbk_new_callback_func!(callback_func, arg, {
-    println!("{}", arg.as_ref().unwrap().downcast_ref::<u32>().unwrap());
-    Ok(())
-});
+arg.as_ref().unwrap().downcast_ref::<T>().unwrap()
 ```
 
 With `cast_arg`:
 ```rust
 use feather_tui as tui;
 
-// A trigger function that returns its argument.
-// If no argument is passed or the argument is not a `bool`, an error is returned.
+// For casting a trigger argument.
+// Assuming the argument name is "arg".
+// If no argument is passed or the argument is not a T, an error is returned.
 // The code is shorter and easier to read.
-tui::trg_new_trigger_func!(trigger_func, arg, {
-    Ok(*tui::trg::cast_arg::<bool>(arg)?)
-});
+tui::trg::cast_arg::<T>(arg)?;
 
-// A callback function that prints its argument.
-// If no argument is passed or the argument is not a `u32`, an error is returned.
-// The code is shorter and easier to read.
-tui::cbk_new_callback_func!(callback_func, arg, {
-    println!("{}", tui::cbk::cast_arg::<u32>(arg)?);
-    Ok(())
-});
+// For casting a callback argument.
+tui::cbk::cast_arg::<T>(arg)?;
 ```
 
 ### Documentation
