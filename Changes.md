@@ -234,6 +234,8 @@ A new function call cast_arg was added to assit casting arguemnt to a speicific 
 
 Without cast_arg:
 ```rust
+use feather_tui as tui;
+
 // A trigger function that return its argument.
 // If no argument was pass or the argument is not a bool, Rust will panic.
 // The code is long and hard to read.
@@ -252,18 +254,20 @@ tui::cbk_new_callback_func!(callback_func, arg, {
 
 With cast_arg:
 ```rust
+use feather_tui as tui;
+
 // A trigger function that return its argument.
 // If no argument was pass or the argument is not a bool, the trigger will return an error.
 // The code is shorth and easy to read.
-trg_new_trigger_func!(trigger_func, arg, {
-    Ok(*trg::cast_arg::<bool>(arg)?)
+tui::trg_new_trigger_func!(trigger_func, arg, {
+    Ok(*tui::trg::cast_arg::<bool>(arg)?)
 });
 
 // A callback function that print its argument.
 // If no argument was pass or the argument is not a u32, the callback will return an error.
 // The code is shorth and easy to read.
-cbk_new_callback_func!(callback_func, arg, {
-    println!("{}", cbk::cast_arg::<u32>(arg)?);
+tui::cbk_new_callback_func!(callback_func, arg, {
+    println!("{}", tui::cbk::cast_arg::<u32>(arg)?);
     Ok(())
 });
 ```
