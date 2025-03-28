@@ -234,9 +234,9 @@ tui::cpn::txt::Text::new("Text", tui::cpn::txt::TextFlags::NONE);
 
 ### Trigger And Callback Argument Casting
 
-A new function, cast_arg, has been added to simplify casting an argument to a specific type in a trigger or callback function.
+A new function, `cast_arg`, has been added to simplify casting an argument to a specific type in a trigger or callback function.
 
-Without cast_arg:
+Without `cast_arg`:
 ```rust
 use feather_tui as tui;
 
@@ -256,7 +256,7 @@ tui::cbk_new_callback_func!(callback_func, arg, {
 });
 ```
 
-With cast_arg:
+With `cast_arg`:
 ```rust
 use feather_tui as tui;
 
