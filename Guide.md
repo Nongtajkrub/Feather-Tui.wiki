@@ -225,7 +225,7 @@ fn main() -> err::FtuiResult<()> {
 For the mean time here is an example.
 
 ```rust
-use feather_tui::{self as tui, cbk};
+use feather_tui as tui;
 
 // Define trigger functions for handling keyboard input
 // This macro creates a function that checks if 'w' key was pressed (for moving up)
@@ -263,7 +263,7 @@ tui::trg_new_trigger_func!(quit_trig_func, key_char, {
 // Define callback function that executes when a menu option is selected
 tui::cbk_new_callback_func!(callback_func, argument, {
     // Convert the u32 argument to a string to display which option was selected
-    let number_as_str = cbk::cast_arg::<u32>(argument)?.to_string();
+    let number_as_str = tui::cbk::cast_arg::<u32>(argument)?.to_string();
     
     // Create a new renderer with dimensions 40x20
     tui::ren::Renderer::new(40, 20)
