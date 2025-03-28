@@ -209,7 +209,7 @@ tui::cbk_new_callback_func!(callback_func, _arg, {
 
 ### Trigger And Callback Function Argument Casting
 
-`Trigger` and `Callback` now store the argument as an `Option<Box<dyn Any>>`. Which mean the way to cast argument to a specific type is now different.
+Trigger and Callback now store arguments as `Option<Box<dyn Any>>`, changing the way arguments are cast to specific types. This makes casting more complex, so a new function, [`cast_arg`](https://github.com/Nongtajkrub/Feather-Tui/wiki/Changes#trigger-and-callback-argument-casting), has been introduced to simplify the process.
 
 Before:
 ```rust
