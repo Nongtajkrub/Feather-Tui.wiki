@@ -173,18 +173,20 @@ fn main() -> tui::err::FtuiResult<()> {
 }
 ```
 
-A trigger function and a callback function now also can return an error.
+### Trigger And Callback Function Can Return Error
+
+A trigger and callback functions can now also return errors (`FtuiError`), allowing for better error handling and robustness.
 
 Before:
 ```rust
 use feather_tui as tui;
 
-// A trigger function returning true
+// A trigger function returning true.
 tui::trg_new_trigger_func!(trigger_func, _arg, {
     true
 });
 
-// A callback function that do nothing
+// A callback function that do nothing.
 tui::cbk_new_callback_func!(callback_func, _arg, {
 
 });
@@ -194,18 +196,18 @@ v1.0.0
 ```rust
 use feather_tui as tui;
 
-// A trigger function returning true
+// A trigger function returning true.
 tui::trg_new_trigger_func!(trigger_func, _arg, {
     Ok(true)
 });
 
-// A callback function that do nothing
+// A callback function that do nothing.
 tui::cbk_new_callback_func!(callback_func, _arg, {
     Ok(())
 });
 ```
 
-### Trigger And Callback Argument Casting
+### Trigger And Callback Function Argument Casting
 
 `Trigger` and `Callback` now store the argument as an `Option<Box<dyn Any>>`. Which mean the way to cast argument to a specific type is now different.
 
