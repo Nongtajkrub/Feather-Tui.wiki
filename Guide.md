@@ -136,11 +136,11 @@ Congratulations, we’re done! Or are we? Before we optimize our code, here’s 
 ```rust
 use feather_tui as tui;
 
-fn main () {
+fn main () -> tui::err::FtuiResult<()> {
     let mut container = tui::con::Container::new();
 
-    let header = tui::cpn::hed::Header::new("Hello, World");
-    let text = tui::cpn::txt::Text::new("This Is A Text", tui::cpn::txt::TextFlags::NONE);
+    let header = tui::cpn::hed::Header::new("Hello, World")?;
+    let text = tui::cpn::txt::Text::new("This Is A Text", None)?;
 
     container.set_header(header);
     container.add_text(text);
@@ -150,11 +150,13 @@ fn main () {
     tui::ren::ready();
 
     renderer.clear();
-    renderer.render(&mut container);
+    renderer.render(&mut container)?;
     renderer.draw();
 
     std::thread::sleep(std::time::Duration::from_secs(5));
     tui::ren::unready();
+
+    Ok(())
 }
 ```
 
@@ -187,17 +189,19 @@ Here's the optimized version of our program. This version is shorter, cleaner, a
 ```rust
 use feather_tui as tui;
 
-fn main () {
+fn main() -> err::FtuiResult<()> {
     tui::ren::ready();
 
     tui::ren::Renderer::new(40, 20)
         .simple_draw(
             &mut tui::con::Container::new()
-                .with_header("Hello, World")
-                .with_text("This Is A Text", tui::cpn::txt::TextFlags::NONE));
+                .with_header("Hello, World")?
+                .with_text("This Is A Text", None)?)?;
 
     std::thread::sleep(std::time::Duration::from_secs(5));
     tui::ren::unready();
+
+    Ok(())
 }
 ```
 
