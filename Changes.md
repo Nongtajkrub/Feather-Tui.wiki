@@ -200,7 +200,7 @@ tui::trg_new_trigger_func!(trigger_func, _arg, {
 });
 
 // A callback function that do nothing
-cbk_new_callback_func!(callback_func, _arg, {
+tui::cbk_new_callback_func!(callback_func, _arg, {
     Ok(())
 });
 ```
