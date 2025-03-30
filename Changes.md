@@ -326,7 +326,7 @@ trigger.remove_arg();
 // Assuming callback_func is created elsewhere.
 let mut callback = tui::cbk::Callback::new(callback_func, 5u32);
 
-// Remove argument from the trigger.
+// Remove argument from the callback.
 callback.remove_arg();
 ```
 
