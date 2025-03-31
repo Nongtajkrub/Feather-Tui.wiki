@@ -189,7 +189,7 @@ let mut container = tui::con::Container::new()
 
 ### 🔹 Drawing The UI
 
-We can simplify the rendering process using `Renderer::simple_draw()`, which handles the full rendering cycle (clear, render, draw) in a single method call:
+We can simplify the rendering process using `Renderer::simple_draw()`, which handles the full rendering cycle (`clear`, `render`, `draw`) in a single method call:
 
 ```rust
 renderer.simple_draw(&mut container)?;
@@ -202,7 +202,7 @@ Here's the optimized version of our program. This version is shorter, cleaner, a
 ```rust
 use feather_tui as tui;
 
-fn main() -> err::FtuiResult<()> {
+fn main() -> tui::err::FtuiResult<()> {
     tui::ren::ready();
 
     tui::ren::Renderer::new(40, 20)
