@@ -341,3 +341,41 @@ Updated documentation for new error handling.
 This version is a hotfix; refer to v1.0.0 for the changelog.
 
 ---
+
+# v1.0.2 (unreleased)
+
+## Enhancements
+
+### Container Looper Error Handling
+
+The Container::looper method no longer returns the ContainerLooperNoSelector error when the container has no Option components, even if no selector is provided.
+
+Before:
+```rust
+fn main() -> tui::err::FtuiResult<()> {
+    let mut container = tui::con::Container::new()
+        .with_header("Header")?;
+
+    // Results in an error even though no selector is needed.
+    container.looper()?;
+
+    Ok(())
+}
+```
+
+v1.0.2
+```rust
+fn main() -> tui::err::FtuiResult<()> {
+    let mut container = tui::con::Container::new()
+        .with_header("Header")?;
+
+    // No longer results in an error as no selector is needed.
+    container.looper()?;
+
+    Ok(())
+}
+```
+
+### Documentation
+
+Fully documented the `error` module.
