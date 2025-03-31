@@ -348,7 +348,7 @@ This version is a hotfix; refer to v1.0.0 for the changelog.
 
 ### Container Looper Error Handling
 
-The Container::looper method no longer returns the ContainerLooperNoSelector error when the container has no Option components, even if no selector is provided.
+The `Container::looper` method no longer returns the `ContainerLooperNoSelector` error when the container has no `Option` components, even if no selector is provided.
 
 Before:
 ```rust
