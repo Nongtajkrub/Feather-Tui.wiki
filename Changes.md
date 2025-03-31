@@ -342,7 +342,7 @@ This version is a hotfix; refer to v1.0.0 for the changelog.
 
 ---
 
-# v1.0.2 (unreleased)
+# v1.0.2
 
 ## Enhancements
 
