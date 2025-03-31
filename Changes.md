@@ -379,3 +379,5 @@ fn main() -> tui::err::FtuiResult<()> {
 ### Documentation
 
 Fully documented the `error` module.
+
+---
