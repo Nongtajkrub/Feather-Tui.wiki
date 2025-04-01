@@ -486,7 +486,7 @@ fn main() -> tui::err::FtuiResult<()> {
 }
 ```
 
-v2.0.0
+v2.0.0:
 ```rust
 use feather_tui as tui;
 
