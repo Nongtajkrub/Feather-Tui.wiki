@@ -128,9 +128,9 @@ Several methods and functions have been updated to use `FtuiResult<T>` for more 
 * `container::Container::with_option`
 * `container::Container::with_text`
 * `container::Container::selector_mut`
-* `components::Header::new`
-* `components::Option::new`
-* `components::Text::new`
+* `components::opt::Header::new`
+* `components::hed::Option::new`
+* `components::txt::Text::new`
 * `input::line`
 * `input::key`
 * `input::key_char`
@@ -388,10 +388,39 @@ This version is a hotfix; refer to v1.0.2 for the changelog.
 
 ---
 
-# v1.0.4 (unreleased)
+# v2.0.0 (unreleased)
 
-### Warning
+## Breaking Changes
 
-Feather-Tui has updated its license from MIT to the [Apache-2.0 License](https://www.apache.org/licenses/LICENSE-2.0)
+### License
+
+Feather-Tui has updated its license from `MIT` to the [`Apache-2.0 License`](https://www.apache.org/licenses/LICENSE-2.0).
+
+### Private Methods
+
+Methods and constants that were intended to be private to the user are now properly marked as private (marked as `pub(crate)`). This change may result in breaking changes for existing code. Below is a list of affected methods and constants:
+
+* `components::hed::Header::len`
+* `components::hed::Header::label`
+* `components::opt::Option::set_line`
+* `components::opt::Option::line`
+* `components::opt::Option::label`
+* `components::opt::Option::selc_on`
+* `components::opt::Option::callback`
+* `components::opt::Option::set_selc_on`
+* `components::txt::Text::set_line`
+* `components::txt::Text::line`
+* `components::txt::Text::label`
+* `components::txt::Text::len`
+* `components::txt::Text::set_pos`
+* `components::txt::Text::pos`
+* `components::txt::Text::pos_resolve`
+* `components::txt::Text::set_pos_resolve`
+* `components::txt::Text::flags`
+* `components::txt::Text::color`
+* `container::Container::header`
+* `container::Container::options`
+* `container::Container::texts`
+* `container::Container::texts_mut`
 
 ---
