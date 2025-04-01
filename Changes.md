@@ -462,6 +462,10 @@ fn main() -> tui::err::FtuiResult<()> {
 }
 ```
 
+### Remove An Error
+
+The error `RendererContainerNoHeader` is removed [since the `Renderer::render` method no longer requires the container to have a header.](https://github.com/Nongtajkrub/Feather-Tui/wiki/Changes#renderer-no-longer-requires-a-header)
+
 ## Enhancements
 
 ### Renderer No Longer Requires a Header
