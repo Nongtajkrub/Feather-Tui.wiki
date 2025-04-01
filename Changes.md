@@ -451,7 +451,7 @@ use feather_tui as tui;
 tui::inp::key_char().expect(tui::inp::READ_KEY_FAIL_ERRMSG);
 ```
 
-v2.0.0
+v2.0.0:
 ```rust
 use feather_tui as tui;
 
