@@ -439,8 +439,27 @@ use feather_tui as tui;
 tui::cpn::hed::Header::new("Header").label();
 ```
 
-### Remove A Constant.
+### Remove A Constant
 
-The constant READ_KEY_FAIL_ERRMSG has been removed, as it is no longer necessary following the implementation of error handling in version v1.0.0.
+The constant `READ_KEY_FAIL_ERRMSG` has been removed, as it is no longer necessary following the implementation of error handling in version v1.0.0.
+
+Before:
+```rust
+use feather_tui as tui;
+
+// Prior to v1.0.0, the constant could be used like this.
+tui::inp::key_char().expect(tui::inp::READ_KEY_FAIL_ERRMSG);
+```
+
+v2.0.0
+```rust
+use feather_tui as tui;
+
+// With v1.0.0 and beyond, error handling is now done as follows.
+fn main() -> tui::err::FtuiResult<()> {
+    tui::inp::key_char()?;
+    Ok(())
+}
+```
 
 ---
