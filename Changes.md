@@ -388,7 +388,7 @@ This version is a hotfix; refer to v1.0.2 for the changelog.
 
 ---
 
-# v1.0.4
+# v1.0.4 (unreleased)
 
 ### Warning
 
