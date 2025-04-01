@@ -398,8 +398,7 @@ Feather-Tui has updated its license from `MIT` to the [`Apache-2.0 License`](htt
 
 ### Private Methods
 
-
-Previously, methods and constants that were intended to be private to the user were mistakenly public, causing unnecessary recommendations in user IntelliSense. These methods and constants are now correctly marked as pub(crate) to limit their visibility to the crate. However, this change may result in existing code breaking. Below is a list of the affected methods and constants:
+Previously, methods that were intended to be private to the user were mistakenly public, causing unnecessary recommendations in user IntelliSense. These methods are now correctly marked as `pub(crate)` to limit their visibility to the crate. However, this change may result in existing code breaking. Below is a list of the affected methods:
 
 * `components::hed::Header::len`
 * `components::hed::Header::label`
@@ -428,16 +427,15 @@ Before:
 ```rust
 use feather_tui as tui;
 
-// Label is a getter method and it is not met to be call able by the user.
+// label is a getter method and was not meant to be called by the user.
 tui::cpn::hed::Header::new("Header").label();
 ```
 
-v2.0.0
-Before:
+v2.0.0:
 ```rust
 use feather_tui as tui;
 
-// Label is no longer callable.
+// label is no longer callable by the user.
 tui::cpn::hed::Header::new("Header").label();
 ```
 
