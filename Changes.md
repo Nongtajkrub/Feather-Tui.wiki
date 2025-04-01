@@ -387,3 +387,11 @@ Fully documented the `error` module.
 This version is a hotfix; refer to v1.0.2 for the changelog.
 
 ---
+
+# v1.0.4
+
+### Warning
+
+Feather-Tui changed its license from MIT to [Apache-2.0 license](https://github.com/Nongtajkrub/Feather-Tui#)
+
+---
