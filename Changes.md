@@ -398,7 +398,8 @@ Feather-Tui has updated its license from `MIT` to the [`Apache-2.0 License`](htt
 
 ### Private Methods
 
-Methods and constants that were intended to be private to the user are now properly marked as private (marked as `pub(crate)`). This change may result in breaking changes for existing code. Below is a list of affected methods and constants:
+
+Previously, methods and constants that were intended to be private to the user were mistakenly public, causing unnecessary recommendations in user IntelliSense. These methods and constants are now correctly marked as pub(crate) to limit their visibility to the crate. However, this change may result in existing code breaking. Below is a list of the affected methods and constants:
 
 * `components::hed::Header::len`
 * `components::hed::Header::label`
@@ -422,5 +423,26 @@ Methods and constants that were intended to be private to the user are now prope
 * `container::Container::options`
 * `container::Container::texts`
 * `container::Container::texts_mut`
+
+Before:
+```rust
+use feather_tui as tui;
+
+// Label is a getter method and it is not met to be call able by the user.
+tui::cpn::hed::Header::new("Header").label();
+```
+
+v2.0.0
+Before:
+```rust
+use feather_tui as tui;
+
+// Label is no longer callable.
+tui::cpn::hed::Header::new("Header").label();
+```
+
+### Remove A Constant.
+
+The constant READ_KEY_FAIL_ERRMSG has been removed, as it is no longer necessary following the implementation of error handling in version v1.0.0.
 
 ---
