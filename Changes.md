@@ -392,6 +392,6 @@ This version is a hotfix; refer to v1.0.2 for the changelog.
 
 ### Warning
 
-Feather-Tui changed its license from MIT to [Apache-2.0 license](https://github.com/Nongtajkrub/Feather-Tui#)
+Feather-Tui has updated its license from MIT to the [Apache-2.0 License](https://www.apache.org/licenses/LICENSE-2.0)
 
 ---
