@@ -466,7 +466,7 @@ fn main() -> tui::err::FtuiResult<()> {
 
 ### Renderer No Longer Requires a Header
 
-The `Renderer::render` method no longer requires the container to have a header to render.
+The `Renderer::render` method no longer requires the container to have a header.
 
 Before:
 ```rust
