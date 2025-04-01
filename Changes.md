@@ -462,4 +462,46 @@ fn main() -> tui::err::FtuiResult<()> {
 }
 ```
 
+## Enhancements
+
+### Renderer No Longer Requires a Header
+
+The `Renderer` no longer requires the container to have a header to render.
+
+Before:
+```rust
+use feather_tui as tui;
+
+fn main() -> tui::err::FtuiResult<()> {
+    // Create a container with only a single text component.
+    let mut container = tui::con::Container::new()
+        .with_text("Text", None)?;
+
+    let mut renderer = tui::ren::Renderer::new(40, 20);
+
+    // This will result in a RendererContainerNoHeader error.
+    renderer.render(&mut container)?;
+
+    Ok(())
+}
+```
+
+v2.0.0
+```rust
+use feather_tui as tui;
+
+fn main() -> tui::err::FtuiResult<()> {
+    // Create a container with only a single text component.
+    let mut container = tui::con::Container::new()
+        .with_text("Text", None)?;
+
+    let mut renderer = tui::ren::Renderer::new(40, 20);
+
+    // No error will occur.
+    renderer.render(&mut container)?;
+
+    Ok(())
+}
+```
+
 ---
