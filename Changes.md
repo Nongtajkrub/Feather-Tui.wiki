@@ -508,11 +508,9 @@ fn main() -> tui::err::FtuiResult<()> {
 }
 ```
 
-## Enhancements
-
 ### Reduce Abstraction For Component Modules
 
-In version 2.0.0, I've streamlined the module paths for component modules by removing unnecessary steps. You can also reduce abstraction further by enabling the `reduce_abstraction` feature.
+In version 2.0.0, I've streamlined the module paths for component modules by removing unnecessary steps. You can also reduce abstraction further by enabling the [`reduce_abstraction` feature](https://github.com/Nongtajkrub/Feather-Tui/wiki/Changes#reduce-abstraction-feature).
 
 Before:
 ```rust
