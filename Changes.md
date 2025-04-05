@@ -508,4 +508,28 @@ fn main() -> tui::err::FtuiResult<()> {
 }
 ```
 
+## Enhancements
+
+### Reduce Abstraction Feature
+
+You can now enable the reduce_abstraction feature in Feather-Tui via your Cargo.toml to simplify the module structure and reduce abstraction:
+
+```toml
+feather-tui = { version = "2.0", features = ["reduce_abstraction"] }
+```
+
+When enabled, this feature flattens certain module paths to make the API more ergonomic and direct.
+
+Without the feature:
+```rust
+tui::ren::Renderer::new(40, 20);
+tui::cpn::Header::new("Header");
+```
+
+With `reduce_abstraction`:
+```rust
+tui::Renderer::new(40, 20);
+tui::Header::new("Header");
+```
+
 ---
