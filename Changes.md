@@ -526,7 +526,7 @@ tui::cpn::txt::Text::new("Text", tui::cpn::txt::TextFlags::ALIGN_RIGHT);
 
 ### Reduce Abstraction Feature
 
-You can now enable the reduce_abstraction feature in Feather-Tui via your Cargo.toml to simplify the module structure and reduce abstraction:
+You can now enable the `reduce_abstraction` feature in Feather-Tui via your Cargo.toml to simplify the module structure and reduce abstraction:
 
 ```toml
 feather-tui = { version = "2.0", features = ["reduce_abstraction"] }
