@@ -392,11 +392,11 @@ This version is a hotfix; refer to v1.0.2 for the changelog.
 
 ## Breaking Changes
 
-### License
+### License Change
 
 Feather-Tui has updated its license from `MIT` to the [`Apache-2.0 License`](https://www.apache.org/licenses/LICENSE-2.0).
 
-### Private Methods
+### Fix Private Methods Not Private
 
 Previously, methods that were intended to be private to the user were mistakenly public, causing unnecessary recommendations in user IntelliSense. These methods are now correctly marked as `pub(crate)` to limit their visibility to the crate. However, this change may result in existing code breaking. Below is a list of the affected methods:
 
