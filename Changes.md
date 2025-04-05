@@ -469,7 +469,7 @@ The error `RendererContainerNoHeader` is removed [since the `Renderer::render` m
 
 ### Text Components Styling
 
-In version 2.0.0, `Text` components now support additional styling options such as **bold**, dim, _italic_, <u>underlined</u>, and ~~strike through~~. This is made possible by new flags in the TextFlags enum: `STYLE_BOLD`, `STYLE_DIM`, `STYLE_ITALIC`, `STYLE_UNDER`, and `STYLE_STRIKE`.
+In version 2.0.0, `Text` components now support additional styling options such as **bold**, dim, _italic_, <u>underlined</u>, and ~~strike through~~. This is made possible by new flags in the TextFlags enum: `STYLE_BOLD`, `STYLE_DIM`, `STYLE_ITALIC`, `STYLE_UNDER`, and `STYLE_STRIKE`. However it is important to note that some terminal emulator does not support every styling.
 
 Before:
 ```rust
