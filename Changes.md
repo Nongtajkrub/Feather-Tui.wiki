@@ -433,6 +433,8 @@ tui::cpn::hed::Header::new("Header").label();
 
 v2.0.0:
 ```rust
+***
+
 use feather_tui as tui;
 
 // label is no longer callable by the user.
@@ -465,6 +467,42 @@ The error `RendererContainerNoHeader` is removed [since the `Renderer::render` m
 
 ## Enhancements
 
+### Text Components Styling
+
+In version 2.0.0, `Text` components now support additional styling options such as **bold**, dim, _italic_, <u>underlined</u>, and ~~strike through~~. This is made possible by new flags in the TextFlags enum: `STYLE_BOLD`, `STYLE_DIM`, `STYLE_ITALIC`, `STYLE_UNDER`, and `STYLE_STRIKE`.
+
+Before:
+```rust
+// Not possible or not supported.
+```
+
+v2.0.0
+```rust
+// Bold text!
+tui::cpn::Text::new("Text!", tui::cpn::TextFlags::STYLE_BOLD)?;
+
+// Dim text!
+tui::cpn::Text::new("Text!", tui::cpn::TextFlags::STYLE_DIM)?;
+
+// Italic text!
+tui::cpn::Text::new("Text!", tui::cpn::TextFlags::STYLE_ITALIC)?;
+
+// Underlined text!
+tui::cpn::Text::new("Text!", tui::cpn::TextFlags::STYLE_UNDER)?;
+
+// Strike-through text!
+tui::cpn::Text::new("Text!", tui::cpn::TextFlags::STYLE_STRIKE)?;
+
+// Everything text!
+tui::cpn::Text::new(
+    "Text!", 
+    tui::cpn::TextFlags::STYLE_BOLD |
+    tui::cpn::TextFlags::STYLE_DIM | 
+    tui::cpn::TextFlags::STYLE_ITALIC |
+    tui::cpn::TextFlags::STYLE_UNDER |
+    tui::cpn::TextFlags::STYLE_STRIKE)?;
+```
+ 
 ### Renderer No Longer Requires a Header
 
 The `Renderer::render` method no longer requires the container to have a header.
