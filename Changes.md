@@ -510,6 +510,29 @@ fn main() -> tui::err::FtuiResult<()> {
 
 ## Enhancements
 
+### Reduce Abstraction For Component Modules
+
+In version 2.0.0, I've streamlined the module paths for component modules by removing unnecessary steps. You can also reduce abstraction further by enabling the `reduce_abstraction` feature.
+
+Before:
+```rust
+tui::cpn::hed::Header::new("Header");
+tui::cpn::opt::Option::new("Option", callback);
+tui::cpn::txt::Text::new("Text", tui::cpn::txt::TextFlags::ALIGN_RIGHT);
+```
+
+v2.0.0
+```rust
+tui::cpn::Header::new("Header");
+tui::cpn::Option::new("Option", callback);
+tui::cpn::Text::new("Text", tui::cpn::TextFlags::ALIGN_RIGHT);
+
+// The previous module paths still work:
+tui::cpn::hed::Header::new("Header");
+tui::cpn::opt::Option::new("Option", callback);
+tui::cpn::txt::Text::new("Text", tui::cpn::txt::TextFlags::ALIGN_RIGHT);
+```
+
 ### Reduce Abstraction Feature
 
 You can now enable the reduce_abstraction feature in Feather-Tui via your Cargo.toml to simplify the module structure and reduce abstraction:
