@@ -456,10 +456,7 @@ v2.0.0:
 use feather_tui as tui;
 
 // With v1.0.0 and beyond, error handling is now done as follows.
-fn main() -> tui::err::FtuiResult<()> {
-    tui::inp::key_char()?;
-    Ok(())
-}
+tui::inp::key_char()?;
 ```
 
 ### Remove An Error
@@ -476,36 +473,28 @@ Before:
 ```rust
 use feather_tui as tui;
 
-fn main() -> tui::err::FtuiResult<()> {
-    // Create a container with only a single text component.
-    let mut container = tui::con::Container::new()
-        .with_text("Text", None)?;
+// Create a container with only a single text component.
+let mut container = tui::con::Container::new()
+    .with_text("Text", None)?;
 
-    let mut renderer = tui::ren::Renderer::new(40, 20);
+let mut renderer = tui::ren::Renderer::new(40, 20);
 
-    // This will result in a RendererContainerNoHeader error.
-    renderer.render(&mut container)?;
-
-    Ok(())
-}
+// This will result in a RendererContainerNoHeader error.
+renderer.render(&mut container)?;
 ```
 
 v2.0.0:
 ```rust
 use feather_tui as tui;
 
-fn main() -> tui::err::FtuiResult<()> {
-    // Create a container with only a single text component.
-    let mut container = tui::con::Container::new()
-        .with_text("Text", None)?;
+// Create a container with only a single text component.
+let mut container = tui::con::Container::new()
+    .with_text("Text", None)?;
 
-    let mut renderer = tui::ren::Renderer::new(40, 20);
+let mut renderer = tui::ren::Renderer::new(40, 20);
 
-    // No error will occur.
-    renderer.render(&mut container)?;
-
-    Ok(())
-}
+// No error will occur.
+renderer.render(&mut container)?;
 ```
 
 ### Reduce Abstraction For Component Modules
@@ -514,6 +503,8 @@ In version 2.0.0, I've streamlined the module paths for component modules by rem
 
 Before:
 ```rust
+use feather_tui as tui;
+
 tui::cpn::hed::Header::new("Header");
 tui::cpn::opt::Option::new("Option", callback);
 tui::cpn::txt::Text::new("Text", tui::cpn::txt::TextFlags::ALIGN_RIGHT);
@@ -521,6 +512,8 @@ tui::cpn::txt::Text::new("Text", tui::cpn::txt::TextFlags::ALIGN_RIGHT);
 
 v2.0.0
 ```rust
+use feather_tui as tui;
+
 tui::cpn::Header::new("Header");
 tui::cpn::Option::new("Option", callback);
 tui::cpn::Text::new("Text", tui::cpn::TextFlags::ALIGN_RIGHT);
@@ -543,14 +536,52 @@ When enabled, this feature flattens certain module paths to make the API more er
 
 Without the feature:
 ```rust
+use feather_tui as tui;
+
 tui::ren::Renderer::new(40, 20);
 tui::cpn::Header::new("Header");
 ```
 
 With `reduce_abstraction`:
 ```rust
+use feather_tui as tui;
+
 tui::Renderer::new(40, 20);
 tui::Header::new("Header");
 ```
 
+### Container Too Big Error
+
+A new error called `RendererContainerTooBig` have been added. This error occurs when attempting to call the `Renderer::render` method with a container that exceeds the dimensions of the renderer. There are two cases where a container is considered "too big":
+
+1. A component's label is longer than the renderer's width.
+2. The total number of components exceeds the renderer's height.
+
+Before:
+```rust
+use feather_tui as tui;
+
+let mut container = tui::con::Container::new()
+    .with_header("Header!")?
+    .with_text("Label", None)?;
+
+let mut renderer = tui::ren::Renderer::new(1, 1);
+
+// This would cause a panic.
+renderer.render(&mut container)?;
+```
+
+v2.0.0
+```rust
+use feather_tui as tui;
+
+let mut container = tui::con::Container::new()
+    .with_header("Header!")?
+    .with_text("Label", None)?;
+
+let mut renderer = tui::ren::Renderer::new(1, 1);
+
+// This will now result in the RendererContainerTooBig error.
+renderer.render(&mut container)?;
+```
 ---
