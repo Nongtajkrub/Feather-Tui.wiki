@@ -352,15 +352,9 @@ tui::cbk_new_callback_func!(callback_func, argument, {
     Ok(())
 });
 
-// Helper function to read keyboard input
-#[inline]
-fn read_key() -> std::option::Option<char> {
-    tui::inp::key_char().expect(tui::inp::READ_KEY_FAIL_ERRMSG)
-}
-
 fn main() -> tui::err::FtuiResult<()> {
     // Initialize key_char with the first keypress
-    let mut key_char: std::option::Option<char> = read_key();
+    let mut key_char = tui::inp::key_char()?;
     
     // Create main container with various UI components
     let mut container = tui::con::Container::new()
@@ -393,7 +387,7 @@ fn main() -> tui::err::FtuiResult<()> {
     // Main application loop
     loop {
         // Read the latest keypress
-        key_char = read_key();
+        key_char = tui::inp::key_char()?;
         
         // Update all triggers with the latest keypress
         container.selector_mut()?.update_trig_arg(key_char, key_char, key_char);
