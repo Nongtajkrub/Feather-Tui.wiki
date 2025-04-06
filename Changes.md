@@ -625,6 +625,6 @@ renderer.render(&mut container)?;
 
 ### Guide Updated and Improved
 
-The guide has been updated and enhanced with a new Styling section.
+The guide has been updated and enhanced with a new [text styling section](https://github.com/Nongtajkrub/Feather-Tui/wiki/Guide#-textflags).
 
 ---
