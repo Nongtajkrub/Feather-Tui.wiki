@@ -48,8 +48,10 @@ First, we will create something called a `Container`, which is used to store and
 
 There are two types of elements: **components** and **helpers**.
 
-* **Components** include `Header`, `Option`, and `Text`, each serving a different purpose.
-* **Helpers** currently consist of a single element: the `Selector`, which is used to navigate and select `Option` components.
+| Types          | Description                                                                                                      |
+| -------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Components     | include `Header`, `Option`, and `Text`, each serving a different purpose.                                        |
+| Helpers        | currently consist of a single element: the `Selector`, which is used to navigate and select `Option` components. |
 
 Here is how to create a container:
 
@@ -217,6 +219,50 @@ fn main() -> tui::err::FtuiResult<()> {
     Ok(())
 }
 ```
+
+## 🎨 Styling
+
+Let’s add some style to our UI! Remember those `TextFlags` I mentioned earlier but didn’t go into detail about? Well, now’s the time to talk about them—they’re what you’ll use to style your Terminal UI. There are three categories of flags, totaling 19 different options. Here’s a breakdown of the categories and what each flag does:
+
+### 🔹 Alignment
+
+Wondering why there's no `ALIGN_LEFT`? That’s because left alignment is the default behavior.
+
+| Flags          | Purpose                                    |
+| -------------- | ------------------------------------------ |
+| `ALIGN_RIGHT`  | Aligns text to the right of the renderer.  |
+| `ALIGN_MIDDLE` | Centers text horizontally in the renderer. |
+| `ALIGN_BOTTOM` | Aligns text to the bottom of the renderer. |
+
+### 🔹 Colors
+
+No COLOR_FORE? That’s because foreground coloring is the default.
+
+| Flags           | Purpose                                                                 |
+| --------------- | ----------------------------------------------------------------------- |
+| `COLOR_BACK`    | Applies the color to the background of the text. |
+| `COLOR_BLACK`   | Apply the black color to the text component.                            |
+| `COLOR_RED`     | Apply the red color to the text component.                              |
+| `COLOR_GREEN`   | Apply the green color to the text component.                            |
+| `COLOR_YELLOW`  | Apply the yellow color to the text component.                           |
+| `COLOR_BLUE`    | Apply the blue color to the text component.                             |
+| `COLOR_MAGENTA` | Apply the magenta color to the text component.                          |
+| `COLOR_CYAN`    | Apply the cyan color to the text component.                             |
+| `COLOR_WHITE`   | Apply the white color to the text component.                            |
+
+### 🔹 Style
+
+| Flags           | Purpose                                           |
+| --------------- | ------------------------------------------------- |
+| `STYLE_BOLD`    | Make the text component **bold**                  |
+| `STYLE_DIM`     | dim the text component                            |
+| `STYLE_ITALIC`  | Make the text component _italic_.                 |
+| `STYLE_UNDER`   | <u>Underlined</u> the text component.             |
+| `STYLE_STRIKE`  | Applies ~~strike through~~ to the text component. |
+
+## ⚠️ Terminal Compatibility
+
+Feather-Tui uses [ANSI escape sequences](https://gist.github.com/fnky/458719343aabd01cfb17a3a4f7296797) to apply styles. However, not all terminal emulators support every sequence. This means some styles might not appear correctly depending on the terminal you're using. For the best experience and full styling support, I recommend using [alacritty](https://github.com/alacritty/alacritty)—it's the terminal I used to test all of Feather-Tui’s features.
 
 ---
 
