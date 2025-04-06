@@ -190,7 +190,7 @@ No `COLOR_FORE`? That’s because foreground coloring is the default.
 
 ## 🎨 Styling
 
-You can combine as many TextFlags as you want using the bitwise OR operator (|). This gives you a flexible way to mix and match alignment, color, and style to suit your UI needs. Here is how you can create a text component that is aligned to the right, has the color red, and is underlined and bold:
+You can combine as many `TextFlags` as you want using the [`bitwise OR operator`](https://en.wikipedia.org/wiki/Bitwise_operation#OR) (|). This gives you a flexible way to mix and match alignment, color, and style to suit your UI needs. Here is how you can create a text component that is aligned to the right, has the color red, and is underlined and bold:
 
 ```rust
 tui::cpn::txt::Text::new(
