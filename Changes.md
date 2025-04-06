@@ -622,4 +622,9 @@ let mut renderer = tui::ren::Renderer::new(1, 1);
 // This will now result in the RendererContainerTooBig error.
 renderer.render(&mut container)?;
 ```
+
+### Guide Updated and Improved
+
+The guide has been updated and enhanced with a new Styling section.
+
 ---
