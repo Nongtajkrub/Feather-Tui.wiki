@@ -433,8 +433,6 @@ tui::cpn::hed::Header::new("Header").label();
 
 v2.0.0:
 ```rust
-***
-
 use feather_tui as tui;
 
 // label is no longer callable by the user.
