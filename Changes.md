@@ -623,6 +623,10 @@ let mut renderer = tui::ren::Renderer::new(1, 1);
 renderer.render(&mut container)?;
 ```
 
+### Fix Cursor Not Hidden
+
+Resolved an issue where the cursor was not being hidden as expected when the `ren::ready` function was called.
+
 ### Guide Updated and Improved
 
 The guide has been updated and enhanced with a new [text styling section](https://github.com/Nongtajkrub/Feather-Tui/wiki/Guide#-textflags).
