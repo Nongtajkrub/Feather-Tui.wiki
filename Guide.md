@@ -144,83 +144,7 @@ Finally, restores the terminal state after rendering is done:
 tui::ren::unready();
 ```
 
-## 📜 Full Code
-
-Congratulations, we’re done! Or are we? Before we optimize our code, here’s the unoptimized version:
-
-```rust
-use feather_tui as tui;
-
-fn main () -> tui::err::FtuiResult<()> {
-    let mut container = tui::con::Container::new();
-
-    let header = tui::cpn::hed::Header::new("Hello, World")?;
-    let text = tui::cpn::txt::Text::new("This Is A Text", None)?;
-
-    container.set_header(header);
-    container.add_text(text);
-
-    let mut renderer = tui::ren::Renderer::new(40, 20);
-
-    tui::ren::ready();
-
-    renderer.clear();
-    renderer.render(&mut container)?;
-    renderer.draw();
-
-    std::thread::sleep(std::time::Duration::from_secs(5));
-    tui::ren::unready();
-
-    Ok(())
-}
-```
-
-## 🚀 Optimization
-
-While the code above works fine, it’s a bit too long for my taste. Let's make it more concise.
-
-### 🔹 Adding Components To The Container
-
-Instead of manually setting each component, we can use method chaining:
-
-```rust
-let mut container = tui::con::Container::new()
-    .with_header("Hello, World")?
-    .with_text("This Is A Text", None)?;
-```
-
-### 🔹 Drawing The UI
-
-We can simplify the rendering process using `Renderer::simple_draw()`, which handles the full rendering cycle (`clear`, `render`, `draw`) in a single method call:
-
-```rust
-renderer.simple_draw(&mut container)?;
-```
-
-## 🎯 Optimized Code
-
-Here's the optimized version of our program. This version is shorter, cleaner, and easier to read while achieving the same result:
-
-```rust
-use feather_tui as tui;
-
-fn main() -> tui::err::FtuiResult<()> {
-    tui::ren::ready();
-
-    tui::ren::Renderer::new(40, 20)
-        .simple_draw(
-            &mut tui::con::Container::new()
-                .with_header("Hello, World")?
-                .with_text("This Is A Text", None)?)?;
-
-    std::thread::sleep(std::time::Duration::from_secs(5));
-    tui::ren::unready();
-
-    Ok(())
-}
-```
-
-## 🎨 Styling
+## 🚩 TextFlags
 
 Let’s add some style to our UI! Remember those `TextFlags` I mentioned earlier but didn’t go into detail about? Well, now’s the time to talk about them—they’re what you’ll use to style your Terminal UI. There are three categories of flags, totaling 19 different options. Here’s a breakdown of the categories and what each flag does:
 
@@ -263,6 +187,108 @@ No `COLOR_FORE`? That’s because foreground coloring is the default.
 ## ⚠️ Terminal Compatibility
 
 `Feather-Tui` uses [`ANSI escape sequences`](https://gist.github.com/fnky/458719343aabd01cfb17a3a4f7296797) to apply styles. However, not all terminal emulators support every sequence. This means some styles might not appear correctly depending on the terminal you're using. For the best experience and full styling support, I recommend using [`alacritty`](https://github.com/alacritty/alacritty)—it's the terminal I used to test all of `Feather-Tui`’s features.
+
+## 🎨 Styling
+
+Here is how you can create a text component that is aligned to the right have the color of red and its underlined and bold:
+
+```rust
+tui::cpn::txt::Text::new(
+    "This Is A Text",
+    tui::cpn::txt::TextFlags::ALIGN_RIGHT |
+    tui::cpn::txt::TextFlags::COLOR_RED |
+    tui::cpn::txt::TextFlags::STYLE_BOLD |
+    tui::cpn::txt::TextFlags::STYLE_UNDER)?;
+```
+
+
+## 📜 Full Code
+
+Congratulations, we’re done! Or are we? Before we optimize our code, here’s the unoptimized version:
+
+```rust
+use feather_tui as tui;
+
+fn main () -> tui::err::FtuiResult<()> {
+    let mut container = tui::con::Container::new();
+
+    let header = tui::cpn::hed::Header::new("Hello, World")?;
+    let text = 
+        tui::cpn::txt::Text::new(
+            "This Is A Text",
+            tui::cpn::txt::TextFlags::ALIGN_RIGHT |
+            tui::cpn::txt::TextFlags::COLOR_RED |
+            tui::cpn::txt::TextFlags::STYLE_BOLD |
+            tui::cpn::txt::TextFlags::STYLE_UNDER)?;
+
+    container.set_header(header);
+    container.add_text(text);
+
+    let mut renderer = tui::ren::Renderer::new(40, 20);
+
+    tui::ren::ready();
+
+    renderer.clear();
+    renderer.render(&mut container)?;
+    renderer.draw();
+
+    std::thread::sleep(std::time::Duration::from_secs(5));
+    tui::ren::unready();
+
+    Ok(())
+}
+```
+
+
+## 🚀 Optimization
+
+While the code above works fine, it’s a bit too long for my taste. Let's make it more concise.
+
+### 🔹 Adding Components To The Container
+
+Instead of manually setting each component, we can use method chaining:
+
+```rust
+let mut container = tui::con::Container::new()
+    .with_header("Hello, World")?
+    .with_text("This Is A Text", None)?;
+```
+
+### 🔹 Drawing The UI
+
+We can simplify the rendering process using `Renderer::simple_draw()`, which handles the full rendering cycle (`clear`, `render`, `draw`) in a single method call:
+
+```rust
+renderer.simple_draw(&mut container)?;
+```
+
+## 🎯 Optimized Code
+
+Here's the optimized version of our program. This version is shorter, cleaner, and easier to read while achieving the same result:
+
+```rust
+use feather_tui as tui;
+
+fn main() -> tui::err::FtuiResult<()> {
+    tui::ren::ready();
+
+    tui::ren::Renderer::new(40, 20)
+        .simple_draw(
+            &mut tui::con::Container::new()
+                .with_header("Hello, World")?
+                .with_text(
+                    "This Is A Text",
+                    tui::cpn::txt::TextFlags::ALIGN_RIGHT |
+                    tui::cpn::txt::TextFlags::COLOR_RED |
+                    tui::cpn::txt::TextFlags::STYLE_UNDER |
+                    tui::cpn::txt::TextFlags::STYLE_BOLD)?)?;
+
+    std::thread::sleep(std::time::Duration::from_secs(5));
+    tui::ren::unready();
+
+    Ok(())
+}
+```
 
 ---
 
