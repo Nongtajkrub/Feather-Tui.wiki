@@ -262,7 +262,7 @@ No `COLOR_FORE`? That’s because foreground coloring is the default.
 
 ## ⚠️ Terminal Compatibility
 
-`Feather-Tui` uses [`ANSI escape sequences`](https://gist.github.com/fnky/458719343aabd01cfb17a3a4f7296797) to apply styles. However, not all terminal emulators support every sequence. This means some styles might not appear correctly depending on the terminal you're using. For the best experience and full styling support, I recommend using [`alacritty`](https://github.com/alacritty/alacritty)—it's the terminal I used to test all of `Feather-Tui’s` features.
+`Feather-Tui` uses [`ANSI escape sequences`](https://gist.github.com/fnky/458719343aabd01cfb17a3a4f7296797) to apply styles. However, not all terminal emulators support every sequence. This means some styles might not appear correctly depending on the terminal you're using. For the best experience and full styling support, I recommend using [`alacritty`](https://github.com/alacritty/alacritty)—it's the terminal I used to test all of `Feather-Tui`’s features.
 
 ---
 
