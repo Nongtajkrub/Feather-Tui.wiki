@@ -683,3 +683,20 @@ tui::con::Container::new()
     .with_text("Text", None)?
     .draw_fullscreen()?;
 ```
+
+### Clearing the Terminal
+
+Version 2.1.0 introduces the `ren::clear` function, which allows you to clear the entire terminal screen. This function is distinct from `ren::Renderer::clear`, which only clears the renderer's buffer, not the entire terminal.
+
+Before:
+```rust
+// Fullscreen rendering was not possible or not supported.
+```
+
+v2.1.0
+```rust
+use feather_tui as tui;
+
+// Clear the terminal screen.
+tui::ren::clear();
+```
