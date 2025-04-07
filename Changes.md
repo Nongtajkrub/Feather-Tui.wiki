@@ -58,7 +58,7 @@ let selector = slc::Selector::new(up_trig, down_trig, selc_trig);
 
 ## Enhancements
 
-## Documentation Improvements
+### Documentation Improvements
 
 * Added more documentation to the `cpn::header`, `cpn::option`, `cpn::text`, and `lib` modules.
 * Updated documentation for the `selector` module.
@@ -82,7 +82,7 @@ This version is a hotfix; refer to v0.2.8 for the changelog.
 * `TextFlags` now derives `Clone`, `Copy`, `Debug`, `PartialEq`, `Eq`, `Hash`, and `Default`
 * `Text` now derives `Debug`, `Clone` and `PartialEq`.
 
-## Documentation Improvements
+### Documentation Improvements
 
 Updated documentation for new derives.
 
@@ -330,7 +330,7 @@ let mut callback = tui::cbk::Callback::new(callback_func, 5u32);
 callback.remove_arg();
 ```
 
-## Documentation Improvements
+### Documentation Improvements
 
 Updated documentation for new error handling.
 
@@ -376,7 +376,7 @@ fn main() -> tui::err::FtuiResult<()> {
 }
 ```
 
-## Documentation Improvements
+### Documentation Improvements
 
 Fully documented the `error` module.
 
@@ -705,6 +705,6 @@ tui::ren::clear();
 
 Version 2.1.0 fixes a bug where an extra newline was added at the end when drawing to the terminal with `Renderer::draw`.
 
-## Documentation Improvements
+### Documentation Improvements
 
 Updated and enhanced the documentation for better clarity and comprehensiveness.
