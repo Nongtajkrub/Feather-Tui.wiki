@@ -690,7 +690,7 @@ Version 2.1.0 introduces the `ren::clear` function, which allows you to clear th
 
 Before:
 ```rust
-// Fullscreen rendering was not possible or not supported.
+// Was not possible or not supported.
 ```
 
 v2.1.0
