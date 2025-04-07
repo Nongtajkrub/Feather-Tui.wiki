@@ -703,4 +703,4 @@ tui::ren::clear();
 
 ### Fix Extra Newline
 
-Version 2.1.0 fixes a bug where an extra newline was added at the end when drawing to the terminal.
+Version 2.1.0 fixes a bug where an extra newline was added at the end when drawing to the terminal with `Renderer::draw`.
