@@ -630,3 +630,23 @@ Resolved an issue where the cursor was not being hidden as expected when the `re
 The guide has been updated and enhanced with a new [text styling section](https://github.com/Nongtajkrub/Feather-Tui/wiki/Guide#-textflags).
 
 ---
+
+# v2.1.0 (unreleased)
+
+## Enhancements
+
+### Fullscreen Rendering Support
+
+Version 2.1.0 introduces support for creating a fullscreen renderer using the new `Renderer::fullscreen` constructor.
+
+Before:
+```rust
+// Fullscreen rendering was not possible or not supported.
+```
+
+v2.1.0
+```rust
+use feather_tui as tui;
+
+tui::ren::Renderer::fullscreen()?;
+```
