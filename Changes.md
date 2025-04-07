@@ -653,7 +653,7 @@ tui::ren::Renderer::fullscreen()?;
 
 ### Drawing Containers Is Easier
 
-Version 2.1.0 introduces the ability to draw a container directly without needing to create a manually `Renderer`. This can now be done using the `Container::draw` and `Container::draw_fullscreen` methods.
+Version 2.1.0 introduces the ability to draw a container directly without manually creating a Renderer. You can now use the Container::draw and Container::draw_fullscreen methods for quick, one-off rendering. However, if you need to render multiple times, it's recommended to create a Renderer and reuse it to draw the container. This approach is more efficient and avoids redundant setup.
 
 Before:
 ```rust
