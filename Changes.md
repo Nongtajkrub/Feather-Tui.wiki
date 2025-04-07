@@ -650,3 +650,36 @@ use feather_tui as tui;
 
 tui::ren::Renderer::fullscreen()?;
 ```
+
+### Drawing Containers Without a Renderer
+
+Version 2.1.0 introduces the ability to draw a container directly without needing to create a manually `Renderer`. This can now be done using the `Container::draw` and `Container::draw_fullscreen` methods.
+
+Before:
+```rust
+use feather_tui as tui;
+
+// Create a renderer to draw a container.
+tui::ren::Renderer::new(40, 20)
+    .simple_draw(
+        &mut tui::con::Container::new()
+            .with_header("Header")?
+            .with_text("Text", None)?)?;
+```
+
+v2.1.0:
+```rust
+use feather_tui as tui;
+
+// Draw the container directly using the draw method.
+tui::con::Container::new()
+    .with_header("Header")?
+    .with_text("Text", None)?
+    .draw(40, 20)?;
+
+// You can also draw the container in fullscreen.
+tui::con::Container::new()
+    .with_header("Header")?
+    .with_text("Text", None)?
+    .draw_fullscreen()?;
+```
