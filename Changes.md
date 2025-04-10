@@ -633,6 +633,16 @@ The guide has been updated and enhanced with a new [text styling section](https:
 
 # v3.0.0 (unreleased)
 
+## Breaking Changes
+
+### More Function Can Now Return Error
+
+In version 3.0.0, a bug fix was applied that resulted in changes to several functions. Previously, these functions could not return errors, but now they can. The functions affected by this change include:
+
+* `ren::ready`
+* `ren::unready`
+* `ren::Renderer::draw`
+
 ## Enhancements
 
 ### Fullscreen Rendering Support
