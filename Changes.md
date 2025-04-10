@@ -637,7 +637,7 @@ The guide has been updated and enhanced with a new [text styling section](https:
 
 ### More Function Can Now Return Error
 
-In version 3.0.0, a bug fix was applied that resulted in changes to several functions. Previously, these functions could not return errors, but now they can. The functions affected by this change include:
+In version 3.0.0, a [bug fix](https://github.com/Nongtajkrub/Feather-Tui/wiki/Changes#fix-stdout-buffering-issue) was applied that resulted in changes to several functions. Previously, these functions could not return errors, but now they can. The functions affected by this change include:
 
 * `ren::ready`
 * `ren::unready`
@@ -741,7 +741,7 @@ Version 3.0.0 fixes a bug where an extra newline was added at the end when drawi
 
 ### Fix Stdout Buffering Issue
 
-Version 3.0.0 resolves a bug where the ren::ready and ren::unready functions would not take effect immediately due to stdout buffering. However, this fix also introduces a breaking change.
+Version 3.0.0 resolves a bug where the ren::ready and ren::unready functions would not take effect immediately due to stdout buffering. However, this fix also introduces a [breaking change](https://github.com/Nongtajkrub/Feather-Tui/wiki/Changes#more-function-can-now-return-error).
 
 ### Documentation Improvements
 
