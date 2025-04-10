@@ -631,20 +631,20 @@ The guide has been updated and enhanced with a new [text styling section](https:
 
 ---
 
-# v2.1.0 (unreleased)
+# v3.0.0 (unreleased)
 
 ## Enhancements
 
 ### Fullscreen Rendering Support
 
-Version 2.1.0 introduces support for creating a fullscreen renderer using the new `Renderer::fullscreen` constructor.
+Version 3.0.0 introduces support for creating a fullscreen renderer using the new `Renderer::fullscreen` constructor.
 
 Before:
 ```rust
 // Fullscreen rendering was not possible or not supported.
 ```
 
-v2.1.0
+v3.0.0
 ```rust
 use feather_tui as tui;
 
@@ -653,14 +653,14 @@ tui::ren::Renderer::fullscreen()?;
 
 ### New Separator Component
 
-Version 2.1.0 introduces a new component called the `Separator`. A UI component that acts as a separator typically a horizontal line. Each `Separator` can have a different style, specified using the `SeparatorStyle` enum. There are two types of separators available: normal and dotted.
+Version 3.0.0 introduces a new component called the `Separator`. A UI component that acts as a separator typically a horizontal line. Each `Separator` can have a different style, specified using the `SeparatorStyle` enum. There are two types of separators available: normal and dotted.
 
 Before:
 ```rust
 // Was not possible or not supported.
 ```
 
-v2.1.0
+v3.0.0
 ```rust
 use feather_tui as tui;
 
@@ -677,7 +677,7 @@ container.add_separator(separator);
 
 ### Drawing Containers Is Easier
 
-Version 2.1.0 introduces the ability to draw a container directly without manually creating a `Renderer`. You can now use the `Container::draw` and `Container::draw_fullscreen` methods for quick, one-off rendering. However, if you need to render multiple times, it's recommended to create a `Renderer` and reuse it to draw the container. This approach is more efficient and avoids redundant setup.
+Version 3.0.0 introduces the ability to draw a container directly without manually creating a `Renderer`. You can now use the `Container::draw` and `Container::draw_fullscreen` methods for quick, one-off rendering. However, if you need to render multiple times, it's recommended to create a `Renderer` and reuse it to draw the container. This approach is more efficient and avoids redundant setup.
 
 Before:
 ```rust
@@ -691,7 +691,7 @@ tui::ren::Renderer::new(40, 20)
             .with_text("Text", None)?)?;
 ```
 
-v2.1.0:
+v3.0.0:
 ```rust
 use feather_tui as tui;
 
@@ -710,14 +710,14 @@ tui::con::Container::new()
 
 ### Clearing the Terminal
 
-Version 2.1.0 introduces the `ren::clear` function, which allows you to clear the entire terminal screen. This function is distinct from `ren::Renderer::clear`, which only clears the renderer's buffer, not the entire terminal.
+Version 3.0.0 introduces the `ren::clear` function, which allows you to clear the entire terminal screen. This function is distinct from `ren::Renderer::clear`, which only clears the renderer's buffer, not the entire terminal.
 
 Before:
 ```rust
 // Was not possible or not supported.
 ```
 
-v2.1.0
+v3.0.0
 ```rust
 use feather_tui as tui;
 
@@ -727,7 +727,7 @@ tui::ren::clear();
 
 ### Fix Extra Newline
 
-Version 2.1.0 fixes a bug where an extra newline was added at the end when drawing to the terminal with `Renderer::draw`.
+Version 3.0.0 fixes a bug where an extra newline was added at the end when drawing to the terminal with `Renderer::draw`.
 
 ### Documentation Improvements
 
