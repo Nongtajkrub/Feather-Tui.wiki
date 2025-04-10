@@ -653,7 +653,7 @@ tui::ren::Renderer::fullscreen()?;
 
 ### New Separator Component
 
-Version 2.1.0 introduces a new component called the `Separator`. A UI component that acts as a separator typically a horizontal line. 
+Version 2.1.0 introduces a new component called the `Separator`. A UI component that acts as a separator typically a horizontal line. Each `Separator` can have a different style, specified using the `SeparatorStyle` enum. There are two types of separators available: normal and dotted.
 
 Before:
 ```rust
