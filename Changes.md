@@ -739,6 +739,10 @@ tui::ren::clear();
 
 Version 3.0.0 fixes a bug where an extra newline was added at the end when drawing to the terminal with `Renderer::draw`.
 
+### Fix Stdout Buffering Issue
+
+Version 3.0.0 resolves a bug where the ren::ready and ren::unready functions would not take effect immediately due to stdout buffering. However, this fix also introduces a breaking change.
+
 ### Documentation Improvements
 
 Updated and enhanced the documentation for better clarity and comprehensiveness.
