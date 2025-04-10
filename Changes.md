@@ -651,6 +651,30 @@ use feather_tui as tui;
 tui::ren::Renderer::fullscreen()?;
 ```
 
+### New Separator Component
+
+Version 2.1.0 introduces a new component called the `Separator`. A UI component that acts as a separator typically a horizontal line. 
+
+Before:
+```rust
+// Was not possible or not supported.
+```
+
+v2.1.0
+```rust
+use feather_tui as tui;
+
+// Create a normal separator with a solid style.
+let separator = tui::cpn::Separator::normal(tui::cpn::SeparatorStyle::Solid);
+
+// Create a dotted separator with a solid style.
+let separator = tui::cpn::Separator::dotted(tui::cpn::SeparatorStyle::Solid);
+
+// Add the separator to a container.
+let mut container = tui::con::Container::new();
+container.add_separator(separator);
+```
+
 ### Drawing Containers Is Easier
 
 Version 2.1.0 introduces the ability to draw a container directly without manually creating a `Renderer`. You can now use the `Container::draw` and `Container::draw_fullscreen` methods for quick, one-off rendering. However, if you need to render multiple times, it's recommended to create a `Renderer` and reuse it to draw the container. This approach is more efficient and avoids redundant setup.
