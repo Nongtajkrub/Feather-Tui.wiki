@@ -67,11 +67,11 @@ Here is how to create a `Header` and a `Text` component:
 
 ```rust
 // Create a header with a label "Hello, World".
-let header = tui::cpn::hed::Header::new("Hello, World")?;
+let header = tui::cpn::Header::new("Hello, World")?;
 
 // Create a text with a label "This Is A Text".
 // The second argument (None) is TextFlags, I'll talk about that later.
-let text = tui::cpn::txt::Text::new("This Is A Text", None)?;
+let text = tui::cpn::Text::new("This Is A Text", None)?;
 ```
 
 ## ➕ Adding Components To The Container
@@ -193,12 +193,12 @@ No `COLOR_FORE`? That’s because foreground coloring is the default.
 You can combine as many `TextFlags` as you want using the [`bitwise OR operator`](https://en.wikipedia.org/wiki/Bitwise_operation#OR) (|). This gives you a flexible way to mix and match alignment, color, and style to suit your UI needs. Here is how you can create a text component that is aligned to the right, has the color red, and is underlined and bold:
 
 ```rust
-tui::cpn::txt::Text::new(
+tui::cpn::Text::new(
     "This Is A Text",
-    tui::cpn::txt::TextFlags::ALIGN_RIGHT |
-    tui::cpn::txt::TextFlags::COLOR_RED |
-    tui::cpn::txt::TextFlags::STYLE_BOLD |
-    tui::cpn::txt::TextFlags::STYLE_UNDER)?;
+    tui::cpn::TextFlags::ALIGN_RIGHT |
+    tui::cpn::TextFlags::COLOR_RED |
+    tui::cpn::TextFlags::STYLE_BOLD |
+    tui::cpn::TextFlags::STYLE_UNDER)?;
 ```
 
 
@@ -212,14 +212,14 @@ use feather_tui as tui;
 fn main () -> tui::err::FtuiResult<()> {
     let mut container = tui::con::Container::new();
 
-    let header = tui::cpn::hed::Header::new("Hello, World")?;
+    let header = tui::cpn::Header::new("Hello, World")?;
     let text = 
-        tui::cpn::txt::Text::new(
+        tui::cpn::Text::new(
             "This Is A Text",
-            tui::cpn::txt::TextFlags::ALIGN_RIGHT |
-            tui::cpn::txt::TextFlags::COLOR_RED |
-            tui::cpn::txt::TextFlags::STYLE_BOLD |
-            tui::cpn::txt::TextFlags::STYLE_UNDER)?;
+            tui::cpn::TextFlags::ALIGN_RIGHT |
+            tui::cpn::TextFlags::COLOR_RED |
+            tui::cpn::TextFlags::STYLE_BOLD |
+            tui::cpn::TextFlags::STYLE_UNDER)?;
 
     container.set_header(header);
     container.add_text(text);
@@ -278,10 +278,10 @@ fn main() -> tui::err::FtuiResult<()> {
                 .with_header("Hello, World")?
                 .with_text(
                     "This Is A Text",
-                    tui::cpn::txt::TextFlags::ALIGN_RIGHT |
-                    tui::cpn::txt::TextFlags::COLOR_RED |
-                    tui::cpn::txt::TextFlags::STYLE_UNDER |
-                    tui::cpn::txt::TextFlags::STYLE_BOLD)?)?;
+                    tui::cpn::TextFlags::ALIGN_RIGHT |
+                    tui::cpn::TextFlags::COLOR_RED |
+                    tui::cpn::TextFlags::STYLE_UNDER |
+                    tui::cpn::TextFlags::STYLE_BOLD)?)?;
 
     std::thread::sleep(std::time::Duration::from_secs(5));
     tui::ren::unready();
@@ -344,7 +344,7 @@ tui::cbk_new_callback_func!(callback_func, argument, {
                 .with_header("Callback Trigger")?  // Add header to container
                 .with_text(
                     &format!("Option {} selected", number_as_str),  // Display which option was selected
-                    tui::cpn::txt::TextFlags::COLOR_RED_BACK)?)?;    // Red background for the text
+                    tui::cpn::TextFlags::COLOR_RED_BACK)?)?;    // Red background for the text
     
     // Pause for 1 second to show the selection message
     std::thread::sleep(std::time::Duration::from_secs(1));
@@ -363,9 +363,9 @@ fn main() -> tui::err::FtuiResult<()> {
         .with_option("Option2", tui::cbk::Callback::new(callback_func, 2u32))?
         .with_text(
             "w, s, e to navigate / q to quit",
-            tui::cpn::txt::TextFlags::COLOR_YELLOW_BACK |
-            tui::cpn::txt::TextFlags::ALIGN_BOTTOM |
-            tui::cpn::txt::TextFlags::ALIGN_RIGHT)?
+            tui::cpn::TextFlags::COLOR_YELLOW_BACK |
+            tui::cpn::TextFlags::ALIGN_BOTTOM |
+            tui::cpn::TextFlags::ALIGN_RIGHT)?
         .with_selector(
             tui::slc::Selector::new(
                 tui::trg::Trigger::new(up_trig_func, key_char),      // Up trigger ('w' key)
