@@ -15,7 +15,7 @@ cargo add feather-tui
 
 Alternatively, you can manually add this line to your `Cargo.toml`:
 ```toml
-feather-tui = "1.0.3"
+feather-tui = "2.0.0"
 ```
 
 ## 🔄 Import
