@@ -15,7 +15,7 @@ cargo add feather-tui
 
 Alternatively, you can manually add this line to your `Cargo.toml`:
 ```toml
-feather-tui = "2.0.0"
+feather-tui = "3.0.0"
 ```
 
 ## 🔄 Import
@@ -42,11 +42,13 @@ fn main() -> tui::err::FtuiResult<()> {
 
 Let's start by creating a simple terminal UI to understand the basics.
 
-## 🫙 Create A Container
+## 🫙 Container
 
-First, we will create something called a `Container`, which is used to store and organize UI elements.
+Let's talk about `Container`. It is used to store and organize UI elements.
 
-Here is how to create a container:
+### 🔨 Create A Container
+
+To create a simple container that contains no UI elements, we can do this:
 
 ```rust
 let mut container = tui::con::Container::new();
@@ -61,11 +63,9 @@ There are two types of elements: **components** and **helpers**. For simple UI w
 | Components     | include `Header`, `Option`, and `Text`, each serving a different purpose.                                        |
 | Helpers        | currently consist of a single element: the `Selector`, which is used to navigate and select `Option` components. |
 
-### 🧩 Create Components
+### 🧩 Components
 
-Now, let's add some components to the container. For now, we'll include only a `Header` and a `Text` component. Before adding them, we first need to create them.
-
-Here is how to create a `Header` and a `Text` component:
+Now, let's add some components to the container. For now, we'll include only a `Header` and a `Text` component. Before adding them, we first need to create them:
 
 ```rust
 // Create a header with a label "Hello, World".
@@ -119,7 +119,7 @@ No `COLOR_FORE`? That’s because foreground coloring is the default.
 You can combine as many `TextFlags` as you want using the [`bitwise OR operator`](https://en.wikipedia.org/wiki/Bitwise_operation#OR) (|). This gives you a flexible way to mix and match alignment, color, and style to suit your UI needs. Here is how you can create a text component that is aligned to the right, has the color red, and is underlined and bold:
 
 ```rust
-tui::cpn::Text::new(
+let text = tui::cpn::Text::new(
     "This Is A Text",
     tui::cpn::TextFlags::ALIGN_RIGHT |
     tui::cpn::TextFlags::COLOR_RED |
@@ -138,9 +138,24 @@ container.set_header(header);
 container.add_text(text);
 ```
 
+Alternatively, you can also use method chaining to add components:
+
+```rust
+container
+    .with_header("Hello, World")?
+    .with_text(
+        "This Is A Text",
+        tui::cpn::TextFlags::ALIGN_RIGHT |
+        tui::cpn::TextFlags::COLOR_RED |
+        tui::cpn::TextFlags::STYLE_UNDER |
+        tui::cpn::TextFlags::STYLE_BOLD)?
+```
+
 ## 🖌️ Draw The UI
 
 There are six steps to drawing the UI.
+
+> However, you can simplify rendering by using the Container::draw method. This lets you render the container without explicitly creating a `Renderer`. You should only use this for quick, one-off rendering. If you need to render multiple times, it's recommended to create a `Renderer` and reuse it to draw the container since it is more efficient and avoids redundant setup. Also, if you are a beginner, I recommend you follow this guide first!
 
 ### 📺 Create A Renderer
 
@@ -236,36 +251,9 @@ fn main () -> tui::err::FtuiResult<()> {
 }
 ```
 
-
-## 🚀 Optimization
-
-While the code above works fine, it’s a bit too long for my taste. Let's make it more concise.
-
-### 🔹 Adding Components To The Container
-
-Instead of manually configuring each component, you can use method chaining for a cleaner and more expressive setup:
-
-```rust
-// Create a container with a header and a text component.
-let mut container = tui::con::Container::new()
-    .with_header("Hello, World")?
-    .with_text("This is a text", None)?;
-```
-
-### 🔹 Drawing The UI
-
-To simplify rendering, you can use the `Container::draw` method. This lets you render the container without explicitly creating a Renderer.
-
-> You should only use this for quick, one-off rendering. if you need to render multiple times, it's recommended to create a Renderer and reuse it to draw the container. This approach is more efficient and avoids redundant setup.
-
-```rust
-// Draw the container with the width and height of 40 and 20.
-tui::con::Container::new().draw(40, 20);
-```
-
 ## 🎯 Optimized Code
 
-Here's the optimized version of our program. This version is shorter, cleaner, and easier to read while achieving the same result:
+Here's the optimized version of the code. This version is shorter, cleaner, and easier to read while achieving the same result:
 
 ```rust
 use feather_tui as tui;
