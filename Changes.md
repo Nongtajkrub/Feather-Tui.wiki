@@ -631,7 +631,7 @@ The guide has been updated and enhanced with a new [text styling section](https:
 
 ---
 
-# v3.0.0 (unreleased)
+# v3.0.0
 
 ## Breaking Changes
 
