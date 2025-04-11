@@ -52,9 +52,9 @@ Here is how to create a container:
 let mut container = tui::con::Container::new();
 ```
 
-### ⚙️ Components
+### ⚙️ Elements
 
-There are two types of elements: **components** and **helpers**.
+There are two types of elements: **components** and **helpers**. For simple UI we only need the components.
 
 | Types          | Description                                                                                                      |
 | -------------- | ---------------------------------------------------------------------------------------------------------------- |
