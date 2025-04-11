@@ -136,7 +136,11 @@ container.set_header(header);
 container.add_text(text);
 ```
 
-## 📺 Create A Renderer
+## 🖌️ Draw The UI
+
+There are six steps to drawing the UI.
+
+### 📺 Create A Renderer
 
 To render and display our UI to the terminal, we'll need a `Renderer`. Here is how to create a `Renderer`:
 
@@ -145,7 +149,7 @@ To render and display our UI to the terminal, we'll need a `Renderer`. Here is h
 let mut renderer = tui::ren::Renderer::new(40, 20);
 ```
 
-## 🔌 Readying The Terminal
+### 🔌 Readying The Terminal
 
 Before drawing anything to the terminal, we have to prepare the terminal for rendering:
 
@@ -153,7 +157,7 @@ Before drawing anything to the terminal, we have to prepare the terminal for ren
 tui::ren::ready()?;
 ```
 
-## 🧹 Clearing The Renderer Buffer
+### 🧹 Clearing The Renderer Buffer
 
 Before rendering, we need to clear the `Renderer` buffer. This buffer holds the data that will be drawn to the screen:
 
@@ -161,7 +165,7 @@ Before rendering, we need to clear the `Renderer` buffer. This buffer holds the 
 renderer.clear();
 ```
 
-## 🖼️ Rendering The Container
+### 🖼️ Rendering The Container
 
 Now let's render the container, which populates the `Renderer` buffer with UI elements:
 
@@ -169,7 +173,7 @@ Now let's render the container, which populates the `Renderer` buffer with UI el
 renderer.render(&mut container)?;
 ``` 
 
-## 🖌️ Drawing The UI
+### 🖌️ Drawing The UI
 
 Finally, we draw the UI to the terminal:
 
@@ -185,7 +189,7 @@ So you can admire you terminal UI. Let's add a delay of 5 seconds before deiniti
 std::thread::sleep(std::time::Duration::from_secs(5));
 ```
 
-## 🛑 Deinitializing
+### 🛑 Deinitializing
 
 Finally, restores the terminal state after rendering is done:
 
