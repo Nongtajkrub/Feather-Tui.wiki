@@ -165,7 +165,7 @@ container.draw(40, 20);
 renderer.simple_draw(&mut container)?;
 ```
 
-However if you're just getting started, it's recommended to follow those steps to better understand the rendering process. 
+However if you're just getting started, it's recommended to follow these steps to better understand the rendering process. 
 
 ### 📺 Create A Renderer
 
