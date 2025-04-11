@@ -44,6 +44,12 @@ Let's start by creating a simple terminal UI to understand the basics.
 
 ## 🫙 Create A Container
 
+Here is how to create a container:
+
+```rust
+let mut container = tui::con::Container::new();
+```
+
 First, we will create something called a `Container`, which is used to store and organize UI elements.
 
 ### ⚙️ Components
@@ -54,12 +60,6 @@ There are two types of elements: **components** and **helpers**.
 | -------------- | ---------------------------------------------------------------------------------------------------------------- |
 | Components     | include `Header`, `Option`, and `Text`, each serving a different purpose.                                        |
 | Helpers        | currently consist of a single element: the `Selector`, which is used to navigate and select `Option` components. |
-
-Here is how to create a container:
-
-```rust
-let mut container = tui::con::Container::new();
-```
 
 ### 🧩 Create Components
 
