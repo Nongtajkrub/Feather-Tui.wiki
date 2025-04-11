@@ -195,9 +195,7 @@ tui::cpn::Text::new(
     tui::cpn::TextFlags::STYLE_UNDER)?;
 ```
 
-## ⚠️ Terminal Compatibility
-
-`Feather-Tui` uses [`ANSI escape sequences`](https://gist.github.com/fnky/458719343aabd01cfb17a3a4f7296797) to apply styles. However, not all terminal emulators support every sequence. This means some styles might not appear correctly depending on the terminal you're using. For the best experience and full styling support, I recommend using [`alacritty`](https://github.com/alacritty/alacritty)—it's the terminal I used to test all of `Feather-Tui`’s features.
+> `Feather-Tui` uses [`ANSI escape sequences`](https://gist.github.com/fnky/458719343aabd01cfb17a3a4f7296797) to apply styles. However, not all terminal emulators support every sequence. This means some styles might not appear correctly depending on the terminal you're using. For the best experience and full styling support, I recommend using [`alacritty`](https://github.com/alacritty/alacritty)—it's the terminal I used to test all of `Feather-Tui`’s features.
 
 ## 📜 Full Code
 
@@ -243,20 +241,24 @@ While the code above works fine, it’s a bit too long for my taste. Let's make 
 
 ### 🔹 Adding Components To The Container
 
-Instead of manually setting each component, we can use method chaining:
+Instead of manually configuring each component, you can use method chaining for a cleaner and more expressive setup:
 
 ```rust
+// Create a container with a header and a text component.
 let mut container = tui::con::Container::new()
     .with_header("Hello, World")?
-    .with_text("This Is A Text", None)?;
+    .with_text("This is a text", None)?;
 ```
 
 ### 🔹 Drawing The UI
 
-We can simplify the rendering process using `Renderer::simple_draw()`, which handles the full rendering cycle (`clear`, `render`, `draw`) in a single method call:
+To simplify rendering, you can use the `Container::draw` method. This lets you render the container without explicitly creating a Renderer.
+
+> You should only use this for quick, one-off rendering. if you need to render multiple times, it's recommended to create a Renderer and reuse it to draw the container. This approach is more efficient and avoids redundant setup.
 
 ```rust
-renderer.simple_draw(&mut container)?;
+// Draw the container with the width and height of 40 and 20.
+tui::con::Container::new().draw(40, 20);
 ```
 
 ## 🎯 Optimized Code
@@ -269,16 +271,15 @@ use feather_tui as tui;
 fn main() -> tui::err::FtuiResult<()> {
     tui::ren::ready()?;
 
-    tui::ren::Renderer::new(40, 20)
-        .simple_draw(
-            &mut tui::con::Container::new()
-                .with_header("Hello, World")?
-                .with_text(
-                    "This Is A Text",
-                    tui::cpn::TextFlags::ALIGN_RIGHT |
-                    tui::cpn::TextFlags::COLOR_RED |
-                    tui::cpn::TextFlags::STYLE_UNDER |
-                    tui::cpn::TextFlags::STYLE_BOLD)?)?;
+    tui::con::Container::new()
+        .with_header("Hello, World")?
+        .with_text(
+            "This Is A Text",
+            tui::cpn::TextFlags::ALIGN_RIGHT |
+            tui::cpn::TextFlags::COLOR_RED |
+            tui::cpn::TextFlags::STYLE_UNDER |
+            tui::cpn::TextFlags::STYLE_BOLD)?
+        .draw(40, 20)?;
 
     std::thread::sleep(std::time::Duration::from_secs(5));
     tui::ren::unready()?;
