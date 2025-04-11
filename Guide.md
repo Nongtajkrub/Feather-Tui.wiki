@@ -46,7 +46,7 @@ Let's start by creating a simple terminal UI to understand the basics.
 
 First, we will create something called a `Container`, which is used to store and organize UI elements.
 
-## ⚙️ Components
+### ⚙️ Components
 
 There are two types of elements: **components** and **helpers**.
 
