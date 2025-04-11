@@ -46,6 +46,8 @@ Let's start by creating a simple terminal UI to understand the basics.
 
 First, we will create something called a `Container`, which is used to store and organize UI elements.
 
+## ⚙️ Components
+
 There are two types of elements: **components** and **helpers**.
 
 | Types          | Description                                                                                                      |
@@ -59,7 +61,7 @@ Here is how to create a container:
 let mut container = tui::con::Container::new();
 ```
 
-## 🧩 Create Components
+### 🧩 Create Components
 
 Now, let's add some components to the container. For now, we'll include only a `Header` and a `Text` component. Before adding them, we first need to create them.
 
@@ -74,11 +76,11 @@ let header = tui::cpn::Header::new("Hello, World")?;
 let text = tui::cpn::Text::new("This Is A Text", None)?;
 ```
 
-## 🚩 TextFlags
+### 🚩 TextFlags
 
 Let’s add some style to our UI! Remember those `TextFlags` I mentioned earlier but didn’t go into detail about? Well, now’s the time to talk about them—they’re what you’ll use to style your Terminal UI. There are three categories of flags, totaling 19 different options. Here’s a breakdown of the categories and what each flag does:
 
-### 🔹 Alignment
+#### 🔹 Alignment
 
 Wondering why there's no `ALIGN_LEFT`? That’s because left alignment is the default behavior.
 
@@ -88,7 +90,7 @@ Wondering why there's no `ALIGN_LEFT`? That’s because left alignment is the de
 | `ALIGN_MIDDLE` | Centers text horizontally in the renderer. |
 | `ALIGN_BOTTOM` | Aligns text to the bottom of the renderer. |
 
-### 🔹 Colors
+#### 🔹 Colors
 
 No `COLOR_FORE`? That’s because foreground coloring is the default.
 
@@ -104,7 +106,7 @@ No `COLOR_FORE`? That’s because foreground coloring is the default.
 | `COLOR_CYAN`    | Apply the cyan color to the text component.                             |
 | `COLOR_WHITE`   | Apply the white color to the text component.                            |
 
-### 🔹 Style
+#### 🔹 Style
 
 | Flags           | Purpose                                           |
 | --------------- | ------------------------------------------------- |
@@ -127,7 +129,7 @@ tui::cpn::Text::new(
 
 > `Feather-Tui` uses [`ANSI escape sequences`](https://gist.github.com/fnky/458719343aabd01cfb17a3a4f7296797) to apply styles. However, not all terminal emulators support every sequence. This means some styles might not appear correctly depending on the terminal you're using. For the best experience and full styling support, I recommend using [`alacritty`](https://github.com/alacritty/alacritty)—it's the terminal I used to test all of `Feather-Tui`’s features.
 
-## ➕ Adding Components To The Container
+### ➕ Adding Components To The Container
 
 Finally, add both components to the container:
 
