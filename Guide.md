@@ -183,7 +183,7 @@ Finally, we draw the UI to the terminal:
 renderer.draw()?;
 ```
 
-## ⚠️ Extra Step
+### ⚠️ Extra Step
 
 So you can admire you terminal UI. Let's add a delay of 5 seconds before deinitializing:
 
