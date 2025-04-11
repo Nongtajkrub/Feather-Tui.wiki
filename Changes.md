@@ -654,7 +654,7 @@ Before:
 // Fullscreen rendering was not possible or not supported.
 ```
 
-v3.0.0
+v3.0.0:
 ```rust
 use feather_tui as tui;
 
@@ -670,7 +670,7 @@ Before:
 // Was not possible or not supported.
 ```
 
-v3.0.0
+v3.0.0:
 ```rust
 use feather_tui as tui;
 
@@ -727,12 +727,44 @@ Before:
 // Was not possible or not supported.
 ```
 
-v3.0.0
+v3.0.0:
 ```rust
 use feather_tui as tui;
 
 // Clear the terminal screen.
 tui::ren::clear();
+```
+
+### PartialEq For FtuiError
+
+Version 3.0.0 introduces the ability to compare `FtuiError` enum varaints.
+
+Before:
+```rust
+// Was not possible or not supported.
+```
+
+v3.0.0:
+```rust
+use feather_tui as tui;
+
+// Variants of the same type are considered equal.
+assert_eq!(
+    tui::err::FtuiError::TextFlagNoneWithOther,
+    tui::err::FtuiError::TextFlagNoneWithOther);
+
+// Variants of different types are not equal.
+assert_ne!(
+    tui::err::FtuiError::TextFlagNoneWithOther,
+    tui::err::FtuiError::TextFlagMultipleColor);
+
+// StdInputOutputError variants are treated as equal even if their inner errors differ.
+use std::io::{Error, ErrorKind};
+use tui::err::FtuiError;
+
+assert_eq!(
+    FtuiError::StdInputOutputError(Error::from(ErrorKind::NotFound)),
+    FtuiError::StdInputOutputError(Error::from(ErrorKind::PermissionDenied)));
 ```
 
 ### Fix Extra Newline
