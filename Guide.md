@@ -184,12 +184,6 @@ No `COLOR_FORE`? That’s because foreground coloring is the default.
 | `STYLE_UNDER`   | <u>Underlined</u> the text component.             |
 | `STYLE_STRIKE`  | Applies ~~strike through~~ to the text component. |
 
-## ⚠️ Terminal Compatibility
-
-`Feather-Tui` uses [`ANSI escape sequences`](https://gist.github.com/fnky/458719343aabd01cfb17a3a4f7296797) to apply styles. However, not all terminal emulators support every sequence. This means some styles might not appear correctly depending on the terminal you're using. For the best experience and full styling support, I recommend using [`alacritty`](https://github.com/alacritty/alacritty)—it's the terminal I used to test all of `Feather-Tui`’s features.
-
-## 🎨 Styling
-
 You can combine as many `TextFlags` as you want using the [`bitwise OR operator`](https://en.wikipedia.org/wiki/Bitwise_operation#OR) (|). This gives you a flexible way to mix and match alignment, color, and style to suit your UI needs. Here is how you can create a text component that is aligned to the right, has the color red, and is underlined and bold:
 
 ```rust
@@ -201,6 +195,9 @@ tui::cpn::Text::new(
     tui::cpn::TextFlags::STYLE_UNDER)?;
 ```
 
+## ⚠️ Terminal Compatibility
+
+`Feather-Tui` uses [`ANSI escape sequences`](https://gist.github.com/fnky/458719343aabd01cfb17a3a4f7296797) to apply styles. However, not all terminal emulators support every sequence. This means some styles might not appear correctly depending on the terminal you're using. For the best experience and full styling support, I recommend using [`alacritty`](https://github.com/alacritty/alacritty)—it's the terminal I used to test all of `Feather-Tui`’s features.
 
 ## 📜 Full Code
 
