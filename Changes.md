@@ -737,7 +737,7 @@ tui::ren::clear();
 
 ### PartialEq For FtuiError
 
-Version 3.0.0 introduces the ability to compare `FtuiError` enum varaints.
+Version 3.0.0 introduces the ability to compare `FtuiError` enum variants.
 
 Before:
 ```rust
