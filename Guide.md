@@ -74,6 +74,59 @@ let header = tui::cpn::Header::new("Hello, World")?;
 let text = tui::cpn::Text::new("This Is A Text", None)?;
 ```
 
+## 🚩 TextFlags
+
+Let’s add some style to our UI! Remember those `TextFlags` I mentioned earlier but didn’t go into detail about? Well, now’s the time to talk about them—they’re what you’ll use to style your Terminal UI. There are three categories of flags, totaling 19 different options. Here’s a breakdown of the categories and what each flag does:
+
+### 🔹 Alignment
+
+Wondering why there's no `ALIGN_LEFT`? That’s because left alignment is the default behavior.
+
+| Flags          | Purpose                                    |
+| -------------- | ------------------------------------------ |
+| `ALIGN_RIGHT`  | Aligns text to the right of the renderer.  |
+| `ALIGN_MIDDLE` | Centers text horizontally in the renderer. |
+| `ALIGN_BOTTOM` | Aligns text to the bottom of the renderer. |
+
+### 🔹 Colors
+
+No `COLOR_FORE`? That’s because foreground coloring is the default.
+
+| Flags           | Purpose                                                                 |
+| --------------- | ----------------------------------------------------------------------- |
+| `COLOR_BACK`    | Applies the color to the background of the text. |
+| `COLOR_BLACK`   | Apply the black color to the text component.                            |
+| `COLOR_RED`     | Apply the red color to the text component.                              |
+| `COLOR_GREEN`   | Apply the green color to the text component.                            |
+| `COLOR_YELLOW`  | Apply the yellow color to the text component.                           |
+| `COLOR_BLUE`    | Apply the blue color to the text component.                             |
+| `COLOR_MAGENTA` | Apply the magenta color to the text component.                          |
+| `COLOR_CYAN`    | Apply the cyan color to the text component.                             |
+| `COLOR_WHITE`   | Apply the white color to the text component.                            |
+
+### 🔹 Style
+
+| Flags           | Purpose                                           |
+| --------------- | ------------------------------------------------- |
+| `STYLE_BOLD`    | Make the text component **bold**                  |
+| `STYLE_DIM`     | dim the text component                            |
+| `STYLE_ITALIC`  | Make the text component _italic_.                 |
+| `STYLE_UNDER`   | <u>Underlined</u> the text component.             |
+| `STYLE_STRIKE`  | Applies ~~strike through~~ to the text component. |
+
+You can combine as many `TextFlags` as you want using the [`bitwise OR operator`](https://en.wikipedia.org/wiki/Bitwise_operation#OR) (|). This gives you a flexible way to mix and match alignment, color, and style to suit your UI needs. Here is how you can create a text component that is aligned to the right, has the color red, and is underlined and bold:
+
+```rust
+tui::cpn::Text::new(
+    "This Is A Text",
+    tui::cpn::TextFlags::ALIGN_RIGHT |
+    tui::cpn::TextFlags::COLOR_RED |
+    tui::cpn::TextFlags::STYLE_BOLD |
+    tui::cpn::TextFlags::STYLE_UNDER)?;
+```
+
+> `Feather-Tui` uses [`ANSI escape sequences`](https://gist.github.com/fnky/458719343aabd01cfb17a3a4f7296797) to apply styles. However, not all terminal emulators support every sequence. This means some styles might not appear correctly depending on the terminal you're using. For the best experience and full styling support, I recommend using [`alacritty`](https://github.com/alacritty/alacritty)—it's the terminal I used to test all of `Feather-Tui`’s features.
+
 ## ➕ Adding Components To The Container
 
 Finally, add both components to the container:
@@ -139,59 +192,6 @@ Finally, restores the terminal state after rendering is done:
 ```rust
 tui::ren::unready()?;
 ```
-
-## 🚩 TextFlags
-
-Let’s add some style to our UI! Remember those `TextFlags` I mentioned earlier but didn’t go into detail about? Well, now’s the time to talk about them—they’re what you’ll use to style your Terminal UI. There are three categories of flags, totaling 19 different options. Here’s a breakdown of the categories and what each flag does:
-
-### 🔹 Alignment
-
-Wondering why there's no `ALIGN_LEFT`? That’s because left alignment is the default behavior.
-
-| Flags          | Purpose                                    |
-| -------------- | ------------------------------------------ |
-| `ALIGN_RIGHT`  | Aligns text to the right of the renderer.  |
-| `ALIGN_MIDDLE` | Centers text horizontally in the renderer. |
-| `ALIGN_BOTTOM` | Aligns text to the bottom of the renderer. |
-
-### 🔹 Colors
-
-No `COLOR_FORE`? That’s because foreground coloring is the default.
-
-| Flags           | Purpose                                                                 |
-| --------------- | ----------------------------------------------------------------------- |
-| `COLOR_BACK`    | Applies the color to the background of the text. |
-| `COLOR_BLACK`   | Apply the black color to the text component.                            |
-| `COLOR_RED`     | Apply the red color to the text component.                              |
-| `COLOR_GREEN`   | Apply the green color to the text component.                            |
-| `COLOR_YELLOW`  | Apply the yellow color to the text component.                           |
-| `COLOR_BLUE`    | Apply the blue color to the text component.                             |
-| `COLOR_MAGENTA` | Apply the magenta color to the text component.                          |
-| `COLOR_CYAN`    | Apply the cyan color to the text component.                             |
-| `COLOR_WHITE`   | Apply the white color to the text component.                            |
-
-### 🔹 Style
-
-| Flags           | Purpose                                           |
-| --------------- | ------------------------------------------------- |
-| `STYLE_BOLD`    | Make the text component **bold**                  |
-| `STYLE_DIM`     | dim the text component                            |
-| `STYLE_ITALIC`  | Make the text component _italic_.                 |
-| `STYLE_UNDER`   | <u>Underlined</u> the text component.             |
-| `STYLE_STRIKE`  | Applies ~~strike through~~ to the text component. |
-
-You can combine as many `TextFlags` as you want using the [`bitwise OR operator`](https://en.wikipedia.org/wiki/Bitwise_operation#OR) (|). This gives you a flexible way to mix and match alignment, color, and style to suit your UI needs. Here is how you can create a text component that is aligned to the right, has the color red, and is underlined and bold:
-
-```rust
-tui::cpn::Text::new(
-    "This Is A Text",
-    tui::cpn::TextFlags::ALIGN_RIGHT |
-    tui::cpn::TextFlags::COLOR_RED |
-    tui::cpn::TextFlags::STYLE_BOLD |
-    tui::cpn::TextFlags::STYLE_UNDER)?;
-```
-
-> `Feather-Tui` uses [`ANSI escape sequences`](https://gist.github.com/fnky/458719343aabd01cfb17a3a4f7296797) to apply styles. However, not all terminal emulators support every sequence. This means some styles might not appear correctly depending on the terminal you're using. For the best experience and full styling support, I recommend using [`alacritty`](https://github.com/alacritty/alacritty)—it's the terminal I used to test all of `Feather-Tui`’s features.
 
 ## 📜 Full Code
 
