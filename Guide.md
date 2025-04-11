@@ -153,9 +153,19 @@ container
 
 ## 🖌️ Draw The UI
 
-There are six steps to drawing the UI.
+There are six steps to drawing the UI. Alternatively, for quick and simple use cases, you can use the `Container::draw` method to render a container directly without creating a `Renderer` or going through manual rendering steps. This is ideal for one-off renders. If you're planning to render multiple times, it's more efficient to create a `Renderer` and reuse it to avoid redundant setup. In such cases, `Renderer::simple_draw` offers a convenient way to streamline the process.
 
-> However, you can simplify rendering by using the `Container::draw method`. This lets you render the container without explicitly creating a `Renderer`. You should only use this for quick, one-off rendering. If you need to render multiple times, it's recommended to create a `Renderer` and reuse it to draw the container since it is more efficient and avoids redundant setup. Also, if you are a beginner, I recommend you follow this guide first!
+```rust
+// Draw the container with a width and height of 40 and 20 using the Container::draw method.
+// We are using the container we created earlier.
+container.draw(40, 20);
+
+// Draw the container with a width and height of 40 and 20 using the Renderer::simple_draw method.
+// We are using the renderer we created earlier.
+renderer.simple_draw(&mut container)?;
+```
+
+However if you're just getting started, it's recommended to follow those steps to better understand the rendering process. 
 
 ### 📺 Create A Renderer
 
