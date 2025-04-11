@@ -1,6 +1,6 @@
 ---
 
-**This guide is only compatible with version v1.0.0 or higher of Feather-Tui!**
+**This guide is only compatible with version v3.0.0 or higher of Feather-Tui!**
 
 ---
 
@@ -101,7 +101,7 @@ There are six steps to drawing the UI. Since we've already created a `Renderer`,
 The first step is preparing the terminal for rendering:
 
 ```rust
-tui::ren::ready();
+tui::ren::ready()?;
 ```
 
 ### 🔹 Clearing The Renderer Buffer
@@ -125,7 +125,7 @@ renderer.render(&mut container)?;
 Finally, we draw the UI to the terminal:
 
 ```rust
-renderer.draw();
+renderer.draw()?;
 ```
 
 ### 🔹 Extra Step
@@ -141,7 +141,7 @@ std::thread::sleep(std::time::Duration::from_secs(5));
 Finally, restores the terminal state after rendering is done:
 
 ```rust
-tui::ren::unready();
+tui::ren::unready()?;
 ```
 
 ## 🚩 TextFlags
@@ -227,10 +227,10 @@ fn main () -> tui::err::FtuiResult<()> {
 
     renderer.clear();
     renderer.render(&mut container)?;
-    renderer.draw();
+    renderer.draw()?;
 
     std::thread::sleep(std::time::Duration::from_secs(5));
-    tui::ren::unready();
+    tui::ren::unready()?;
 
     Ok(())
 }
@@ -267,7 +267,7 @@ Here's the optimized version of our program. This version is shorter, cleaner, a
 use feather_tui as tui;
 
 fn main() -> tui::err::FtuiResult<()> {
-    tui::ren::ready();
+    tui::ren::ready()?;
 
     tui::ren::Renderer::new(40, 20)
         .simple_draw(
@@ -281,7 +281,7 @@ fn main() -> tui::err::FtuiResult<()> {
                     tui::cpn::TextFlags::STYLE_BOLD)?)?;
 
     std::thread::sleep(std::time::Duration::from_secs(5));
-    tui::ren::unready();
+    tui::ren::unready()?;
 
     Ok(())
 }
@@ -295,121 +295,135 @@ For the mean time here is an example.
 
 ```rust
 use feather_tui as tui;
+use std::thread;
+use std::time::Duration;
 
-// Define trigger functions for handling keyboard input
-// This macro creates a function that checks if 'w' key was pressed (for moving up)
+// Trigger function for 'w' key (move up)
 tui::trg_new_trigger_func!(up_trig_func, key_char, {
     match tui::trg::cast_arg::<Option<char>>(key_char)? {
-        Some(c) => Ok(*c == 'w'),  // Return true if 'w' is pressed
-        None => Ok(false),          // Return false if no key was pressed
+        Some(c) => Ok(*c == 'w'),
+        None => Ok(false),
     }
 });
 
-// Create trigger function for moving down with 's' key
+// Trigger function for 's' key (move down)
 tui::trg_new_trigger_func!(down_trig_func, key_char, {
     match tui::trg::cast_arg::<Option<char>>(key_char)? {
-        Some(c) => Ok(*c == 's'),  // Return true if 's' is pressed
+        Some(c) => Ok(*c == 's'),
         None => Ok(false),
     }
 });
 
-// Create trigger function for selection with 'e' key
+// Trigger function for 'e' key (select)
 tui::trg_new_trigger_func!(selc_trig_func, key_char, {
     match tui::trg::cast_arg::<Option<char>>(key_char)? {
-        Some(c) => Ok(*c == 'e'),  // Return true if 'e' is pressed
+        Some(c) => Ok(*c == 'e'),
         None => Ok(false),
     }
 });
 
-// Create trigger function for quitting with 'q' key
+// Trigger function for 'q' key (quit)
 tui::trg_new_trigger_func!(quit_trig_func, key_char, {
     match tui::trg::cast_arg::<Option<char>>(key_char)? {
-        Some(c) => Ok(*c == 'q'),  // Return true if 'q' is pressed
+        Some(c) => Ok(*c == 'q'),
         None => Ok(false),
     }
 });
 
-// Define callback function that executes when a menu option is selected
+// Callback function triggered when a menu option is selected
 tui::cbk_new_callback_func!(callback_func, argument, {
-    // Convert the u32 argument to a string to display which option was selected
-    let number_as_str = tui::cbk::cast_arg::<u32>(argument)?.to_string();
-    
-    // Create a new renderer with dimensions 40x20
-    tui::ren::Renderer::new(40, 20)
-        .simple_draw(
-            &mut tui::con::Container::new()
-                .with_header("Callback Trigger")?  // Add header to container
-                .with_text(
-                    &format!("Option {} selected", number_as_str),  // Display which option was selected
-                    tui::cpn::TextFlags::COLOR_RED_BACK)?)?;    // Red background for the text
-    
-    // Pause for 1 second to show the selection message
-    std::thread::sleep(std::time::Duration::from_secs(1));
+    let number = tui::cbk::cast_arg::<u32>(argument)?.to_string();
+
+    // Show a simple confirmation message
+    tui::con::Container::new()
+        .with_header("Callback Trigger")?
+        .with_text(
+            &format!("Option {} selected", number),
+            tui::cpn::TextFlags::COLOR_RED_BACK,
+        )?
+        .draw_fullscreen()?;
+
+    // Wait 1 second before returning
+    thread::sleep(Duration::from_secs(1));
 
     Ok(())
 });
 
-fn main() -> tui::err::FtuiResult<()> {
-    // Initialize key_char with the first keypress
+fn tui_main() -> tui::err::FtuiResult<()> {
+    // Read initial key press
     let mut key_char = tui::inp::key_char()?;
-    
-    // Create main container with various UI components
+
+    // Create a container with header, options, text, and a selector
     let mut container = tui::con::Container::new()
         .with_header("Main Menu")?
-        .with_option("Option1",tui::cbk::Callback::new(callback_func, 1u32))?
+        .with_option("Option1", tui::cbk::Callback::new(callback_func, 1u32))?
         .with_option("Option2", tui::cbk::Callback::new(callback_func, 2u32))?
+        .with_separator_normal(tui::cpn::SeparatorStyle::Thin)
+        .with_text(
+            "The line above is called a separator.",
+            tui::cpn::TextFlags::ALIGN_MIDDLE | tui::cpn::TextFlags::COLOR_RED,
+        )?
         .with_text(
             "w, s, e to navigate / q to quit",
-            tui::cpn::TextFlags::COLOR_YELLOW_BACK |
-            tui::cpn::TextFlags::ALIGN_BOTTOM |
-            tui::cpn::TextFlags::ALIGN_RIGHT)?
-        .with_selector(
-            tui::slc::Selector::new(
-                tui::trg::Trigger::new(up_trig_func, key_char),      // Up trigger ('w' key)
-                tui::trg::Trigger::new(down_trig_func, key_char),    // Down trigger ('s' key)
-                tui::trg::Trigger::new(selc_trig_func, key_char)));  // Select trigger ('e' key)
-    
-    // Create renderer with 40x20 dimensions
-    let mut renderer = tui::ren::Renderer::new(40, 20);
-    
-    // Create quit trigger with 'q' key
+            tui::cpn::TextFlags::COLOR_YELLOW_BACK
+                | tui::cpn::TextFlags::ALIGN_BOTTOM
+                | tui::cpn::TextFlags::ALIGN_RIGHT,
+        )?
+        .with_selector(tui::slc::Selector::new(
+            tui::trg::Trigger::new(up_trig_func, key_char),
+            tui::trg::Trigger::new(down_trig_func, key_char),
+            tui::trg::Trigger::new(selc_trig_func, key_char),
+        ));
+
+    let mut renderer = tui::ren::Renderer::fullscreen()?;
     let mut quit_trig = tui::trg::Trigger::new(quit_trig_func, key_char);
-    
-    // Flag to determine if UI needs to be redrawn
     let mut should_update = true;
-    
-    // Initialize the renderer
-    tui::ren::ready();
-    
-    // Main application loop
+
+    tui::ren::ready()?; // Prepare the renderer
+
+    // Main loop
     loop {
-        // Read the latest keypress
+        // Get next key press
         key_char = tui::inp::key_char()?;
-        
-        // Update all triggers with the latest keypress
+
+        // Update trigger arguments
         container.selector_mut()?.update_trig_arg(key_char, key_char, key_char);
         quit_trig.update_arg(key_char);
-        
-        // Check if quit was triggered
+
+        // Quit if 'q' is pressed
         if quit_trig.check()? {
-            break;  // Exit the loop if 'q' was pressed
+            break;
         }
-        
-        // Redraw the UI if necessary
+
+        // Redraw UI if needed
         if should_update {
-            renderer.clear();                  // Clear the screen
-            renderer.render(&mut container)?;  // Render the container
-            renderer.draw();                   // Draw to screen
+            renderer.clear();
+            renderer.render(&mut container)?;
+            renderer.draw()?;
         }
-        
-        // Process any container events and determine if update is needed next iteration
+
+        // Check for any updates (like selection)
         should_update = container.looper()?;
     }
-    
-    // Clean up renderer when application ends
-    tui::ren::unready();
+
+    tui::ren::unready()?; // Clean up renderer
 
     Ok(())
+}
+
+fn main() {
+    match tui_main() {
+        Err(e) => {
+            tui::ren::unready();
+
+            if e == tui::err::FtuiError::RendererContainerTooBig {
+                eprintln!("Terminal UI: Please increase your terminal size.");
+            } else {
+                eprintln!("{}", e);
+            }
+        }
+        _ => (),
+    }
 }
 ```
 
