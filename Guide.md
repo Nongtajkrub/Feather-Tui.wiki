@@ -155,7 +155,7 @@ container
 
 There are six steps to drawing the UI.
 
-> However, you can simplify rendering by using the Container::draw method. This lets you render the container without explicitly creating a `Renderer`. You should only use this for quick, one-off rendering. If you need to render multiple times, it's recommended to create a `Renderer` and reuse it to draw the container since it is more efficient and avoids redundant setup. Also, if you are a beginner, I recommend you follow this guide first!
+> However, you can simplify rendering by using the `Container::draw method`. This lets you render the container without explicitly creating a `Renderer`. You should only use this for quick, one-off rendering. If you need to render multiple times, it's recommended to create a `Renderer` and reuse it to draw the container since it is more efficient and avoids redundant setup. Also, if you are a beginner, I recommend you follow this guide first!
 
 ### 📺 Create A Renderer
 
