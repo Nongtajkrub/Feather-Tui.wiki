@@ -778,3 +778,26 @@ Version 3.0.0 resolves a bug where the `ren::ready` and `ren::unready` functions
 ### Documentation Improvements
 
 Updated and enhanced the documentation for better clarity and comprehensiveness.
+
+# v3.1.0
+
+## Enhancements
+
+### Deprecated Method
+
+The method `Container::with_selector_dotted` has been deprecated due to a typo in its name. The correct method is now available as `Container::with_separator_dotted`.
+
+Before:
+```rust
+// Still works, but this method name is incorrect.
+tui::con::Container::new().with_selector_dotted(tui::cpn::SeparatorStyle::Solid);
+```
+
+v3.1.0:
+```rust
+// This will produce a deprecation warning.
+tui::con::Container::new().with_selector_dotted(tui::cpn::SeparatorStyle::Solid);
+
+// Use the corrected method name instead:
+tui::con::Container::new().with_separator_dotted(tui::cpn::SeparatorStyle::Solid);
+```
