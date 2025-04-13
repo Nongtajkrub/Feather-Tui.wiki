@@ -412,18 +412,20 @@ fn tui_main() -> tui::err::FtuiResult<()> {
     Ok(())
 }
 
-fn main() {
+fn main() -> tui::err::FtuiResult<()> {
     match tui_main() {
         Err(e) => {
-            tui::ren::unready();
+            tui::ren::unready()?;
 
             if e == tui::err::FtuiError::RendererContainerTooBig {
                 eprintln!("Terminal UI: Please increase your terminal size.");
             } else {
                 eprintln!("{}", e);
             }
+
+            return Err(e);
         }
-        _ => (),
+        _ => return Ok(()),
     }
 }
 ```
