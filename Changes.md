@@ -801,3 +801,15 @@ tui::con::Container::new().with_selector_dotted(tui::cpn::SeparatorStyle::Solid)
 // Use the corrected method name instead:
 tui::con::Container::new().with_separator_dotted(tui::cpn::SeparatorStyle::Solid);
 ```
+
+# v3.1.1
+
+## Enhancements
+
+### Documentation
+
+Expanded documentation for the `container` module to improve clarity and usability.
+
+### Update README
+
+Updated the license badge in the `README` from `MIT` to `Apache-2.0` to reflect the new license accurately.
