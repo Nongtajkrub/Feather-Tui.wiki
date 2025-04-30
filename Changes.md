@@ -802,6 +802,8 @@ tui::con::Container::new().with_selector_dotted(tui::cpn::SeparatorStyle::Solid)
 tui::con::Container::new().with_separator_dotted(tui::cpn::SeparatorStyle::Solid);
 ```
 
+---
+
 # v3.1.1
 
 ## Enhancements
@@ -813,3 +815,5 @@ Expanded documentation for the `container` module to improve clarity and usabili
 ### Update README
 
 Updated the license badge in the `README` from `MIT` to `Apache-2.0` to reflect the new license accurately.
+
+---
