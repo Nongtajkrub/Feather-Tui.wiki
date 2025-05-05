@@ -817,3 +817,25 @@ Expanded documentation for the `container` module to improve clarity and usabili
 Updated the license badge in the `README` from `MIT` to `Apache-2.0` to reflect the new license accurately.
 
 ---
+
+# v4.0.0 (unreleased)
+
+## Breaking Changes
+
+### New Error
+
+Detail Coming Soon!.
+
+## Enhancements
+
+### Interactable UI Without Triggers.
+
+Detail Coming Soon!.
+
+### Create Selectors With No Triggers.
+
+Detail Coming Soon!.
+
+### Create Options With No Callback.
+
+Detail Coming Soon!.
