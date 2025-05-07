@@ -824,7 +824,40 @@ Updated the license badge in the `README` from `MIT` to `Apache-2.0` to reflect 
 
 ### New Error
 
-Detail Coming Soon!.
+In v4.0.0, the method `Selector::update_trig_arg` can now return an error.
+
+Before:
+```rust
+// Assuming the selector is created elsewhere.
+selector.update_trig_arg(...);
+```
+
+v4.0.0
+```rust
+use feather_tui::err::FtuiResult;
+
+fn main() -> FtuiResult<()> {
+    // Assuming the selector is created elsewhere.
+    selector.update_trig_arg(...)?;
+    Ok(())
+}
+```
+
+### Remove Deprecated Method
+
+In v4.0.0 the deprecated method `Container::with_selector_dotted` has been removed.
+
+Before:
+```rust
+// Assuming the container is created elsewhere.
+// This will produce a deprecation warning.
+container.with_selector_dotted(...);
+```
+
+v4.0.0
+```rust
+// The method has been removed.
+```
 
 ## Enhancements
 
