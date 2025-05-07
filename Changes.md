@@ -834,12 +834,39 @@ selector.update_trig_arg(...);
 
 v4.0.0
 ```rust
-use feather_tui::err::FtuiResult;
+use feather_tui as tui;
 
-fn main() -> FtuiResult<()> {
+fn main() -> tui::err::FtuiResult<()> {
     // Assuming the selector is created elsewhere.
     selector.update_trig_arg(...)?;
     Ok(())
+}
+```
+
+### A New Error
+
+In v4.0.0, it is now possible to create a `Selector` without any triggers using the `Selector::no_triggers` constructor. To support this new capability, a new error variant named `SelectorNoTriggers` has been introduced. This error occurs when you attempt to use `Selector ` functionality that requires triggers. So be sure to check whether your use case allows for a trigger-less selector.
+
+before:
+```rust
+// Creating a Selector with no triggers was not possible or supported.
+```
+
+v4.0.0
+```rust
+use feather_tui as tui;
+
+fn main() -> tui::err::FtuiResult<()> {
+    let mut container1 = tui::con::Container::new()
+        .with_option(...)?
+        .with_selector(tui::slc::Selector::no_triggers());
+
+    // This will return a SelectorNoTriggers error, since the Container::looper
+    // method requires the Selector to have triggers.
+    container1.looper()?;
+
+    // Likewise, this will also return the same error.
+    container1.selector_mut()?.update_trig_arg(...)?
 }
 ```
 
