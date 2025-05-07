@@ -822,7 +822,7 @@ Updated the license badge in the `README` from `MIT` to `Apache-2.0` to reflect 
 
 ## Breaking Changes
 
-### New Error
+### More Function Can Now Return Error
 
 In v4.0.0, the method `Selector::update_trig_arg` can now return an error.
 
