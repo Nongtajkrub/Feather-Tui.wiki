@@ -4,7 +4,7 @@ This page contains information about changes in different versions, starting fro
 
 ---
 
-# 🔴 v0.2.7
+# 🟢 v0.2.7
 
 ## Breaking Changes
 
@@ -34,7 +34,7 @@ let mut container = tui::con::Container::new()
 
 ---
 
-# 🔴 v0.2.8
+# 🟢 v0.2.8
 
 ## Breaking Changes
 
@@ -65,13 +65,13 @@ let selector = slc::Selector::new(up_trig, down_trig, selc_trig);
 
 ---
 
-# 🔴 v0.2.9 (Hotfix)
+# 🟢 v0.2.9 (Hotfix)
 
 This version is a hotfix; refer to v0.2.8 for the changelog.
 
 ---
 
-# 🔴 v0.3.0
+# 🟢 v0.3.0
 
 ## Enhancements
 
@@ -88,7 +88,7 @@ Updated documentation for new derives.
 
 ---
 
-# 🔴 v1.0.0
+# 🟢 v1.0.0
 
 ## Breaking Changes
 
@@ -336,7 +336,7 @@ Updated documentation for new error handling.
 
 ---
 
-# 🔴 v1.0.1 (Hotfix)
+# 🟢 v1.0.1 (Hotfix)
 
 This version is a hotfix; refer to v1.0.0 for the changelog.
 
@@ -382,13 +382,13 @@ Fully documented the `error` module.
 
 ---
 
-# 🔴 v1.0.3 (Hotfix)
+# 🟢 v1.0.3 (Hotfix)
 
 This version is a hotfix; refer to v1.0.2 for the changelog.
 
 ---
 
-# 🔴 v2.0.0
+# 🟢 v2.0.0
 
 ## Breaking Changes
 
@@ -631,7 +631,7 @@ The guide has been updated and enhanced with a new [text styling section](https:
 
 ---
 
-# 🔴 v3.0.0
+# 🟢 v3.0.0
 
 ## Breaking Changes
 
@@ -779,7 +779,7 @@ Version 3.0.0 resolves a bug where the `ren::ready` and `ren::unready` functions
 
 Updated and enhanced the documentation for better clarity and comprehensiveness.
 
-# 🔴 v3.1.0
+# 🟢 v3.1.0
 
 ## Enhancements
 
