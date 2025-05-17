@@ -804,7 +804,7 @@ tui::con::Container::new().with_separator_dotted(tui::cpn::SeparatorStyle::Solid
 
 ---
 
-# 🔴 v3.1.1
+# 🟢 v3.1.1
 
 ## Enhancements
 
@@ -818,7 +818,7 @@ Updated the license badge in the `README` from `MIT` to `Apache-2.0` to reflect 
 
 ---
 
-# 🔴 v4.0.0 (unreleased)
+# 🟢 v4.0.0 (unreleased)
 
 ## Breaking Changes
 
