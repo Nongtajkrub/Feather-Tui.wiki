@@ -824,7 +824,7 @@ Updated the license badge in the `README` from `MIT` to `Apache-2.0` to reflect 
 
 ### New SelectorNoTriggers Error
 
-As of version 4.0.0, it is now possible for a `Selector` component to have no triggers. Hence a new erorr is added call `SelectorNoTriggers`. It occurs when attempting to use `Selector` functionality that requires triggers, but the `Selector` does not have one.
+As of version 4.0.0, `Selector` components can now be created without any triggers. To support this, a new error variant has been introduced called `SelectorNoTriggers`. It occurs when attempting to use `Selector` functionality that requires triggers, but the `Selector` does not have one.
 
 # Example
 ```rust
@@ -840,6 +840,16 @@ let mut selector = Selector::no_triggers();
 // This results in the error.
 selector.up_trig_mut()?;
 ```
+
+### Method Visibility Changes
+
+Some methods have had their visibility reduced from public to private, meaning they are no longer accessible to users. The following methods have been affected and are no longer available for you:
+
+- `Selector::looper`
+
+### Removed Deprecated Method
+
+As of version 4.0.0, the previously deprecated method `Container::with_selector_dotted` has been removed.
 
 ## Enhancements
 
@@ -884,3 +894,32 @@ container.selector_up()?;
 // Select the currently highlighted option.
 container.selector_select()?;
 ```
+
+### Query For Components In Container
+
+As of version 4.0.0, you can now query components within a Container using their assigned IDs. This allows for direct access and manipulation of specific components after construction. However the current system for managing and storing component IDs is still a work in progress and may be improved in future versions for better usability and reliability.
+
+Before:
+```rust
+// Was not possible or not supported.
+```
+
+v4.0.0:
+```rust
+// Prepare variables to store component IDs.
+let (mut option_id, mut text_id) = (0u16, 0u16);
+
+// Build a `Container` with an `Option`, `Text`, and `Selector` component.
+// The IDs of the `Option` and `Text` components are captured during construction.
+let container = tui::ContainerBuilder::new()
+    .option_id(..., &mut option_id)? // Capture the ID of the `Option` component
+    .text_id(..., &mut text_id)?     // Capture the ID of the `Text` component
+    .selector(...)                   // Add a `Selector` component (ID not capturable)
+    .build();
+
+// Use the stored IDs to interact with the components:
+container.option_mut(option_id)?.is_selc();  // Check if the Option is selected
+container.text_mut(text_id)?.set_label(...); // Update the Text component's label
+```
+
+---
