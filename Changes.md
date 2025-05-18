@@ -820,11 +820,13 @@ Updated the license badge in the `README` from `MIT` to `Apache-2.0` to reflect 
 
 # 🟢 v4.0.0 (unreleased)
 
+First of all, I want to say sorry for taking this long to release a new update. School just started again, so I've been quite busy lately. I'm also the only maintainer of this crate, so writing documentation and the changelog takes a lot of time.
+
 ## Breaking Changes
 
 ### Shorthen Module Name Not Default
 
-As of version 4.0.0, module names in `feather_tui` are no longer shortened by default. If you want to use shortened module names (e.g. cpn instead of component), you must explicitly enable the optional `shorten_mod_name` feature.
+As of version 4.0.0, module names in `feather_tui` are no longer shortened by default. If you want to use shortened module names (e.g. `cpn` instead of `component`), you must explicitly enable the optional `shorten_mod_name` feature.
 
 Before:
 ```rust
@@ -904,6 +906,10 @@ Some methods have had their visibility reduced from public to private, meaning t
 As of version 4.0.0, the previously deprecated method `Container::with_selector_dotted` has been removed.
 
 ## Enhancements
+
+### Documentation (This took me days)
+
+If you're wondering why this update took so long, it's because I had to spend a lot of time updating and adding documentation. However, most of the API is now documented.
 
 ### Create Selector Without Triggers.
 
