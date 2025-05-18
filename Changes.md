@@ -822,6 +822,29 @@ Updated the license badge in the `README` from `MIT` to `Apache-2.0` to reflect 
 
 ## Breaking Changes
 
+### Shorthen Module Name Not Default
+
+As of version 4.0.0, module names in `feather_tui` are no longer shortened by default. If you want to use shortened module names (e.g. cpn instead of component), you must explicitly enable the optional `shorten_mod_name` feature.
+
+Before:
+```rust
+use feather_tui as tui;
+
+// Shortened module names were enabled by default.
+tui::cpn::...;
+```
+
+v4.0.0:
+```rust
+use feather_tui as tui;
+
+// Full module names are used by default.
+tui::component::...;
+
+// To enable shortened names like `cpn`, activate the `shorten_mod_name` feature.
+tui::cpn::...;
+```
+
 ### Creating Container
 
 As of version 4.0.0, `Container` must now be created using the `ContainerBuilder`. However it maintain a similar structure to how containers were previously created.
@@ -988,5 +1011,9 @@ let container = tui::ContainerBuilder::new()
 container.option_mut(option_id)?.is_selc();  // Check if the Option is selected
 container.text_mut(text_id)?.set_label(...); // Update the Text component's label
 ```
+
+### Update The Reduce Abstraction Feature
+
+As of version 4.0.0, the optional `reduce_abstraction` feature has been updated to include newly added modules. For example, the `Separator` component introduced in a previous version was not originally covered by this feature, but is now properly included. This ensures that enabling `reduce_abstraction` will more consistently simplify the API across all supported components.
 
 ---
