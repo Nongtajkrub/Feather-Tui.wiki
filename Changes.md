@@ -924,6 +924,26 @@ container.selector_up()?;
 container.selector_select()?;
 ```
 
+### Option Without Callback.
+
+As of version 4.0.0, it is now possible to create an `Option` component without providing a `Callback`. To check the selection state, you can use the `Option::is_selc` method.
+
+Before:
+```rust
+// Was not possible or not supported.
+```
+
+v4.0.0:
+```rust
+// Create an `Option` component without a `Callback`.
+let option = Option::new(..., None)?;
+
+// Check whether the `Option` is selected.
+if option.is_selc() {
+    ...
+}
+```
+
 ### Query For Components In Container
 
 As of version 4.0.0, you can now query components within a Container using their assigned IDs. This allows for direct access and manipulation of specific components after construction. However the current system for managing and storing component IDs is still a work in progress and may be improved in future versions for better usability and reliability.
@@ -949,24 +969,6 @@ let container = tui::ContainerBuilder::new()
 // Use the stored IDs to interact with the components:
 container.option_mut(option_id)?.is_selc();  // Check if the Option is selected
 container.text_mut(text_id)?.set_label(...); // Update the Text component's label
-```
-
-### Check Whether Option Is Selected
-
-As of version 4.0.0, you can now check whether an `Option` component is selected using the new `Option::is_selc` method. This is especially useful for options that do not have a `Callback`.
-
-Before:
-```rust
-// Was not possible or not supported.
-```
-
-v4.0.0:
-```rust
-let option = Option::new(...)?;
-
-if option.is_selc() {
-    ...
-}
 ```
 
 ---
