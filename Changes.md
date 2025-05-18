@@ -926,13 +926,30 @@ let mut selector = Selector::no_triggers();
 selector.up_trig_mut()?;
 ```
 
+### New ContainerNoComponentById Error
+
+As of version 4.0.0, you can now query `Option` and `Text` components within a `Container` by their assigned IDs. To support this functionality, a new error type has been introduced called `ContainerNoComponentById`. it occurs when attempting to query a component by its ID, but no such component exists in the container.
+
+Before:
+```rust
+// Error does not exsit.
+```
+
+v4.0.0:
+```rust
+// Create an empty container.
+let mut container = ContainerBuilder::new().build();
+
+// Attempt to query using a non-existent ID.
+// This results in the error.
+container.option(172)?;
+```
+
 ### Method Visibility Changes
 
 Some methods have had their visibility reduced from public to private, meaning they are no longer accessible to users. The following methods have been affected and are no longer available for you:
 
 - `Selector::looper`
-
-### Removed Deprecated Method
 
 As of version 4.0.0, the previously deprecated method `Container::with_selector_dotted` has been removed.
 
