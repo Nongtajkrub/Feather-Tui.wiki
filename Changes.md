@@ -911,7 +911,7 @@ As of version 4.0.0, the previously deprecated method `Container::with_selector_
 
 ### Documentation (This took me days)
 
-If you're wondering why this update took so long, it's because I had to spend a lot of time updating and adding documentation. However, most of the API is now documented.
+If you're wondering why this update took so long, it's because I had to spend a lot of time updating and adding documentation. However, most of the API is now documented (They might be some mistakes in the documentation).
 
 ### Create Selector Without Triggers.
 
