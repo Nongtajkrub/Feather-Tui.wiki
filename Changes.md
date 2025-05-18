@@ -951,4 +951,22 @@ container.option_mut(option_id)?.is_selc();  // Check if the Option is selected
 container.text_mut(text_id)?.set_label(...); // Update the Text component's label
 ```
 
+### Check Whether Option Is Selected
+
+As of version 4.0.0, It is now possible to check whether an `Option` component is selected using the `Option::is_selc` method.
+
+Before:
+```rust
+// Was not possible or not supported.
+```
+
+v4.0.0:
+```rust
+let option = Option::new(...)?;
+
+if option.is_selc() {
+    ...
+}
+```
+
 ---
