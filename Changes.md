@@ -944,6 +944,24 @@ if option.is_selc() {
 }
 ```
 
+### Change Text Component Label
+
+As of version 4.0.0, you can now update the label of a Text component using the `Text::set_label` method. This allows dynamic modification of text content after the component has been created.
+
+Before
+```rust
+// Was not possible or not supported.
+```
+
+v4.0.0:
+```rust
+// Create a `Text` component with the label "Old Label".
+let text = Text::new("Old Label", ...)?;
+
+// Update the label to "New Label".
+text.set_label("New Label");
+```
+
 ### Query For Components In Container
 
 As of version 4.0.0, you can now query components within a Container using their assigned IDs. This allows for direct access and manipulation of specific components after construction. However the current system for managing and storing component IDs is still a work in progress and may be improved in future versions for better usability and reliability.
