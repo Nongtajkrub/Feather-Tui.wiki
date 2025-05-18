@@ -947,9 +947,9 @@ container.option(172)?;
 
 ### Method Visibility Changes
 
-Some methods have had their visibility reduced from public to private, meaning they are no longer accessible to users. The following methods have been affected and are no longer available for you:
+`Selector::looper` had it's visibility reduced from public to private, meaning it is no longer accessible to you (If someone need this to be public for some reason tell me).
 
-- `Selector::looper`
+### Deprecated Method Remove
 
 As of version 4.0.0, the previously deprecated method `Container::with_selector_dotted` has been removed.
 
@@ -1041,7 +1041,7 @@ text.set_label("New Label");
 
 ### Query For Components In Container
 
-As of version 4.0.0, you can now query components within a Container using their assigned IDs. This allows for direct access and manipulation of specific components after construction. However the current system for managing and storing component IDs is still a work in progress and may be improved in future versions for better usability and reliability.
+As of version 4.0.0, you can now query `Option` and `Text` components within a `Container` by their assigned IDs. This allows for direct access and manipulation of specific components after construction. However the current system for managing and storing component IDs is still a work in progress and may be improved in future versions for better usability and reliability.
 
 Before:
 ```rust
