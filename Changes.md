@@ -820,6 +820,8 @@ Updated the license badge in the `README` from `MIT` to `Apache-2.0` to reflect 
 
 # 🟢 v4.0.0 (unreleased)
 
+### Sorry
+
 First of all, I want to say sorry for taking this long to release a new update. School just started again, so I've been quite busy lately. I'm also the only maintainer of this crate, so writing documentation and the changelog takes a lot of time.
 
 ## Breaking Changes
