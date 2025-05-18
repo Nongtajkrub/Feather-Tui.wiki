@@ -826,7 +826,7 @@ Updated the license badge in the `README` from `MIT` to `Apache-2.0` to reflect 
 
 As of version 4.0.0, `Selector` components can now be created without any triggers. To support this, a new error variant has been introduced called `SelectorNoTriggers`. It occurs when attempting to use `Selector` functionality that requires triggers, but the `Selector` does not have one.
 
-# Example
+Before:
 ```rust
 // Error does not exsit.
 ```
