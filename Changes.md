@@ -822,6 +822,35 @@ Updated the license badge in the `README` from `MIT` to `Apache-2.0` to reflect 
 
 ## Breaking Changes
 
+### Creating Container
+
+As of version 4.0.0, `Container` must now be created using the `ContainerBuilder`. However it maintain a similar structure to how containers were previously created.
+
+Before:
+```rust
+Container::new()
+    .with_header(...)?
+    .with_option(...)?
+    .with_option(...)?
+    .with_separator_normal(...)
+    .with_text(...)?
+    .with_text(...)?
+    .with_selector(...);
+```
+
+v4.0.0:
+```rust
+ContainerBuilder::new()
+    .header(...)?
+    .option(...)?
+    .option(...)?
+    .separator_normal(...)
+    .text(...)?
+    .text(...)?
+    .selector(...)
+    .build();
+```
+
 ### New SelectorNoTriggers Error
 
 As of version 4.0.0, `Selector` components can now be created without any triggers. To support this, a new error variant has been introduced called `SelectorNoTriggers`. It occurs when attempting to use `Selector` functionality that requires triggers, but the `Selector` does not have one.
