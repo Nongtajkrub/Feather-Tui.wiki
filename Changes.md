@@ -822,11 +822,30 @@ Updated the license badge in the `README` from `MIT` to `Apache-2.0` to reflect 
 
 ## Breaking Changes
 
+### New SelectorNoTriggers Error
+
+As of version 4.0.0, it is now possible for a `Selector` component to have no triggers. Hence a new erorr is added call `SelectorNoTriggers`. It occurs when attempting to use `Selector` functionality that requires triggers, but the `Selector` does not have one.
+
+# Example
+```rust
+// Error does not exsit.
+```
+
+v4.0.0:
+```rust
+// Create a `Selector` component with no triggers.
+let mut selector = Selector::no_triggers();
+
+// Attempting to use functionality that requires triggers.
+// This results in the error.
+selector.up_trig_mut()?;
+```
+
 ## Enhancements
 
 ### Create Selector Without Triggers.
 
-As of version 4.0.0, it is now possible to create a Selector component without any triggers using the new Selector::no_triggers constructor. This allows for greater flexibility when building selectors that do not rely on trigger-based behavior.
+As of version 4.0.0, it is now possible to create a `Selector` component without any triggers using the new `Selector::no_triggers` constructor. This allows for greater flexibility when building selectors that do not rely on trigger-based behavior.
 
 Before:
 ```rust
@@ -840,7 +859,7 @@ let _ = Selector::no_triggers();
 
 ### Manual Selector Control Without Triggers
 
-As of version 4.0.0, it is now possible to use a Selector without any triggers by manually controlling it using the methods `Container::selector_up`, `Container::selector_down`, and `Container::selector_select`.
+As of version 4.0.0, it is now possible to use a `Selector` without any triggers by manually controlling it using the methods `Container::selector_up`, `Container::selector_down`, and `Container::selector_select`.
 
 Before:
 ```rust
