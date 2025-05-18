@@ -822,80 +822,46 @@ Updated the license badge in the `README` from `MIT` to `Apache-2.0` to reflect 
 
 ## Breaking Changes
 
-### More Function Can Now Return Error
-
-In v4.0.0, the method `Selector::update_trig_arg` can now return an error.
-
-Before:
-```rust
-// Assuming the selector is created elsewhere.
-selector.update_trig_arg(...);
-```
-
-v4.0.0
-```rust
-use feather_tui as tui;
-
-fn main() -> tui::err::FtuiResult<()> {
-    // Assuming the selector is created elsewhere.
-    selector.update_trig_arg(...)?;
-    Ok(())
-}
-```
-
-### A New Error
-
-In v4.0.0, it is now possible to create a `Selector` without any triggers using the `Selector::no_triggers` constructor. To support this new capability, a new error variant named `SelectorNoTriggers` has been introduced. This error occurs when you attempt to use `Selector ` functionality that requires triggers. So be sure to check whether your use case allows for a trigger-less selector.
-
-before:
-```rust
-// Creating a Selector with no triggers was not possible or supported.
-```
-
-v4.0.0
-```rust
-use feather_tui as tui;
-
-fn main() -> tui::err::FtuiResult<()> {
-    let mut container1 = tui::con::Container::new()
-        .with_option(...)?
-        .with_selector(tui::slc::Selector::no_triggers());
-
-    // This will return a SelectorNoTriggers error, since the Container::looper
-    // method requires the Selector to have triggers.
-    container1.looper()?;
-
-    // Likewise, this will also return the same error.
-    container1.selector_mut()?.update_trig_arg(...)?
-}
-```
-
-### Remove Deprecated Method
-
-In v4.0.0 the deprecated method `Container::with_selector_dotted` has been removed.
-
-Before:
-```rust
-// Assuming the container is created elsewhere.
-// This will produce a deprecation warning.
-container.with_selector_dotted(...);
-```
-
-v4.0.0
-```rust
-// The method has been removed.
-```
-
 ## Enhancements
 
-### Interactable UI Without Triggers.
+### Create Selector Without Triggers.
 
-Detail Coming Soon!.
+As of version 4.0.0, it is now possible to create a Selector component without any triggers using the new Selector::no_triggers constructor. This allows for greater flexibility when building selectors that do not rely on trigger-based behavior.
 
-### Create Selectors With No Triggers.
+Before:
+```rust
+// Was not possible or not supported.
+```
 
-Detail Coming Soon!.
+v4.0.0:
+```rust
+let _ = Selector::no_triggers();
+```
 
-### Create Options With No Callback.
+### Manual Selector Control Without Triggers
 
-Detail Coming Soon!.
+As of version 4.0.0, it is now possible to use a Selector without any triggers by manually controlling it using the methods `Container::selector_up`, `Container::selector_down`, and `Container::selector_select`.
+
+Before:
+```rust
+// Was not possible or not supported.
+```
+
+v4.0.0:
+```rust
+// Create a `Container` with two `Option` components and a `Selector` without triggers.
+let mut container = ContainerBuilder::new()
+    .option(...)?
+    .option(...)?
+    .selector_no_triggers()
+    .build();
+
+// Move the selector down.
+container.selector_down()?;
+
+// Move the selector up.
+container.selector_up()?;
+
+// Select the currently highlighted option.
+container.selector_select()?;
+```
