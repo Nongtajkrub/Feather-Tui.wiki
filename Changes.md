@@ -849,6 +849,35 @@ tui::component::...;
 tui::cpn::...;
 ```
 
+### Component Module No Longer Have Submodules.
+
+As of version 4.0.0, the `component` module no longer contains submodules. Instead, all components can now be accessed directly.
+
+Before:
+```rust
+use feather_tui as tui;
+
+// Accessing components through submodules.
+tui::components::header::Header::...
+tui::components::option::Option::...
+tui::components::text::Text::...
+tui::components::separator::Separator::...
+tui::components::selector::Selector::...
+```
+
+v4.0.0:
+```rust
+use feather_tui as tui;
+
+// Components are now accessed directly.
+// Accessing components through submodules no longer work!
+tui::components::Header::...
+tui::components::Option::...
+tui::components::Text::...
+tui::components::Separator::...
+tui::components::Selector::...
+```
+
 ### Creating Container
 
 As of version 4.0.0, `Container` must now be created using the `ContainerBuilder`. However it maintain a similar structure to how containers were previously created.
