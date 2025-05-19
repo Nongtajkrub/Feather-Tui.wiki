@@ -1,6 +1,6 @@
 ---
 
-**This guide is only compatible with version v3.0.0 or higher of Feather-Tui!**
+**This guide is only compatible with version v4.0.0 or higher of Feather-Tui!**
 
 ---
 
@@ -8,14 +8,10 @@
 
 ## 📥 Installing
 
-To install Feather-Tui run the following command in your project directory:
-```sh
-cargo add feather-tui
-```
+To install `Feather-Tui`, add the following line to your `Cargo.toml`. This guide assumes that the optional feature `reduce_abstraction` is enabled:
 
-Alternatively, you can manually add this line to your `Cargo.toml`:
 ```toml
-feather-tui = "3.0.0"
+feather-tui = { version = "4.0.0", features = ["reduce_abstraction"] }
 ```
 
 ## 🔄 Import
@@ -28,10 +24,10 @@ use feather_tui as tui;
 
 ## 🏗️ Main Function
 
-The main function, or the function that is the entry point for your terminal UI code, should return a `tui::err::FtuiResult<T>`. For this guide, I'll assume you're using the `main` function as the entry point for your terminal UI code. Here is how the `main` function should looks:
+The main function, or the function that is the entry point for your terminal UI code, should return a `FtuiResult<T>`. For this guide, I'll assume you're using the `main` function as the entry point for your terminal UI code. Here is how the `main` function should looks:
 
 ```rust
-fn main() -> tui::err::FtuiResult<()> {
+fn main() -> tui::FtuiResult<()> {
     Ok(())
 }
 ```
@@ -44,41 +40,25 @@ Let's start by creating a simple terminal UI to understand the basics.
 
 ## 🫙 Container
 
-Let's talk about `Container`. It is used to store and organize UI elements.
-
-### 🔨 Create A Container
-
-To create a simple container that contains no UI elements, we can do this:
-
-```rust
-let mut container = tui::con::Container::new();
-```
-
-### ⚙️ Elements
-
-There are two types of elements: **components** and **helpers**. For simple UI we only need the components.
-
-| Types          | Description                                                                                                      |
-| -------------- | ---------------------------------------------------------------------------------------------------------------- |
-| Components     | include `Header`, `Option`, and `Text`, each serving a different purpose.                                        |
-| Helpers        | currently consist of a single element: the `Selector`, which is used to navigate and select `Option` components. |
+The `Container` is a data structure used to store and organize UI components, including `Header`, `Option`, `Text`, `Separator`, and `Selector`. It is created using a `ContainerBuilder`.
 
 ### 🧩 Components
 
-Now, let's add some components to the container. For now, we'll include only a `Header` and a `Text` component. Before adding them, we first need to create them:
+There are five components:
 
-```rust
-// Create a header with a label "Hello, World".
-let header = tui::cpn::Header::new("Hello, World")?;
+| Component  | Description                                                                                                                 |
+| ---------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `Header`   | Serves as the header of a `Container`. It is displayed at the top of the `Container`.                                       |
+| `Option`   | Interactive option in a `Container`. To make options selectable, a `Selector` must also be initialized for the `Container`. |
+| `Text`     | Represents a text element in a `Container`. They can be customized using `TextFlags`.                                       |
+| `Separator`| Acts as a separator, typically a horizontal line. They can be customized using `SeparatorStyle`.                            |
+| `Selector` | Handles navigation and selection of `Option` components. It allows movement between options and selection of one.           |
 
-// Create a text with a label "This Is A Text".
-// The second argument (None) is TextFlags, I'll talk about that later.
-let text = tui::cpn::Text::new("This Is A Text", None)?;
-```
+For now, we’ll focus on the `Header` and `Text` components.
 
 ### 🚩 TextFlags
 
-Let’s add some style to our UI! Remember those `TextFlags` I mentioned earlier but didn’t go into detail about? Well, now’s the time to talk about them—they’re what you’ll use to style your Terminal UI. There are three categories of flags, totaling 19 different options. Here’s a breakdown of the categories and what each flag does:
+I mentioned earlier that `TextFlags` is for customizing the `Text` component but didn’t go into detail. Well, now’s the time to talk about them. There are three categories of flags, totaling 19 different options. Here’s a breakdown of the categories and what each flag does:
 
 #### 🔹 Alignment
 
@@ -116,39 +96,52 @@ No `COLOR_FORE`? That’s because foreground coloring is the default.
 | `STYLE_UNDER`   | <u>Underlined</u> the text component.             |
 | `STYLE_STRIKE`  | Applies ~~strike through~~ to the text component. |
 
-You can combine as many `TextFlags` as you want using the [`bitwise OR operator`](https://en.wikipedia.org/wiki/Bitwise_operation#OR) (|). This gives you a flexible way to mix and match alignment, color, and style to suit your UI needs. Here is how you can create a text component that is aligned to the right, has the color red, and is underlined and bold:
+You can combine as many `TextFlags` as you want using the [`bitwise OR operator`](https://en.wikipedia.org/wiki/Bitwise_operation#OR) (|). This gives you a flexible way to mix and match alignment, color, and style to suit your UI needs. Here is how you can combine flags to create a `Text` component that is aligned to the right, has the color red, and is underlined and bold:
 
 ```rust
-let text = tui::cpn::Text::new(
-    "This Is A Text",
-    tui::cpn::TextFlags::ALIGN_RIGHT |
-    tui::cpn::TextFlags::COLOR_RED |
-    tui::cpn::TextFlags::STYLE_BOLD |
-    tui::cpn::TextFlags::STYLE_UNDER)?;
+TextFlags::ALIGN_RIGHT | TextFlags::COLOR_RED | TextFlags::STYLE_BOLD | TextFlags::STYLE_UNDER
 ```
 
 > `Feather-Tui` uses [`ANSI escape sequences`](https://gist.github.com/fnky/458719343aabd01cfb17a3a4f7296797) to apply styles. However, not all terminal emulators support every sequence. This means some styles might not appear correctly depending on the terminal you're using. For the best experience and full styling support, I recommend using [`alacritty`](https://github.com/alacritty/alacritty)—it's the terminal I used to test all of `Feather-Tui`’s features.
 
-### ➕ Adding Components To The Container
+### 📏 SeparatorStyle
 
-Finally, add both components to the container:
+I also mentioned earlier that The `SeparatorStyle` enum is for customizing the `Separator` component. There are five different styles for the `Separator` component. Here’s how each style looks:
+
+| Styles         | Appearance                            |
+| -------------- | ------------------------------------- |
+| `Solid`        | ███████████████████                   |
+| `Medium`       | ━━━━━━━━━━━━━━━━━━━                   |
+| `Thin`         | ───────────────────                   |
+| `Double`       | ═══════════════════                   |
+| `Custom(char)` | A custom character for the separator. |
+
+You can also choose between a normal or dotted separator using the respective constructors:
 
 ```rust
-container.set_header(header);
-container.add_text(text);
+// A normal separator with the medium style
+Separator::normal(SeparatorStyle::Medium);
+
+// A dotted separator using '+' as the custom character
+Separator::dotted(SeparatorStyle::Custom('+'));
 ```
 
-Alternatively, you can also use method chaining to add components:
+### 🔨 Create A Container
+
+To create a Container, use the ContainerBuilder. Below is an example that builds a container with a header, two Text components, and a Separator:
 
 ```rust
-container
-    .with_header("Hello, World")?
-    .with_text(
-        "This Is A Text",
-        tui::cpn::TextFlags::ALIGN_RIGHT |
-        tui::cpn::TextFlags::COLOR_RED |
-        tui::cpn::TextFlags::STYLE_UNDER |
-        tui::cpn::TextFlags::STYLE_BOLD)?
+// This `Container` needs to be mutable if you plan to modify it later.
+let mut container = tui::ContainerBuilder::new()
+    .header("Hello, World!")?
+    .text("Red Background Text!", tui::TextFlags::COLOR_RED_BACK)?
+    .separator_normal(tui::SeparatorStyle::Medium)
+    .text(
+        "Blue, Bold, Italic, and Right-Aligned Text!",
+        tui::TextFlags::COLOR_BLUE 
+        | tui::TextFlags::STYLE_BOLD 
+        | tui::TextFlags::STYLE_ITALIC | tui::TextFlags::ALIGN_RIGHT)?
+    .build();
 ```
 
 ## 🖌️ Draw The UI
@@ -156,12 +149,13 @@ container
 There are six steps to drawing the UI. Alternatively, for quick and simple use cases, you can use the `Container::draw` method to render a container directly without creating a `Renderer` or going through manual rendering steps. This is ideal for one-off renders. If you're planning to render multiple times, it's more efficient to create a `Renderer` and reuse it to avoid redundant setup. In such cases, `Renderer::simple_draw` offers a convenient way to streamline the process.
 
 ```rust
-// Draw the container with a width and height of 40 and 20 using the Container::draw method.
+// Draw the container with a width and height of 60 and 30 using the Container::draw method.
 // We are using the container we created earlier.
-container.draw(40, 20);
+container.draw(60, 30);
 
-// Draw the container with a width and height of 40 and 20 using the Renderer::simple_draw method.
-// We are using the renderer we created earlier.
+// Draw the container with a width and height of 60 and 30 using the `Renderer::simple_draw` method.
+let mut renderer = tui::Renderer::new(60, 30);
+
 renderer.simple_draw(&mut container)?;
 ```
 
@@ -172,16 +166,24 @@ However if you're just getting started, it's recommended to follow these steps t
 To render and display our UI to the terminal, we'll need a `Renderer`. Here is how to create a `Renderer`:
 
 ```rust
-// Create a Renderer with a dimension of 40x20 characters.
-let mut renderer = tui::ren::Renderer::new(40, 20);
+// Create a Renderer with a dimension of 60x30 characters.
+let mut renderer = tui::Renderer::new(60, 30);
 ```
+
+You can also create a fullscreen renderer that fills the entire terminal window:
+
+```rust
+let mut renderer = tui::Renderer::fullscreen();
+```
+
+> The Renderer does not currently auto-resize when the terminal size changes. This is a planned feature and may be supported in a future update.
 
 ### 🔌 Readying The Terminal
 
 Before drawing anything to the terminal, we have to prepare the terminal for rendering:
 
 ```rust
-tui::ren::ready()?;
+tui::ready()?;
 ```
 
 ### 🧹 Clearing The Renderer Buffer
@@ -221,41 +223,41 @@ std::thread::sleep(std::time::Duration::from_secs(5));
 Finally, restores the terminal state after rendering is done:
 
 ```rust
-tui::ren::unready()?;
+tui::unready()?;
 ```
 
 ## 📜 Full Code
 
 Congratulations, we’re done! Or are we? Before we optimize our code, here’s the unoptimized version:
 
+> When running the code, always run in release mode if possible.  
+> For this example, the optional feature `reduce_abstraction` needs to be enabled.
+
 ```rust
 use feather_tui as tui;
 
-fn main () -> tui::err::FtuiResult<()> {
-    let mut container = tui::con::Container::new();
+fn main () -> tui::FtuiResult<()> {
+    let mut container = tui::ContainerBuilder::new()
+        .header("Hello, World!")?
+        .text("Red Background Text!", tui::TextFlags::COLOR_RED_BACK)?
+        .separator_normal(tui::SeparatorStyle::Medium)
+        .text(
+            "Blue, Bold, Italic, and Right-Aligned Text!",
+            tui::TextFlags::COLOR_BLUE 
+            | tui::TextFlags::STYLE_BOLD 
+            | tui::TextFlags::STYLE_ITALIC | tui::TextFlags::ALIGN_RIGHT)?
+        .build();
 
-    let header = tui::cpn::Header::new("Hello, World")?;
-    let text = 
-        tui::cpn::Text::new(
-            "This Is A Text",
-            tui::cpn::TextFlags::ALIGN_RIGHT |
-            tui::cpn::TextFlags::COLOR_RED |
-            tui::cpn::TextFlags::STYLE_BOLD |
-            tui::cpn::TextFlags::STYLE_UNDER)?;
+    let mut renderer = tui::Renderer::new(60, 30);
 
-    container.set_header(header);
-    container.add_text(text);
-
-    let mut renderer = tui::ren::Renderer::new(40, 20);
-
-    tui::ren::ready();
+    tui::ready()?;
 
     renderer.clear();
     renderer.render(&mut container)?;
     renderer.draw()?;
 
     std::thread::sleep(std::time::Duration::from_secs(5));
-    tui::ren::unready()?;
+    tui::unready()?;
 
     Ok(())
 }
@@ -263,26 +265,31 @@ fn main () -> tui::err::FtuiResult<()> {
 
 ## 🎯 Optimized Code
 
-Here's the optimized version of the code. This version is shorter, cleaner, and easier to read while achieving the same result:
+This is an optimized version of the code. It uses the `Container::draw` method to render the container directly. This approach is ideal for one-off rendering scenarios like this. The result is shorter, cleaner, and easier to read—while producing the same visual output:
+
+> When running the code, always run in release mode if possible.  
+> For this example, the optional feature `reduce_abstraction` needs to be enabled.
 
 ```rust
 use feather_tui as tui;
 
-fn main() -> tui::err::FtuiResult<()> {
-    tui::ren::ready()?;
+fn main () -> tui::FtuiResult<()> {
+    tui::ready()?;
 
-    tui::con::Container::new()
-        .with_header("Hello, World")?
-        .with_text(
-            "This Is A Text",
-            tui::cpn::TextFlags::ALIGN_RIGHT |
-            tui::cpn::TextFlags::COLOR_RED |
-            tui::cpn::TextFlags::STYLE_UNDER |
-            tui::cpn::TextFlags::STYLE_BOLD)?
-        .draw(40, 20)?;
+    tui::ContainerBuilder::new()
+        .header("Hello, World!")?
+        .text("Red Background Text!", tui::TextFlags::COLOR_RED_BACK)?
+        .separator_normal(tui::SeparatorStyle::Medium)
+        .text(
+            "Blue, Bold, Italic, and Right-Aligned Text!",
+            tui::TextFlags::COLOR_BLUE 
+            | tui::TextFlags::STYLE_BOLD 
+            | tui::TextFlags::STYLE_ITALIC | tui::TextFlags::ALIGN_RIGHT)?
+        .build()
+        .draw(60, 30)?;
 
     std::thread::sleep(std::time::Duration::from_secs(5));
-    tui::ren::unready()?;
+    tui::unready()?;
 
     Ok(())
 }
@@ -292,142 +299,6 @@ fn main() -> tui::err::FtuiResult<()> {
 
 # 3️⃣ COMING SOON
 
-For the mean time here is an example.
-
-```rust
-use feather_tui as tui;
-use std::thread;
-use std::time::Duration;
-
-// Trigger function for 'w' key (move up)
-tui::trg_new_trigger_func!(up_trig_func, key_char, {
-    match tui::trg::cast_arg::<Option<char>>(key_char)? {
-        Some(c) => Ok(*c == 'w'),
-        None => Ok(false),
-    }
-});
-
-// Trigger function for 's' key (move down)
-tui::trg_new_trigger_func!(down_trig_func, key_char, {
-    match tui::trg::cast_arg::<Option<char>>(key_char)? {
-        Some(c) => Ok(*c == 's'),
-        None => Ok(false),
-    }
-});
-
-// Trigger function for 'e' key (select)
-tui::trg_new_trigger_func!(selc_trig_func, key_char, {
-    match tui::trg::cast_arg::<Option<char>>(key_char)? {
-        Some(c) => Ok(*c == 'e'),
-        None => Ok(false),
-    }
-});
-
-// Trigger function for 'q' key (quit)
-tui::trg_new_trigger_func!(quit_trig_func, key_char, {
-    match tui::trg::cast_arg::<Option<char>>(key_char)? {
-        Some(c) => Ok(*c == 'q'),
-        None => Ok(false),
-    }
-});
-
-// Callback function triggered when a menu option is selected
-tui::cbk_new_callback_func!(callback_func, argument, {
-    let number = tui::cbk::cast_arg::<u32>(argument)?.to_string();
-
-    // Show a simple confirmation message
-    tui::con::Container::new()
-        .with_header("Callback Trigger")?
-        .with_text(
-            &format!("Option {} selected", number),
-            tui::cpn::TextFlags::COLOR_RED_BACK,
-        )?
-        .draw_fullscreen()?;
-
-    // Wait 1 second before returning
-    thread::sleep(Duration::from_secs(1));
-
-    Ok(())
-});
-
-fn tui_main() -> tui::err::FtuiResult<()> {
-    // Read initial key press
-    let mut key_char = tui::inp::key_char()?;
-
-    // Create a container with header, options, text, and a selector
-    let mut container = tui::con::Container::new()
-        .with_header("Main Menu")?
-        .with_option("Option1", tui::cbk::Callback::new(callback_func, 1u32))?
-        .with_option("Option2", tui::cbk::Callback::new(callback_func, 2u32))?
-        .with_separator_normal(tui::cpn::SeparatorStyle::Thin)
-        .with_text(
-            "The line above is called a separator.",
-            tui::cpn::TextFlags::ALIGN_MIDDLE | tui::cpn::TextFlags::COLOR_RED,
-        )?
-        .with_text(
-            "w, s, e to navigate / q to quit",
-            tui::cpn::TextFlags::COLOR_YELLOW_BACK
-                | tui::cpn::TextFlags::ALIGN_BOTTOM
-                | tui::cpn::TextFlags::ALIGN_RIGHT,
-        )?
-        .with_selector(tui::slc::Selector::new(
-            tui::trg::Trigger::new(up_trig_func, key_char),
-            tui::trg::Trigger::new(down_trig_func, key_char),
-            tui::trg::Trigger::new(selc_trig_func, key_char),
-        ));
-
-    let mut renderer = tui::ren::Renderer::fullscreen()?;
-    let mut quit_trig = tui::trg::Trigger::new(quit_trig_func, key_char);
-    let mut should_update = true;
-
-    tui::ren::ready()?; // Prepare the renderer
-
-    // Main loop
-    loop {
-        // Get next key press
-        key_char = tui::inp::key_char()?;
-
-        // Update trigger arguments
-        container.selector_mut()?.update_trig_arg(key_char, key_char, key_char);
-        quit_trig.update_arg(key_char);
-
-        // Quit if 'q' is pressed
-        if quit_trig.check()? {
-            break;
-        }
-
-        // Redraw UI if needed
-        if should_update {
-            renderer.clear();
-            renderer.render(&mut container)?;
-            renderer.draw()?;
-        }
-
-        // Check for any updates (like selection)
-        should_update = container.looper()?;
-    }
-
-    tui::ren::unready()?; // Clean up renderer
-
-    Ok(())
-}
-
-fn main() -> tui::err::FtuiResult<()> {
-    match tui_main() {
-        Err(e) => {
-            tui::ren::unready()?;
-
-            if e == tui::err::FtuiError::RendererContainerTooBig {
-                eprintln!("Terminal UI: Please increase your terminal size.");
-            } else {
-                eprintln!("{}", e);
-            }
-
-            return Err(e);
-        }
-        _ => return Ok(()),
-    }
-}
-```
+For the mean time here are some example.
 
 ---
