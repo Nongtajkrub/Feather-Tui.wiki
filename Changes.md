@@ -878,6 +878,26 @@ tui::components::Separator::...
 tui::components::Selector::...
 ```
 
+### Selector Is Now Considered a Component
+
+As of version 4.0.0, the `Selector` is now treated as a component. This means you must access it via the `components` module unless you have enabled the optional `reduce_abstraction` feature.
+
+Before:
+```rust
+use feather_tui as tui;
+
+// Acessing the `Selector`.
+tui::selector::...;
+```
+
+v4.0.0
+```rust
+use feather_tui as tui;
+
+// Acessing the `Selector`.
+tui::components::...;
+```
+
 ### Creating Container
 
 As of version 4.0.0, `Container` must now be created using the `ContainerBuilder`. However it maintain a similar structure to how containers were previously created.
@@ -958,26 +978,6 @@ As of version 4.0.0, the previously deprecated method `Container::with_selector_
 ### Documentation (This took me days)
 
 If you're wondering why this update took so long, it's because I had to spend a lot of time updating and adding documentation. However, most of the API is now documented (They might be some mistakes in the documentation).
-
-### Selector Is Now Considered a Component
-
-As of version 4.0.0, the `Selector` is now treated as a component. This means you must access it via the `components` module unless you have enabled the optional `reduce_abstraction` feature.
-
-Before:
-```rust
-use feather_tui as tui;
-
-// Acessing the `Selector`.
-tui::selector::...;
-```
-
-v4.0.0
-```rust
-use feather_tui as tui;
-
-// Acessing the `Selector`.
-tui::components::...;
-```
 
 ### Create Selector Without Triggers.
 
