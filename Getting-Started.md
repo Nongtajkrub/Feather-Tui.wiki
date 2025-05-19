@@ -299,6 +299,6 @@ fn main () -> tui::FtuiResult<()> {
 
 # 3️⃣ COMING SOON
 
-For the mean time here are some example.
+For the mean time here are some [example](https://github.com/Nongtajkrub/Feather-Tui/wiki/Examples).
 
 ---
