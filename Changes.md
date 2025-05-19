@@ -818,7 +818,7 @@ Updated the license badge in the `README` from `MIT` to `Apache-2.0` to reflect 
 
 ---
 
-# 🟢 v4.0.0 (unreleased)
+# 🟢 v4.0.0
 
 ### Sorry
 
