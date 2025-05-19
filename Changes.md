@@ -1090,4 +1090,8 @@ container.text_mut(text_id)?.set_label(...); // Update the Text component's labe
 
 As of version 4.0.0, the optional `reduce_abstraction` feature has been updated to include newly added modules. For example, the `Separator` component introduced in a previous version was not originally covered by this feature, but is now properly included. This ensures that enabling `reduce_abstraction` will more consistently simplify the API across all supported components.
 
+### New Example
+
+With the new features introduced in version 4.0.0, a new example has been added to demonstrate their usage. [View the new example](https://github.com/Nongtajkrub/Feather-Tui/wiki/Examples#counter-example).
+
 ---
