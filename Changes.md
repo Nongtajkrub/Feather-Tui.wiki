@@ -1098,3 +1098,36 @@ As of version 4.0.0, the optional `reduce_abstraction` feature has been updated 
 With the new features introduced in version 4.0.0, a new example has been added to demonstrate their usage. [View the new example](https://github.com/Nongtajkrub/Feather-Tui/wiki/Examples#counter-example).
 
 ---
+
+# 🟢 v4.1.0 (unreleased)
+
+## Enhancements
+
+### New List Container Variant
+
+As of version 4.1.0, a new variant of a container designed to display data in a vertical list format had been added. It is scrollable, allowing it to handle a dynamic number of elements.
+
+Example:
+```markdown
+1. Item one
+2. Item two 
+3. Item three
+...
+```
+
+Before:
+```rust
+// Was not possible or not supported.
+```
+
+v4.1.0:
+```rust
+// Create a simple List container.
+let mut list = ListBuilder::new().build();
+
+// Add elements to the list.
+list.add(...)?;
+list.add(...)?;
+```
+
+---
