@@ -68,6 +68,145 @@ fn main() -> tui::FtuiResult<()> {
 }
 ```
 
+# Simple TODO
+
+Here’s a minimal example of a terminal-based TODO list.
+
+```rust
+use feather_tui as tui;
+use std::collections::HashSet;
+
+fn container() -> tui::FtuiResult<(tui::Container, u16, u16, u16)> {
+    let (mut add_task_id, mut delete_task_id, mut show_task_id) = (0u16, 0u16, 0u16);
+
+    Ok((tui::ContainerBuilder::new()
+        .header("Tasks List")?
+        .option_id("Add Task", None, &mut add_task_id)?
+        .option_id("Delete Task", None, &mut delete_task_id)?
+        .separator_normal(tui::SeparatorStyle::Thin)
+        .option_id("Show List", None, &mut show_task_id)?
+        .text(
+            "w/s/e to navigate, q to quit",
+            tui::TextFlags::COLOR_YELLOW_BACK |
+            tui::TextFlags::ALIGN_RIGHT | tui::TextFlags::ALIGN_BOTTOM)?
+        .selector_no_triggers()
+        .build(), add_task_id, delete_task_id, show_task_id))
+}
+
+fn list() -> tui::FtuiResult<tui::List> {
+    Ok(tui::ListBuilder::new()
+        .header("Task List")?
+        .default_flags(tui::TextFlags::COLOR_MAGENTA)?
+        .number()
+        .build())
+}
+
+fn task_list_loop(
+    list: &mut tui::List, renderer: &mut tui::Renderer
+) -> tui::FtuiResult<()> {
+    let mut should_update = true;
+
+    loop {
+        if should_update {
+            renderer.clear();
+            renderer.render_list(list)?;
+            renderer.draw()?;
+        }
+
+        should_update = match tui::key_char()? {
+            Some('w') => list.scroll_up(),
+            Some('s') => list.scroll_down(),
+            Some('q') => break,
+            _ => false,
+        }
+    }
+
+    Ok(())
+}
+
+fn show_error(message: &str) -> tui::FtuiResult<()> {
+    tui::ContainerBuilder::new()
+        .text(
+            "Error!",
+            tui::TextFlags::ALIGN_MIDDLE | tui::TextFlags::COLOR_RED_BACK)?
+        .text(message, None)?
+        .text(
+            "Press any key to continue.",
+            tui::TextFlags::ALIGN_BOTTOM 
+            | tui::TextFlags::ALIGN_RIGHT | tui::TextFlags::COLOR_YELLOW_BACK)?
+        .build()
+        .draw_fullscreen()?;
+
+    loop {
+        if let Some(_) = tui::key()? {
+            break;
+        }
+    }
+
+    Ok(())
+}
+
+fn main() -> tui::FtuiResult<()> { 
+    let (mut container, add_task_id, delete_task_id, show_task_id) = container()?;
+    let mut task_list = list()?;
+
+    let mut task_names: HashSet<String> = HashSet::new(); 
+    let mut renderer = tui::Renderer::fullscreen()?;
+    let mut should_update = true;
+
+    tui::ready()?;
+    
+    loop {
+        if container.option_mut(add_task_id)?.is_selc() {
+            let task_name = tui::line("Task Name")?.trim().to_owned();
+
+            if !task_names.contains(&task_name) {
+                task_list.add(&task_name, None)?;
+                task_names.insert(task_name);
+            } else {
+                show_error("Task already exist.")?;
+            }
+        }
+
+        if container.option_mut(delete_task_id)?.is_selc() {
+            match tui::line("Task Number")?.trim().parse::<usize>() {
+                Ok(task_number) if task_number > 0 => {
+                    match task_list.at(task_number - 1) {
+                        Ok(task) => {
+                            task_names.remove(task.label());
+                            task_list.remove(task_number - 1).unwrap();
+                        },
+                        Err(_) => show_error("Invalid task number.")?
+                    }
+                },
+                Ok(_) => show_error("Pls enter a number higher than 0.")?,
+                Err(_) => show_error("Pls enter a number.")?,
+            }
+        }
+
+        if container.option_mut(show_task_id)?.is_selc() {
+            task_list_loop(&mut task_list, &mut renderer)?;
+        }
+
+        if should_update {
+            renderer.simple_draw(&mut container)?;
+        }
+
+        should_update = match tui::key_char()? {
+            Some('w') => container.selector_up()?,
+            Some('s') => container.selector_down()?,
+            Some('e') => container.selector_select()?,
+            Some('q') => break,
+            _ => false,
+        }
+    }
+
+    tui::unready()?;
+    
+    Ok(())
+}
+```
+
 # Triggers And Callbacks
 
 Here’s an example of how to use `Trigger`s and `Callback`s to create a simple static UI.
