@@ -83,7 +83,7 @@ fn container() -> tui::FtuiResult<(tui::Container, u16, u16, u16)> {
     let (mut add_task_id, mut delete_task_id, mut show_task_id) = (0u16, 0u16, 0u16);
 
     Ok((tui::ContainerBuilder::new()
-        .header("Tasks List")?
+        .header("TODO App")?
         .option_id("Add Task", None, &mut add_task_id)?
         .option_id("Delete Task", None, &mut delete_task_id)?
         .separator_normal(tui::SeparatorStyle::Thin)
