@@ -1134,6 +1134,6 @@ list.add(...)?;
 
 ### New Example
 
-With the new features introduced in version 4.1.0, a new example has been added to demonstrate their usage. [View the new example](404).
+With the new features introduced in version 4.1.0, a new example has been added to demonstrate their usage. [View the new example](https://github.com/Nongtajkrub/Feather-Tui/wiki/Examples#simple-todo).
 
 ---
