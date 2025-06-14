@@ -68,9 +68,12 @@ fn main() -> tui::FtuiResult<()> {
 }
 ```
 
-# Simple TODO
+# Simple Todo
 
 Here’s a minimal example of a terminal-based TODO list.
+
+> When running the code, always run in release mode if possible.  
+> For this example, the optional feature `reduce_abstraction` needs to be enabled.
 
 ```rust
 use feather_tui as tui;
