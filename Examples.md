@@ -173,7 +173,7 @@ fn main() -> tui::FtuiResult<()> {
 
         if container.option_mut(delete_task_id)?.is_selc() {
             match tui::line("Task Number")?.trim().parse::<usize>() {
-                Ok(task_number) if task_number > 0 => {
+                Ok(task_number) => {
                     match task_list.at(task_number - 1) {
                         Ok(task) => {
                             task_names.remove(task.label());
@@ -182,8 +182,7 @@ fn main() -> tui::FtuiResult<()> {
                         Err(_) => show_error("Invalid task number.")?
                     }
                 },
-                Ok(_) => show_error("Pls enter a number higher than 0.")?,
-                Err(_) => show_error("Pls enter a number.")?,
+                Err(_) => show_error("Pls enter a valid number.")?,
             }
         }
 
