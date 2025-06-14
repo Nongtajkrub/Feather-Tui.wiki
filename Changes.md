@@ -1105,6 +1105,8 @@ With the new features introduced in version 4.0.0, a new example has been added 
 
 ### New List Container Variant
 
+> Experimental feature.
+
 As of version 4.1.0, a new variant of a container designed to display data in a vertical list format had been added. It is scrollable, allowing it to handle a dynamic number of elements.
 
 Example:
@@ -1128,8 +1130,6 @@ let mut list = ListBuilder::new().build();
 // Add elements to the list.
 list.add(...)?;
 list.add(...)?;
-```
-
-### 
+``
 
 ---
