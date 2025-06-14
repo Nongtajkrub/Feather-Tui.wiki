@@ -1130,6 +1130,6 @@ let mut list = ListBuilder::new().build();
 // Add elements to the list.
 list.add(...)?;
 list.add(...)?;
-``
+```
 
 ---
