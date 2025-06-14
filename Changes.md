@@ -1099,7 +1099,7 @@ With the new features introduced in version 4.0.0, a new example has been added 
 
 ---
 
-# 🟢 v4.1.0 (unreleased)
+# 🟢 v4.1.0
 
 ## Enhancements
 
