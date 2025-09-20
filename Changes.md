@@ -1137,3 +1137,17 @@ list.add(...)?;
 With the new features introduced in version 4.1.0, a new example has been added to demonstrate their usage. [View the new example](https://github.com/Nongtajkrub/Feather-Tui/wiki/Examples#simple-todo).
 
 ---
+
+# 🟢 v5.0.0 (unreleased) (Changelog WIP)
+
+> A complete redesign of UI interaction in **Feather-Tui**.
+
+## Breaking Changes
+
+### Removal of Triggers, Callbacks, and Selectors
+
+The concepts of **triggers**, **callbacks**, and **selectors** have been removed  
+as part of the new interaction model.  
+This change simplifies the framework and makes the design more consistent.
+
+---
