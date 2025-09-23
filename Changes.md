@@ -1173,11 +1173,143 @@ container.text_mut(id);
 
 As you can see, it is unclear what this code is doing. What does `option` mean? The word `query` is not even presence in a method name. Therefore, I have introduced something called `OptionsManager` and `TextsManager`. These two system allow you to manage your option and text components in your container. This includes querying and option components selection.
 
-> Example of how to use `OptionManger`
+> Example of how to use `OptionManger` and `TextManager`
 ```rust
+container.options().query(id); // Return an Option (Some(...), or None)
+container.options_mut().query_mut(id); // Return an Option (Some(...), or None)
 
+// Moving the option selector
+container.options_mut().selector_up();
+container.options_mut().selector_down();
+container.options_mut().selector_select();
+
+container.text().query(id); // Return an Option (Some(...), or None) 
+container.text_mut().query_mut(id); // Return an Option (Some(...), or None)  
 ```
 
--- Incomplete
+`container.options()` and `container.option_mut()` return an `OptionManager`. While `container.texts()` and `container.texts_mut` return a `TextManager`. In the code example, you can see that to move the options selector, you must now do it manually instead of relying on triggers. Now that might sound bad, but this majorly simplify UI interaction and open up more possibilities. Including the ability to easily create a `Todo List` without needing the `unsafe` keyword. Below will show the difference between the old and the new version. These two code achieve the same thing.
+
+> Old version using triggers, callbacks, and selector.
+```rust
+use feather_tui as tui;
+
+use tui::trg_new_trigger_func;
+use tui::trigger;
+use tui::trigger::Trigger;
+use tui::cbk_new_callback_func;
+use tui::callback;
+use tui::callback::Callback;
+use tui::container::ContainerBuilder;
+use tui::components::TextFlags;
+use tui::error::FtuiResult;
+use tui::renderer::Renderer;
+use tui::input::key_char;
+
+use std::thread;
+use std::time::Duration;
+
+// Trigger function for 'w' key (move up)
+trg_new_trigger_func!(up_trig_func, key_pressed, {
+    match trigger::cast_arg::<Option<char>>(key_pressed)? {
+        Some(c) => Ok(*c == 'w'),
+        None => Ok(false),
+    }
+});
+
+// Trigger function for 's' key (move down)
+trg_new_trigger_func!(down_trig_func, key_pressed, {
+    match trigger::cast_arg::<Option<char>>(key_pressed)? {
+        Some(c) => Ok(*c == 's'),
+        None => Ok(false),
+    }
+});
+
+// Trigger function for 'e' key (select)
+trg_new_trigger_func!(selc_trig_func, key_pressed, {
+    match trigger::cast_arg::<Option<char>>(key_pressed)? {
+        Some(c) => Ok(*c == 'e'),
+        None => Ok(false),
+    }
+});
+
+// Trigger function for 'q' key (quit)
+trg_new_trigger_func!(quit_trig_func, key_pressed, {
+    match trigger::cast_arg::<Option<char>>(key_pressed)? {
+        Some(c) => Ok(*c == 'q'),
+        None => Ok(false),
+    }
+});
+
+// Callback function triggered when a menu option is selected
+cbk_new_callback_func!(callback_func, argument, {
+    let number = callback::cast_arg::<u32>(argument)?.to_string();
+
+    // Show a simple confirmation message
+    ContainerBuilder::new()
+        .header("Callback Trigger")?
+        .text(
+            &format!("Option {} selected", number),
+            TextFlags::COLOR_RED_BACK
+        )?
+        .build()
+        .draw_fullscreen()?;
+
+    // Wait 1 second before returning
+    thread::sleep(Duration::from_secs(1));
+
+    Ok(())
+});
+
+fn main() -> FtuiResult<()> {
+    // Read initial key press
+    let mut key_pressed = key_char()?;
+
+    // Create a container with header, options, text, and a selector
+    let mut container = ContainerBuilder::new()
+        .header("Main Menu")?
+        .option("Option1", Callback::new(callback_func, 1u32))?
+        .option("Option2", Callback::new(callback_func, 2u32))?
+        .selector(
+            Trigger::new(up_trig_func, key_char),
+            Trigger::new(down_trig_func, key_char),
+            Trigger::new(selc_trig_func, key_char),
+        )
+        .build();
+
+    let mut renderer = Renderer::fullscreen()?;
+    let mut quit_trig = Trigger::new(quit_trig_func, key_char);
+    let mut should_update = true;
+
+    tui::renderer::ready()?; // Prepare the renderer
+
+    // Main loop
+    loop {
+        // Get next key press
+        key_pressed = key_char()?;
+
+        // Update trigger arguments
+        container.selector_mut()?.update_trig_arg(key_pressed, key_pressed, key_pressed)?;
+        quit_trig.update_arg(key_pressed);
+
+        // Quit if 'q' is pressed
+        if quit_trig.check()? {
+            break;
+        }
+
+        // Redraw UI if needed
+        if should_update {
+            renderer.clear();
+            renderer.render(&mut container)?;
+            renderer.draw()?;
+        }
+
+        // Check for any updates (like selection)
+        should_update = container.looper()?;
+    }
+
+    tui::renderer::unready()?; // Clean up renderer
+    Ok(())
+}
+```
 
 ---
