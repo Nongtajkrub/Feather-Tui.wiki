@@ -1146,8 +1146,38 @@ With the new features introduced in version 4.1.0, a new example has been added 
 
 ### Removal of Triggers, Callbacks, and Selectors
 
-The concepts of **triggers**, **callbacks**, and **selectors** have been removed  
-as part of the new interaction model.  
-This change simplifies the framework and makes the design more consistent.
+The concepts of `triggers`, `callbacks`, and `selectors` have been removed as part of the new interaction model. The Rust language is simply not design to work well with callbacks. Hence the decision was made to replace it with a new system.
+
+Before, UI interactions mostly rely on Triggers, Callbacks, and Selectors. However, Rust language design isn't compatible with what Feather-Tui is aiming for. Therefore a new system has been introduced in `5.0.0` with the removal of the last one. Prior to this update, the main loop for handling interactions often only consist of a call to the `looper` method in a Container. And maybe updating the argument of triggers with the newest inputed key.
+
+> Example of the code inside the main loop.
+```rust
+container.selector_mut()?.update_trig_arg(new_key, new_key, new_key)?;
+quit_trig.update_arg(new_key);
+
+container.looper()?;
+```
+
+Although this design may create a simpler main loop, off loading the user work to mostly the setup process. The downsides out weight the potential gains. The system is complex and difficult to understand. It also introduces a lot of limits to what is possible. Simple app like a `Todo List` is almost impossible to create without using the `unsafe` keyword.
+
+That's why the new design rely mostly on the main loop instead of the setup phase. With the new querying system implemented back in `4.0.0`, you can now check for option components selection with the `is_selc` method. However, since the last update some changes have occurred to the querying system. Before, to query for a component by its ID, either the `option`, `option_mut` or the `text`, `text_mut` is used.
+
+> Example of how querying for a component used to work.
+```rust
+container.option(id)?;
+container.option_mut(id)?;
+
+container.text(id)?;
+container.text_mut(id);
+```
+
+As you can see, it is unclear what this code is doing. What does `option` mean? The word `query` is not even presence in a method name. Therefore, I have introduced something called `OptionsManager` and `TextsManager`. These two system allow you to manage your option and text components in your container. This includes querying and option components selection.
+
+> Example of how to use `OptionManger`
+```rust
+
+```
+
+-- Incomplete
 
 ---
