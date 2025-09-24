@@ -1146,50 +1146,59 @@ With the new features introduced in version 4.1.0, a new example has been added 
 
 ### Removal of Triggers, Callbacks, and Selectors
 
-The concepts of `triggers`, `callbacks`, and `selectors` have been removed as part of the new interaction model. The Rust language is simply not design to work well with callbacks. Hence the decision was made to replace it with a new system.
+The old `trigger`/`callback`/`selector` system has been removed. Rust’s design makes traditional callback driven models awkward and unsafe for what Feather-Tui is aiming for. This led to a complete redesign of the interaction model in `v5.0.0`. Previously, UI interactions relied heavily on Triggers, Callbacks, and Selectors. While this simplified the main loop, it shifted complexity to the setup phase, making the system:
 
-Before, UI interactions mostly rely on Triggers, Callbacks, and Selectors. However, Rust language design isn't compatible with what Feather-Tui is aiming for. Therefore a new system has been introduced in `5.0.0` with the removal of the last one. Prior to this update, the main loop for handling interactions often only consist of a call to the `looper` method in a Container. And maybe updating the argument of triggers with the newest inputed key.
+- Hard to understand and maintain.
+- Restrictive (e.g., creating a simple `Todo List` required unsafe).
 
-> Example of the code inside the main loop.
-```rust
-container.selector_mut()?.update_trig_arg(new_key, new_key, new_key)?;
-quit_trig.update_arg(new_key);
+To address these issues, Feather-Tui now uses a main loop driven model built around managers and explicit queries.
 
-container.looper()?;
-```
+### New Query System
 
-Although this design may create a simpler main loop, off loading the user work to mostly the setup process. The downsides out weight the potential gains. The system is complex and difficult to understand. It also introduces a lot of limits to what is possible. Simple app like a `Todo List` is almost impossible to create without using the `unsafe` keyword.
+Since `v4.0.0`, Feather-Tui has had a query mechanism for components. In `v5.0.0`, this has been expanded and clarified with two new system:
 
-That's why the new design rely mostly on the main loop instead of the setup phase. With the new querying system implemented back in `4.0.0`, you can now check for option components selection with the `is_selc` method. However, since the last update some changes have occurred to the querying system. Before, to query for a component by its ID, either the `option`, `option_mut` or the `text`, `text_mut` is used.
+- `OptionsManager` — manage and query option components.
+- `TextsManager` — manage and query text components.
 
-> Example of how querying for a component used to work.
+These replace the older ambiguous methods like `option`, `option_mut`, `text`, and `text_mut`. And since the selector is now remove, `OptionsManager` is controlling options selections instead.
+
+> Example of old querying system.
 ```rust
 container.option(id)?;
 container.option_mut(id)?;
 
 container.text(id)?;
-container.text_mut(id);
+container.text_mut(id)?;
 ```
 
-As you can see, it is unclear what this code is doing. What does `option` mean? The word `query` is not even presence in a method name. Therefore, I have introduced something called `OptionsManager` and `TextsManager`. These two system allow you to manage your option and text components in your container. This includes querying and option components selection.
-
-> Example of how to use `OptionManger` and `TextManager`
+> Example of new querying system.
 ```rust
-container.options().query(id); // Return an Option (Some(...), or None)
-container.options_mut().query_mut(id); // Return an Option (Some(...), or None)
+// Querying options
+container.options().query(id);        // Immutable query
+container.options_mut().query_mut(id); // Mutable query
 
-// Moving the option selector
+// Moving the selector
 container.options_mut().selector_up();
 container.options_mut().selector_down();
 container.options_mut().selector_select();
 
-container.text().query(id); // Return an Option (Some(...), or None) 
-container.text_mut().query_mut(id); // Return an Option (Some(...), or None)  
+// Querying texts
+container.texts().query(id);
+container.texts_mut().query(id);
 ```
 
-`container.options()` and `container.option_mut()` return an `OptionManager`. While `container.texts()` and `container.texts_mut` return a `TextManager`. In the code example, you can see that to move the options selector, you must now do it manually instead of relying on triggers. Now that might sound bad, but this majorly simplify UI interaction and open up more possibilities. Including the ability to easily create a `Todo List` without needing the `unsafe` keyword. Below will show the difference between the old and the new version. These two code achieve the same thing.
+This makes the purpose of the code much clearer and eliminates hidden behavior. It also allow for the removal of the trigger and selector.
 
-> Old version using triggers, callbacks, and selector.
+### Comparison
+
+Here’s how the same task looks before and after the redesign.
+
+#### Old System (Triggers + Callbacks)
+
+- Required defining multiple trigger/callback functions.
+- Setup was verbose and hard to extend.
+- The main loop was shorter but inflexible.
+
 ```rust
 use feather_tui as tui;
 
@@ -1311,5 +1320,85 @@ fn main() -> FtuiResult<()> {
     Ok(())
 }
 ```
+
+#### New System (Managers + Main Loop)
+- Shorter, more explicit, and easier to read.
+- Extensible and flexible for new kinds of interactions.
+- Faster due to the new performance update that came with `v5.0.0`.
+
+```rust
+use feather_tui as tui;
+
+use tui::containers::ContainerBuilder;
+use tui::containers::Container;
+use tui::components::TextFlags;
+use tui::error::FtuiResult;
+use tui::renderer::Renderer;
+use tui::input::key_char;
+
+fn create_container() -> FtuiResult<(Container, u32, u32)>{
+    let (mut option1_id, mut option2_id) = (0u32, 0u32); 
+    
+    let container = ContainerBuilder::new()
+        .header("Main Menu", TextFlags::default_header())?
+        .option_id("Option1", &mut option1_id)
+        .option_id("Option2", &mut option2_id)
+        .build();
+
+    Ok((container, option1_id, option2_id))
+}
+
+#[inline]
+fn show_selected_option(option: u32, renderer: &mut Renderer) -> FtuiResult<()> {
+    ContainerBuilder::new()
+        .header("Selected Option", TextFlags::default_header())?
+        .text(format!("Option {}", option), TextFlags::COLOR_RED_BACK)?
+        .instant_draw(renderer)?;
+    std::thread::sleep(std::time::Duration::from_secs(2));
+
+    Ok(())
+}
+
+fn main() -> FtuiResult<()> {
+    let (mut container, option1_id, option2_id) = create_container()?;
+    let mut renderer = Renderer::fullscreen()?;
+    let mut should_update = true;
+
+    tui::terminal::ready()?;
+
+    loop {
+        if container.options_mut().query_mut(option1_id).unwrap().is_selc() {
+            show_selected_option(1, &mut renderer)?;
+            should_update = true;
+        }
+
+        if container.options_mut().query_mut(option2_id).unwrap().is_selc() {
+            show_selected_option(2, &mut renderer)?;
+            should_update = true;
+        }
+        
+        if match key_char()? {
+            Some('w') => container.options_mut().selector_up(), 
+            Some('s') => container.options_mut().selector_down(), 
+            Some('e') => container.options_mut().selector_select(), 
+            Some('q') => break,
+            _ => false
+        } || should_update {
+            renderer.draw(&mut container)?;
+        } 
+    }
+
+    tui::terminal::unready()?;
+
+    Ok(())
+}
+```
+
+### Benefits of the New Design
+- Clarity: APIs are named around “query” and “manager,” making intent obvious.
+- Simplicity: Less boilerplate, shorter main loops, easier learning curve.
+- Flexibility: Developers now have more control over interaction logic.
+- Safety: No need for unsafe code in common UI patterns.
+- Performance: Faster rendering and interaction handling.
 
 ---
