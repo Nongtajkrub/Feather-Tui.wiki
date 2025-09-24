@@ -1394,4 +1394,26 @@ fn main() -> FtuiResult<()> {
 - Safety: No need for unsafe code in common UI patterns.
 - Performance: Faster rendering and interaction handling.
 
+### New Terminal Module
+
+In v5.0.0, a new module named `terminal` has been introduced. Several functions that were previously part of the `renderer` module have been moved to `terminal` for better separation and a clearer API structure.
+
+> Before
+```rust
+use feather_tui::renderer;
+
+renderer::ready();
+renderer::unready();
+renderer::clear();
+```
+
+> `v5.0.0`
+```rust
+use feather_tui::terminal;
+
+terminal::ready();
+terminal::unready();
+terminal::clear();
+```
+
 ---
