@@ -1193,11 +1193,7 @@ This makes the purpose of the code much clearer and eliminates hidden behavior. 
 
 Here’s how the same task looks before and after the redesign.
 
-**Old System (Triggers + Callbacks)**
-
-- Required defining multiple trigger/callback functions.
-- Setup was verbose and hard to extend.
-- The main loop was shorter but inflexible.
+> The old System (Triggers + Callbacks) required defining multiple trigger/callback functions. The setup was verbose and hard to extend. Lastly The main loop was shorter but inflexible.
 
 ```rust
 use feather_tui as tui;
@@ -1321,10 +1317,7 @@ fn main() -> FtuiResult<()> {
 }
 ```
 
-**New System (Managers + Main Loop)**
-- Shorter, more explicit, and easier to read.
-- Extensible and flexible for new kinds of interactions.
-- Faster due to the new performance update that came with `v5.0.0`.
+> The new System (Managers + Main Loop) is shorter, more explicit, and easier to read. It is also extensible and flexible for new kinds of interactions. Lastly it is faster due to the new performance update that came with `v5.0.0`.
 
 ```rust
 use feather_tui as tui;
