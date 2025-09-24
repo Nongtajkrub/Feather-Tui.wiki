@@ -1394,7 +1394,7 @@ fn main() -> FtuiResult<()> {
 }
 ```
 
-### Benefits of the New Design
+**Benefits of the New Design**
 - Clarity: APIs are named around “query” and “manager,” making intent obvious.
 - Simplicity: Less boilerplate, shorter main loops, easier learning curve.
 - Flexibility: Developers now have more control over interaction logic.
