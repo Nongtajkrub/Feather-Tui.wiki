@@ -1153,7 +1153,7 @@ The old `trigger`/`callback`/`selector` system has been removed. Rust’s design
 
 To address these issues, Feather-Tui now uses a main loop driven model built around managers and explicit queries.
 
-### New Query System
+#### New Query System
 
 Since `v4.0.0`, Feather-Tui has had a query mechanism for components. In `v5.0.0`, this has been expanded and clarified with two new system:
 
@@ -1189,11 +1189,11 @@ container.texts_mut().query(id);
 
 This makes the purpose of the code much clearer and eliminates hidden behavior. It also allow for the removal of the trigger and selector.
 
-### Comparison
+#### Comparison
 
 Here’s how the same task looks before and after the redesign.
 
-#### Old System (Triggers + Callbacks)
+**Old System (Triggers + Callbacks)**
 
 - Required defining multiple trigger/callback functions.
 - Setup was verbose and hard to extend.
@@ -1321,7 +1321,7 @@ fn main() -> FtuiResult<()> {
 }
 ```
 
-#### New System (Managers + Main Loop)
+**New System (Managers + Main Loop)**
 - Shorter, more explicit, and easier to read.
 - Extensible and flexible for new kinds of interactions.
 - Faster due to the new performance update that came with `v5.0.0`.
