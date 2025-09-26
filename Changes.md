@@ -1447,4 +1447,19 @@ terminal::clear();
 
 The `ALIGN_BOTTOM` flag has been removed from Feather-Tui. It has been replaced by something new called a footer, which provides a cleaner and more flexible way to handle bottom alignment.
 
+
+> Creating a footer before.
+```rust
+ContainerBuilder::new()
+    .text(..., TextFlags::ALIGN_BOTTOM)?
+    .build();
+```
+
+> Creating a footer in `v5.0.0`
+```rust
+ContainerBuilder::new()
+    .footer(..., ...)?
+    .build();
+```
+
 ---
