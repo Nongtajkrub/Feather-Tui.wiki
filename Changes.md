@@ -1394,9 +1394,36 @@ fn main() -> FtuiResult<()> {
 - Safety: No need for unsafe code in common UI patterns.
 - Performance: Faster rendering and interaction handling.
 
+### New Options Manager
+
+A new `OptionManager` has been introduced in `v5.0.0` to simplify the management of option components within a container. It provides a cleaner, more structured API for querying and interacting with option elements.
+
+> How `OptionManager` work.
+```rust
+// Query option components
+container.options().query(...);
+container.options_mut().query(...);
+
+// Move the option selector
+container.options_mut().selector_up();
+container.options_mut().selector_down();
+container.options_mut().selector_select();
+```
+
+### New Texts Manager
+
+A new `TextsManager` has been introduced in `v5.0.0` to simplify the management of text components within a container. It provides a cleaner, more structured API for querying and interacting with option elements.
+
+> How `TextsManager` work
+```rust
+// Query text components
+container.text().query(...);
+container.text_mut().query_mut(...);
+```
+
 ### New Terminal Module
 
-In v5.0.0, a new module named `terminal` has been introduced. Several functions that were previously part of the `renderer` module have been moved to `terminal` for better separation and a clearer API structure.
+In `v5.0.0`, a new module named `terminal` has been introduced. Several functions that were previously part of the `renderer` module have been moved to `terminal` for better separation and a clearer API structure.
 
 > Before
 ```rust
@@ -1415,5 +1442,9 @@ terminal::ready();
 terminal::unready();
 terminal::clear();
 ```
+
+### Remove Align Bottom
+
+The `ALIGN_BOTTOM` flag has been removed from Feather-Tui. It has been replaced by something new called a footer, which provides a cleaner and more flexible way to handle bottom alignment.
 
 ---
