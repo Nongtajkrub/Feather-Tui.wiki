@@ -1462,4 +1462,19 @@ ContainerBuilder::new()
     .build();
 ```
 
+### New Containers Module
+
+Prior to `v5.0.0`, container types were scattered across the main module. They are now organized under a dedicated containers submodule, making the API more structured and easier to navigate.
+
+> How to access different containers before.
+```rust
+// `...` represents the container name
+use feather_tui::...;
+```
+
+```rust
+// `...` represents the container name
+use feather_tui::containers::...;
+```
+
 ---
