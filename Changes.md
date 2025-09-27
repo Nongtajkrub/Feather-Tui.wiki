@@ -1477,4 +1477,30 @@ use feather_tui::...;
 use feather_tui::containers::...;
 ```
 
+### Unified Rendering Process
+
+Previously, the `Renderer` used separate methods to draw different types of containers. For example, to render a list container you would call `render_list`, while standard containers used `render_container`. This resulted in a more fragmented and verbose drawing process. To simplify and streamline container rendering, we introduced a single unified method called `draw` that can render any container directly onto the terminal in one step.
+
+> How drawing different containers was.
+```rust
+// Drawing a standard container
+renderer.clear();
+renderer.render_container(&mut container)?;
+renderer.draw()?;
+
+// Drawing a list
+renderer.clear();
+renderer.render_list(&mut list)?;
+renderer.draw()?;
+```
+
+> How drawing different containers is now.
+```rust
+// Drawing a standard container
+renderer.draw(&mut container)?;
+
+// Drawing a list
+renderer.draw(&mut list)?;
+```
+
 ---
