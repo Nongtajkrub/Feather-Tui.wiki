@@ -1555,4 +1555,17 @@ ContainerBuilder::new()
     .text(..., ...);
 ```
 
+### Input Method Renamed
+
+The method for accepting user input has been renamed from `line` to `prompt`. This new name is clearer and better reflects the method’s purpose: prompting the user for input.
+
+> How prompting the user for an input was like.
+```rust
+line(...)?;
+```
+> How it is in `v5.0.0`.
+```rust
+prompt(...)?;
+```
+
 ---
