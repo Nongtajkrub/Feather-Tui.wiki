@@ -1521,7 +1521,7 @@ ContainerBuilder::new()
 > Using `instant_draw` in `v5.0.0`.
 ```rust
 // Draw with a fixed width and height
-let mut renderer_width_height = Renderer::new(20, 20)?;
+let mut renderer_width_height = Renderer::new(..., ...)?;
 
 ContainerBuilder::new()
     .instant_draw(&mut renderer_width_height)?;
