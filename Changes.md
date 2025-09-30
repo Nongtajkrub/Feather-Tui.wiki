@@ -1503,4 +1503,40 @@ renderer.draw(&mut container)?;
 renderer.draw(&mut list)?;
 ```
 
+### New Instant Draw
+
+Previously, containers were instantly drawn after creation by their builder using either the `draw` or `draw_fullscreen` methods. These methods created a new renderer behind the scenes each time they were called, which introduced unnecessary performance overhead. In `v5.0.0`, these methods have been removed and replaced by the new `instant_draw` method. This method requires you to provide an existing Renderer instance, avoiding hidden allocations and improving rendering efficiency.
+
+> Using `draw` and `draw_fullscreen` before.
+```rust
+// Draw with a fixed width and height
+ContainerBuilder::new()
+    .draw(..., ...);
+
+// Draw fullscreen
+ContainerBuilder::new()
+    .draw_fullscreen();
+```
+
+> Using `instant_draw` in `v5.0.0`.
+```rust
+// Draw with a fixed width and height
+let mut renderer_width_height = Renderer::new(20, 20)?;
+
+ContainerBuilder::new()
+    .instant_draw(&mut renderer_width_height)?;
+
+ContainerBuilder::new()
+    .instant_draw(Renderer::new(..., ...)?)?;
+
+// Draw fullscreen
+let mut renderer_fullscreen = Renderer::fullscreen()?;
+
+ContainerBuilder::new()
+    .instant_draw(&mut renderer_fullscreen)?;
+
+ContainerBuilder::new()
+    .instant_draw(Renderer::fullscreen()?)?;
+```
+
 ---
