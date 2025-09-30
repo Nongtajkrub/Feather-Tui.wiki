@@ -1539,4 +1539,20 @@ ContainerBuilder::new()
     .instant_draw(Renderer::fullscreen()?)?;
 ```
 
+### Removal of Explicit Builder Methods
+
+Prior to `v5.0.0`, builders provided explicit methods that allowed users to pass in pre built components directly, rather than supplying the arguments needed to construct them. However, with the changes in `v5.0.0`, component constructors have been made private. As a result, creating pre built components outside the builder is no longer possible, and these explicit methods have been removed.
+
+> How explicit methods were use.
+```rust
+ContainerBuilder::new()
+    .text_expl(Text::new(..., ...))?;
+```
+
+> Explicit methods are now remove.
+```rust
+ContainerBuilder::new()
+    .text(..., ...);
+```
+
 ---
