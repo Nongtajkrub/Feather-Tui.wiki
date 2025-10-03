@@ -1568,4 +1568,22 @@ line(...)?;
 prompt(...)?;
 ```
 
+### Component Visibility Update
+
+The visibility of components constructor has been changed from public to private. Previously, users could manually create components through their constructors, but this is no longer necessary and often led to confusion.
+
+> How the component's constructors could be used before.
+```rust
+ContainerBuilder::new()
+    .text_expl(Text::new(..., ...;;)?)
+    .build();
+```
+
+> Explicit methods in builders are now removed. Therefore, the component's constructors are unnecessary.
+```rust
+ContainerBuilder::new()
+    .text(..., ...)?
+    .build();
+```
+
 ---
