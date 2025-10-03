@@ -1586,4 +1586,8 @@ ContainerBuilder::new()
     .build();
 ```
 
+### Removal Of All Optional Features
+
+The optional features `reduce_abstraction` and `shorten_mod_name` have been removed. These features caused confusion and unnecessarily cluttered the crate’s module namespace when in use.
+
 ---
