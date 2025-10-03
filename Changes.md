@@ -1423,7 +1423,7 @@ container.text_mut().query_mut(...);
 
 ### Query Methods Now Return Option Instead of Result
 
-Starting with `v5.0.0`, the query methods now return an `Option<T>` instead of `FtuiResult<T>`. Since these methods only indicate the presence or absence of a value (rather than an error), returning Option makes the API simpler and more intuitive.
+Starting with `v5.0.0`, the query methods now return an `Option<T>` instead of `FtuiResult<T>`. Since these methods return value only intended to indicate the presence or absence of a value (rather than an error), returning an `Option<T>` makes the API simpler and more intuitive.
 
 Affected methods:
 * `OptionsManager::query`
