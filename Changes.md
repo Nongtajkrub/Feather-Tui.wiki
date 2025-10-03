@@ -1421,6 +1421,18 @@ container.text().query(...);
 container.text_mut().query_mut(...);
 ```
 
+### Query Methods Now Return Option Instead of Result
+
+Starting with `v5.0.0`, the query methods now return an `Option<T>` instead of `FtuiResult<T>`. Since these methods only indicate the presence or absence of a value (rather than an error), returning Option makes the API simpler and more intuitive.
+
+Affected methods:
+* `OptionsManager::query`
+* `OptionsManager::query_mut`
+* `TextsManager::query`
+* `TextsManager::query_mut`
+* `List::find_id`
+* `List::find_label`
+
 ### New Terminal Module
 
 In `v5.0.0`, a new module named `terminal` has been introduced. Several functions that were previously part of the `renderer` module have been moved to `terminal` for better separation and a clearer API structure.
