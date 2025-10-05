@@ -1602,4 +1602,34 @@ ContainerBuilder::new()
 
 The optional features `reduce_abstraction` and `shorten_mod_name` have been removed. These features caused confusion and unnecessarily cluttered the crate’s module namespace when in use.
 
+## Enhancements
+
+### Tailwind-Like Text Styling
+
+A new Tailwind style syntax is now available for styling text components. You can access it using the `TextFlags::tailwind` method, which accepts a string of style tokens and returns a `TextFlags` instance. This approach makes it easier to apply multiple styles in a concise, chainable way, similar to how classes are applied in Tailwind CSS.
+
+| Code  | Description        |
+|-------|--------------------|
+| a-r   | Align right        |
+| a-m   | Align middle       |
+| c-bg  | Color background   |
+| c-b   | Black color        |
+| c-r   | Red color          |
+| c-g   | Green color        |
+| c-y   | Yellow color       |
+| c-bl  | Blue color         |
+| c-m   | Magenta color      |
+| c-c   | Cyan color         |
+| c-w   | White color        |
+| s-b   | Bold style         |
+| s-d   | Dim style          |
+| s-i   | Italic style       |
+| s-u   | Underlined style   |
+| s-s   | Strikethrough style|
+
+> Apply a red background with bold text:
+```rust
+TextFlags::tailwind("c-bg c-r s-b");
+```
+
 ---
