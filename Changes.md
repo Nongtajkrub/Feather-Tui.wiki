@@ -1140,7 +1140,10 @@ With the new features introduced in version 4.1.0, a new example has been added 
 
 # 🟢 v5.0.0 (unreleased) (Changelog WIP)
 
+> [!NOTE]
 > A complete redesign of UI interaction in **Feather-Tui**.
+>   
+> All code examples are contain in a function that returns `FtuiResult<T>`.
 
 ## Breaking Changes
 
@@ -1606,7 +1609,7 @@ The optional features `reduce_abstraction` and `shorten_mod_name` have been remo
 
 ### Tailwind-Like Text Styling
 
-A new Tailwind style syntax is now available for styling text components. You can access it using the `TextFlags::tailwind` method, which accepts a string of style tokens and returns a `TextFlags` instance. This approach makes it easier to apply multiple styles in a concise, chainable way, similar to how classes are applied in Tailwind CSS.
+A new Tailwind style syntax is now available for styling text components. You can access it using the `TextFlags::tailwind` method, which accepts a string of style tokens and returns a `FtuiResult<TextFlags>` instance. This approach makes it easier to apply multiple styles in a concise, chainable way, similar to how classes are applied in Tailwind CSS.
 
 | Code  | Description        |
 |-------|--------------------|
@@ -1627,9 +1630,15 @@ A new Tailwind style syntax is now available for styling text components. You ca
 | s-u   | Underlined style   |
 | s-s   | Strikethrough style|
 
-> Apply a red background with bold text:
+> A red background with bold text.
 ```rust
-TextFlags::tailwind("c-bg c-r s-b");
+TextFlags::tailwind("c-bg c-r s-b")?;
+```
+
+> Using with `Text` component.
+```rust
+ContainerBuilder::new()
+    .text(..., TextFlags::tailwind("c-bg c-r s-b")?)?;
 ```
 
 ---
