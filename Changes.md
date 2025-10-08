@@ -1662,4 +1662,10 @@ DocumentBuilder::new()
     .build();
 ```
 
+> Scrolls document
+```rust
+document.scroll_up();
+document.scroll_down();
+```
+
 ---
