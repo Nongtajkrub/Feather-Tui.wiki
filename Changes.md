@@ -1641,4 +1641,25 @@ ContainerBuilder::new()
     .text(..., TextFlags::tailwind("c-bg c-r s-b")?)?;
 ```
 
+### New Document Container
+
+A new container variant, `Document`, has been introduced. The `Document` container is designed for displaying long-form text, such as paragraphs or articles. You can create a `Document` container using the `DocumentBuilder`.
+
+> How document containers are create.
+```rust
+DocumentBuilder::new()
+    .header(..., ...)?
+    .flags(...)?
+    .content(...)
+    .footer(..., ...)?
+    .build();
+```
+
+> Loads contents of a file and sets it as the document content.
+```rust
+DocumentBuilder::new()
+    .from_file(...)? // Path to file
+    .build();
+```
+
 ---
