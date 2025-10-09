@@ -1668,4 +1668,8 @@ document.scroll_up();
 document.scroll_down();
 ```
 
+### Removal Of Unneeded Dependencies
+
+The crate `num_integer` which was one of Feather-Tui dependencies have been remove from the crate. Due to how it was unessacary. This reduce the Feather-Tui crate size and complexity.
+
 ---
