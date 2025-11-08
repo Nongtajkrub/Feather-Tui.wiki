@@ -1458,7 +1458,7 @@ terminal::unready();
 terminal::clear();
 ```
 
-#### Header as a Text Component
+### Header as a Text Component
 In `v5.0.0`, the dedicated `header` component has been removed. It is now represented internally as a `text` component, allowing full customization through `TextFlags`. This change gives developers more flexibility to style headers consistently with other text elements.
 
 > Before v5.0.0:
@@ -1467,6 +1467,7 @@ ContainerBuilder::new()
 	.header(...)?     
 	.build();
 ```
+
 > As of v5.0.0:
 ```rust
 ContainerBuilder::new()
@@ -1475,7 +1476,9 @@ ContainerBuilder::new()
 ```
 
 You can now apply any custom styling using `TextFlags`, just like with the `text` component.
-> [!INFO] To use the default header styling from previous versions, call `TextFlags::default_header()`.
+
+> [!IMPORTANT]
+> To use the default header styling from previous versions, call `TextFlags::default_header()`.
 
 ### Remove Align Bottom
 
