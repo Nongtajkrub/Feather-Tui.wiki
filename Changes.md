@@ -1138,7 +1138,7 @@ With the new features introduced in version 4.1.0, a new example has been added 
 
 ---
 
-# 🟢 v5.0.0 (unreleased) (Changelog WIP)
+# 🟢 v5.0.0 (release candidate) (Changelog WIP)
 
 > [!NOTE]
 > A complete redesign of UI interaction in **Feather-Tui**.
