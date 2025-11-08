@@ -1458,10 +1458,28 @@ terminal::unready();
 terminal::clear();
 ```
 
+#### Header as a Text Component
+In `v5.0.0`, the dedicated `header` component has been removed. It is now represented internally as a `text` component, allowing full customization through `TextFlags`. This change gives developers more flexibility to style headers consistently with other text elements.
+
+> Before v5.0.0:
+```rust
+ContainerBuilder::new()
+	.header(...)?     
+	.build();
+```
+> As of v5.0.0:
+```rust
+ContainerBuilder::new()
+	.header(..., TextFlags::...)?
+	.build();
+```
+
+You can now apply any custom styling using `TextFlags`, just like with the `text` component.
+> [!INFO] To use the default header styling from previous versions, call `TextFlags::default_header()`.
+
 ### Remove Align Bottom
 
 The `ALIGN_BOTTOM` flag has been removed from Feather-Tui. It has been replaced by something new called a footer, which provides a cleaner and more flexible way to handle bottom alignment.
-
 
 > Creating a footer before.
 ```rust
@@ -1668,8 +1686,16 @@ document.scroll_up();
 document.scroll_down();
 ```
 
+#### Crossterm Integration
+
+In `v5.0.0`, `Crossterm` has been more deeply integrated into the project. Terminal interactions now use `Crossterm` instead of raw ANSI escape codes, improving compatibility and maintainability. Additionally, the keyboard input polling rate has been increased for smoother and more responsive performance.
+
 ### Removal of Unnecessary Dependencies
 
 The `num_integer` crate, previously used as a dependency in Feather-Tui, has been removed. It was deemed unnecessary, and its removal helps reduce the crate’s overall size and complexity.
+
+### Option Component Derived
+
+The `option` component now derived `Debug`, `Clone`, `PartialEq`, and `Eq`.
 
 ---
