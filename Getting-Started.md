@@ -1,6 +1,9 @@
+> [!CAUTION]
+> Getting Stated guide is not yet updated for `v5.0.0-rc.1`.
+
 ---
 
-**This guide is only compatible with version v4.0.0 or higher of Feather-Tui!**
+**This guide is only compatible with version v4.0.0 or higher of Feather-Tui! (Except for `v5.0.0-rc.1`)**
 
 ---
 
