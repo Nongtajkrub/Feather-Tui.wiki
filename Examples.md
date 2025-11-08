@@ -1,3 +1,6 @@
+> [!CAUTION]
+> Examples are not yet updated for `v5.0.0-rc.1`.
+
 # Counter Example
 
 Here’s a simple terminal UI counter that you can increment and decrement interactively.
