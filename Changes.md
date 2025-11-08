@@ -1689,7 +1689,7 @@ document.scroll_up();
 document.scroll_down();
 ```
 
-#### Crossterm Integration
+### Crossterm Integration
 
 In `v5.0.0`, `Crossterm` has been more deeply integrated into the project. Terminal interactions now use `Crossterm` instead of raw ANSI escape codes, improving compatibility and maintainability. Additionally, the keyboard input polling rate has been increased for smoother and more responsive performance.
 
